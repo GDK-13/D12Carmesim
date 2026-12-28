@@ -1389,7 +1389,7 @@ function hbSubmit(f){
 function SRC(k){const h=document.getElementById("src-"+k).textContent.split("<\\/script").join("</scr"+"ipt");
  if(k!=="ficha")return h;
  const hb=JSON.stringify({fei:S.hb.fei,rit:S.hb.rit,item:S.hb.item}).replace(/</g,"\\u003c");
- return h.replace("<script>",()=>"<script>window.HB="+hb+"</scr"+"ipt><script>")}
+ return h.replace("<script>",()=>"<script>window.HB="+hb+"</scr"+"ipt><script>")+(h.includes("Ficha D12")?"<scr"+"ipt src=\"ficha-plus.js\"></scr"+"ipt>":"")}
 function viewTool(k){
  const cfg={ficha:{title:"Ficha D12: o Carmesim",note:"Os números se calculam sozinhos. A ficha fica salva neste navegador; para levar a outro, exporte o personagem."},
  arvore:{title:"Árvore de habilidades",note:"Escolha a classe amaldiçoada e o grupo ou linhagem, toque num nó para ler a regra e ajuste o nível para ver o que está liberado."}}[k];
