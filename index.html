@@ -1387,7 +1387,7 @@ function hbSubmit(f){
 }
 // ---------- ferramentas ----------
 function SRC(k){const h=document.getElementById("src-"+k).textContent.split("<\\/script").join("</scr"+"ipt");
- if(k!=="ficha")return h;
+ if(k!=="ficha")return h+"<scr"+"ipt src=\"arvore-plus.js\"></scr"+"ipt>";
  const hb=JSON.stringify({fei:S.hb.fei,rit:S.hb.rit,item:S.hb.item}).replace(/</g,"\\u003c");
  return h.replace("<script>",()=>"<script>window.HB="+hb+"</scr"+"ipt><script>")+(h.includes("Ficha D12")?"<scr"+"ipt src=\"ficha-plus.js\"></scr"+"ipt>":"")}
 function viewTool(k){

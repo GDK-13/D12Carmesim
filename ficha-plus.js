@@ -13,6 +13,7 @@ input:not([type=checkbox]),select,textarea{border-radius:9px;background:var(--ca
 .bar{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center;font-size:13px}.bar button,.bar input{padding:2px 9px;font-size:13px}.bar input{width:58px}
 #res{position:fixed;right:12px;top:12px;z-index:30;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:14px;font-weight:700}
 dialog{width:min(620px,94vw);max-height:90vh;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--fg);padding:20px}dialog::backdrop{background:#000a}
+@media(max-width:700px){#topo{position:static}.bar button,.bar input{padding:6px 10px}dialog{padding:14px}}
 .card{border:2px solid var(--red);border-radius:14px;padding:12px;margin:10px 0}.card:empty{display:none}`}));
 
 // ---- rolagens ----
