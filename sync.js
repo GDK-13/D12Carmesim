@@ -18,12 +18,12 @@ const sig=p=>JSON.stringify([p.t,p.c,p.h]);
 // indicador de salvamento na barra de cima
 const nuvem=document.createElement("span");nuvem.className="sub";nuvem.setAttribute("role","status");
 let pending=0,failed=false;
-const status=()=>nuvem.textContent=!navigator.onLine?"⚠ sem internet":failed?"⚠ não salvou":pending?"☁ salvando…":"☁ salvo";
+const status=()=>nuvem.textContent=!navigator.onLine?"sem internet":failed?"não salvou":pending?"salvando…":"salvo";
 addEventListener("online",status);addEventListener("offline",status);
 addEventListener("beforeunload",e=>{if(pending||failed){e.preventDefault();e.returnValue=""}});
 const send=(id,data,s)=>{const before=known.get(id);known.set(id,s);pending++;status();
   F.setDoc(F.doc(db,"site",id),data).then(()=>{failed=false},()=>{known.set(id,before);failed=true;
-  toast("⚠ Não salvou na nuvem (sem permissão ou página acima de 1 MB).",1)}).finally(()=>{pending--;status()})};
+  toast("Não salvou na nuvem (sem permissão ou página acima de 1 MB).",1)}).finally(()=>{pending--;status()})};
 
 const localSave=save;
 save=function(){
@@ -65,7 +65,7 @@ function receive(snap){
         if(unsaved||(d.del&&dirty)){ // nada se perde: o seu texto vira uma página à parte
           const copy={id:uid(),t:mine.t+" (minha versão)",c:mine.c,h:local,u:Date.now()};
           S.pages.push(copy);copied=true;left=copy.id;
-          toast('⚠ A outra pessoa mudou esta página. Seu texto está em "'+copy.t+'".',1);
+          toast('A outra pessoa mudou esta página. Seu texto está em "'+copy.t+'".',1);
         }else toast(d.del?"A outra pessoa excluiu esta página.":"Página atualizada pela outra pessoa. Saí da edição.",1);
         dirty=false;
       }

@@ -78,9 +78,9 @@ function enhance(){
   }
   const acts=document.querySelector(".thead .actions");
   if(acts&&route.v==="p"&&!acts.dataset.qol){acts.dataset.qol=1;
-    acts.append(mk("Duplicar","Criar uma cópia desta página",()=>{
+    (acts.querySelector(".mais>div")||acts).append(mk("Duplicar","Criar uma cópia desta página",()=>{
       const p=cur(),n={id:uid(),t:p.t+" (cópia)",c:p.c,h:p.h,u:Date.now()};
-      S.pages.push(n);save();go("p",n.id);toast("Página duplicada ✓");
+      S.pages.push(n);save();go("p",n.id);toast("Página duplicada");
     },"btn ghost"));
   }
   const f=document.querySelector("#hbf");
@@ -139,7 +139,7 @@ function historico(){
     d.innerHTML="<b></b><p></p>";
     d.firstChild.textContent=new Date(v.u).toLocaleString("pt-BR");
     d.lastChild.textContent=texto(v.h).slice(0,160)||"(vazia)";
-    d.append(btn("Restaurar esta",()=>{guardar(p.id,p.h);const a=S.pages.find(x=>x.id===p.id);if(!a)return;a.h=v.h;a.u=Date.now();TXT[a.id]=undefined;save();closeModal();draw();toast("Versão restaurada ✓")},"btn ghost mini"));
+    d.append(btn("Restaurar esta",()=>{guardar(p.id,p.h);const a=S.pages.find(x=>x.id===p.id);if(!a)return;a.h=v.h;a.u=Date.now();TXT[a.id]=undefined;save();closeModal();draw();toast("Versão restaurada")},"btn ghost mini"));
     box.append(d);
   }
 }
@@ -304,7 +304,7 @@ arquivo.onchange=async()=>{
     const d=JSON.parse(await f.text());
     if(!d||typeof d!=="object"||!("nivel" in d))throw 0;
     if(!confirm("Substituir a ficha atual por esta?"))return;
-    localStorage.setItem(FK,JSON.stringify(d));recarregarFicha();toast("Ficha carregada ✓");
+    localStorage.setItem(FK,JSON.stringify(d));recarregarFicha();toast("Ficha carregada");
   }catch(e){toast("Esse arquivo não é uma ficha exportada")}
 };
 function ficha(){
@@ -323,7 +323,7 @@ function melhorar(){
   }
   if(editMode&&$1("#tam")&&!$1("#tam").textContent)medir();
   const a=$1(".thead .actions");
-  if(a&&route.v==="p"&&!a.dataset.hist){a.dataset.hist=1;a.append(btn("Histórico",historico,"btn ghost","Ver e restaurar versões anteriores"))}
+  if(a&&route.v==="p"&&!a.dataset.hist){a.dataset.hist=1;(a.querySelector(".mais>div")||a).append(btn("Histórico",historico,"btn ghost","Ver e restaurar versões anteriores"))}
   oficina();ficha();
 }
 new MutationObserver(melhorar).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["contenteditable"]});

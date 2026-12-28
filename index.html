@@ -1,9 +1,9 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>o Carmesim — compêndio & oficina</title>
+<title>o Carmesim</title>
 <meta name="description" content="Compêndio editável da campanha D12: o Carmesim — regras, heranças, classes amaldiçoadas, feitiços, rituais, bestiário, ficha de personagem e oficina de homebrew.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 12c14 20 26 34 26 50a26 26 0 1 1-52 0C24 46 36 32 50 12Z' fill='%239b1230'/></svg>">
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f2efe7;--card:#fdfcf8;--ink:#26203a;--dim:#6f6a80;--red:#9b1230;--red2:#6f0c22;--on:#fff;--line:#ddd5c4;--soft:#e9e2d1;--code:#f0ead9;--shadow:0 10px 30px rgba(38,32,58,.14)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151020;--card:#1f1830;--ink:#eae5f4;--dim:#9c97b4;--red:#e0566f;--red2:#8f2a43;--on:#1a1220;--line:#372b52;--soft:#191228;--code:#241c38;--shadow:0 10px 30px rgba(0,0,0,.5)}}
@@ -134,11 +134,33 @@ article tbody tr:nth-child(even){background:var(--soft)}
  body{background:#fff}
  .dice{background:#9b1230;color:#fff}
 }
+/* cara de livro de mesa */
+:root{--bg:#f6f6f3;--card:#fdfdfb;--ink:#201c1d;--dim:#625c5d;--red:#8c1024;--red2:#640a19;--line:#cbc6c3;--soft:#ecebe7;--code:#e9e7e3;--shadow:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b1718;--card:#231e1f;--ink:#e9e4e2;--dim:#a89f9e;--red:#e2697a;--line:#443b3d;--soft:#2a2425;--code:#2d2728;--shadow:none}}
+:root[data-theme=dark]{--bg:#1b1718;--card:#231e1f;--ink:#e9e4e2;--dim:#a89f9e;--red:#e2697a;--line:#443b3d;--soft:#2a2425;--code:#2d2728;--shadow:none}
+body{font:17px/1.6 "Alegreya",Georgia,serif}
+button,input,select,textarea{font-family:"Alegreya Sans",system-ui,sans-serif}
+button,.btn,.tab,.card,.tile,.dice,.mcard,.oficina form,.oficina form input,.oficina form select,.oficina form textarea,#q,.roller input,#toolbar,#toast,.hbbox,#ifr{border-radius:2px!important}
+.topbar{border-bottom:3px double var(--line)}
+#list h3{font:italic 1.05rem "IM Fell English",serif;letter-spacing:0;text-transform:none;border:0;margin:18px 0 2px}
+#list .nl.on{background:none;border-left:0;text-decoration:underline;text-underline-offset:4px}
+.thead,article,.oficina,.tabs{max-width:720px}
+.pageT{font-size:2.6rem}
+article h2,.oficina h2{border-bottom:1px solid var(--line);color:var(--red)}
+article h3{color:var(--ink)}
+article th{background:none;color:var(--ink);font-variant:normal;letter-spacing:0;border-bottom:2px solid var(--ink)}
+.btn{font-weight:400}.btn.solid{font-weight:700}
+.btn.ghost,.btn.danger{border-color:var(--line)}
+.tabs{gap:18px;border-bottom:1px solid var(--line)}
+.tab{border:0;background:none;padding:4px 0}.tab.on{background:none;color:var(--red);box-shadow:inset 0 -3px var(--red)}
+.mais summary{cursor:pointer;color:var(--dim);padding:6px 4px;font-family:"Alegreya Sans",sans-serif}
+.mais[open]{flex-basis:100%}
+.mais>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 [hidden]{display:none!important}
 </style></head><body>
 <div class="topbar">
  <button class="icon" id="menu" aria-label="Abrir menu">☰</button>
- <a class="brand" href="#p/inicio">o Carmesim</a><span class="sub">compêndio &amp; oficina</span>
+ <a class="brand" href="#p/inicio">o Carmesim</a>
  <span class="grow"></span>
  <button class="icon" data-act="theme" title="Tema: auto / claro / escuro">◐</button>
 </div>
@@ -225,7 +247,7 @@ nav{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}nav button[aria-pressed=t
 <h2>Combate e defesa</h2><div class="g"><label>Armadura<select id="arm"><option value="10,9">Sem armadura</option><option value="11,9">Leve (11)</option><option value="13,2">Média (13)</option><option value="16,0">Pesada (16)</option></select></label><label>Escudo (+2)<input type="checkbox" id="esc"></label><label>Bônus extra de CA<input id="cax" type="number" value="0"></label></div><div id="armas"></div>
 <h2>Consequências</h2><div id="cons"></div>
 </section>
-<section class="aba" hidden><h2>Feitiços D12</h2><p id="magia"></p><div id="lf"></div>
+<section class="aba" hidden><h2>Feitiços D12</h2><p id="magia"></p><p id="afim"></p><div id="lf"></div>
 <h2>Rituais</h2><div id="lr"></div>
 <h2>Façanhas e feitiços</h2>
 <div class="g">
@@ -252,8 +274,14 @@ $('saq').innerHTML=[0,1,2,3].map(i=>inp('q'+i,'aria-label="Saque rápido"')).joi
 const D={b:[['Feitiço Extra','Foco Afinado','Sangue Resistente'],['Ritualista Nato','Reserva Profunda','Sentido Desperto']],d:[['Eco de Pensamento','Corpo Fluido','Trejeitos Roubados'],['Troca Veloz','Cópia Duradoura','Reflexo Vivo']],h:[['Foco Engenhoso','Sobrevivente Obstinado','Viajante Vigoroso'],['Aprendiz Voraz','Determinado','Vento às Costas']]};
 function opcoes(){const r=$('raca').value,g=r.includes('Bruxo')?'b':r=='Humano'?'h':'d';['dad','par'].forEach((id,i)=>{const e=$(id);if(e.dataset.g!=g){e.dataset.g=g;e.innerHTML=D[g][i].map(x=>`<option>${x}</option>`).join('')}})}
 const KL=[["Adepto", 8, 0, -1, [0, 1], 2, "Gaste 1 de mana para dar +1d6 de dano num ataque desarmado, pelo Tato"], ["Arauto", 10, 2, 5, [4, 5], 1, "Gaste 1 de mana para dar a um aliado um dado de especialização numa resistência"], ["Bardo", 8, 1, 5, [1, 5], 0, "Feitiços de Audição expressos com música ganham +1 na CD"], ["Bruxo", 8, 3, null, [3, 4], 0, "Um descanso curto devolve também 1 ponto de Destino, 1 vez por dia"], ["Clérigo", 8, 1, 4, [4, 5], 0, "Seus feitiços de cura rolam 1 dado a mais"], ["Druida", 8, 1, 4, [0, 4], 0, "Aprende rituais de Olfato e Paladar com vantagem"], ["Feiticeiro", 6, 1, 5, [2, 5], 0, "1 vez por descanso, conjura um feitiço fora do suporte sem custo extra"], ["Furioso", 12, 0, -1, [0, 2], 2, "Em fúria, pode conjurar feitiços de Tato"], ["Guerreiro", 10, 0, -1, [0, 2], 2, "Ao acertar um ataque, pode conjurar um truque como ação bônus, 1 vez por turno"], ["Ladino", 8, 0, -1, [1, 3], 2, "Conjura sem gestos nem voz aparentes usando Furtividade contra Percepção"], ["Mago", 6, 1, 3, [3, 4], 0, "Aprende rituais com um dado de especialização"], ["Marechal", 10, 0, -1, [4, 5], 2, "Aliados que ajudam num ritual seu reduzem mais 1d6 do custo"], ["Patrulheiro", 10, 2, 4, [0, 1], 1, "Dado de especialização para seguir rastros de magia"],["Licantropo",10,0,-1,[0,2],2,"Espécie e Forma de Fera desde o nível 1"],["Vampiro",8,0,-1,[1,5],2,"Pontos de Sangue e linhagem a partir do nível 3"]],FE={"Visão": [[0, "Faísca", "Cria luz do tamanho de uma vela numa superfície vista"], [0, "Rabisco Vivo", "Um desenho se move por 1 minuto"], [1, "Ofuscar", "Des resiste ou fica cego até o fim do próximo turno"], [1, "Sinal Oculto", "Escrita que só o destinatário lê, por 1 dia"], [2, "Duplo de Luz", "Imagem sua por 1 minuto; ataques contra você com desvantagem até ela ser atingida"], [3, "Janela", "Vê e ouve um lugar conhecido por 1 minuto, com concentração"]], "Audição": [[0, "Estalo", "Barulho num ponto a até 18 m"], [0, "Recado", "Sussurro ouvido por uma pessoa a até 36 m"], [1, "Grito Cortante", "Con resiste; 2d8 trovejante, metade no sucesso"], [1, "Acalanto", "Sab resiste ou fica enfeitiçado por 1 minuto; dano encerra"], [2, "Bolha de Silêncio", "Nenhum som entra ou sai de um raio de 3 m por 10 minutos"], [3, "Coro de Guerra", "Até 3 aliados somam 1d4 a ataques e resistências, com concentração"]], "Tato": [[0, "Empurrão", "Move um objeto de até 5 kg a até 9 m"], [0, "Morno ou Frio", "Aquece ou gela um copo de líquido"], [1, "Punho Reforçado", "Seu próximo ataque corpo a corpo causa +2d6"], [1, "Apoio Físico", "Triplica a distância de salto e anula 6 m de queda"], [2, "Congelar", "Con resiste ou fica contido até o fim do próximo turno; 3d6 de frio"], [3, "Onda de Calor", "Cone de 9 m; Des resiste; 6d6 de fogo, metade no sucesso"]], "Olfato": [[0, "Perfume", "Cria ou remove um cheiro"], [0, "Nariz Atento", "Identifica o último cheiro forte do local"], [1, "Faro", "Dado de especialização para rastrear por 1 hora"], [1, "Aroma Atraente", "Sab resiste ou caminha até você no próximo turno"], [2, "Repelir", "Raio de 3 m; Con resiste ou não consegue se aproximar por 1 minuto"], [3, "Miasma", "Raio de 6 m; Con resiste ou fica envenenado; 4d6 venenoso"]], "Paladar": [[0, "Temperar", "Muda o gosto de um alimento"], [0, "Provar", "Descobre se algo está envenenado ou estragado"], [1, "Remédio", "Uma bebida cura 1d8 + atributo"], [1, "Veneno", "Uma dose causa 2d8; Con resiste para metade"], [2, "Antídoto", "Encerra veneno ou doença comum"], [3, "Banquete", "Até 6 pessoas recuperam 2d8 e ganham +1 em resistências por 1 hora"]]},RI=[["Invisibilidade", 2, "Visão", "Dança", "Como invisibilidade, por 2 turnos; termina ao atacar", "Nenhum", "—"], ["Força", 2, "Tato", "Escrita", "+2 em ataques corpo a corpo na cena", "1d6 de dano", "Sangue humano"], ["Neblina", 2, "Visão", "Dança", "Névoa de raio 4,5 m que também atrapalha aliados", "Nenhum", "Água"], ["Visão", 3, "Visão", "Visualização", "+2 em Investigação; −2 em Constituição e ataques", "3d6 psíquico a partir do 3º uso", "Ouro"], ["Audição", 3, "Audição", "Visualização", "Vantagem para ouvir por 1 hora", "2d6 psíquico se estender", "—"], ["Degeneração", 3, "Paladar", "Vocalização", "Sab resiste; alvo sofre +1d6 por fonte de dano por 1 rodada", "2d6 de dano", "Ervas venenosas"], ["Disfarçar", 3, "Visão", "Escrita", "Muda a aparência de um objeto na cena", "Nenhum", "Tinta prateada"], ["Tradução", 3, "Visão", "Escrita", "Compreende textos na cena (efeito a confirmar)", "Nenhum", "Tinta prateada"], ["Medo", 3, "Audição", "Música", "Cone de 6 m; Sab resiste ou 3d6 psíquico e amedrontado", "Falha crítica atinge aliados", "Instrumento musical"], ["Marionete", 4, "Tato", "Dança", "Sab resiste ou 2d6 psíquico e você controla o próximo turno", "1d6 psíquico", "—"], ["Silêncio", 4, "Audição", "Música", "Raio 6 m; Con resiste; 4d6 trovejante e surdez por 2 rodadas", "Atinge aliados", "Instrumento de cordas"], ["Conexão", 4, "Tato", "Escrita", "Sab resiste; dano em um fere os dois por 10 minutos", "Marca de sangue", "Sangue dos dois"], ["Círculo de Proteção", 2, "Visão", "Escrita", "Quem está no círculo de 3 m soma +2 em resistências por 1 hora", "Nenhum", "Sal"], ["Rastro", 2, "Olfato", "Visualização", "Sabe a direção do dono de um objeto por 1 hora", "1d6 psíquico", "Objeto pessoal"], ["Purificar", 2, "Paladar", "Vocalização", "Limpa veneno de comida e água para 10 pessoas", "Nenhum", "Ervas frescas"], ["Eco do Passado", 3, "Audição", "Vocalização", "Ouve o último minuto de conversa no local", "2d6 psíquico", "Sino"], ["Revelar Face", 3, "Visão", "Visualização", "Mostra a forma verdadeira de Dúplicos no cômodo", "1d6 psíquico", "Espelho"], ["Vigília", 3, "Olfato", "Dança", "Alarme numa casa por 8 horas", "Nenhum", "Incenso"], ["Cura Partilhada", 4, "Tato", "Dança", "Divide os pontos de vida de até 4 participantes como quiserem", "1d6 por participante", "Fita vermelha"], ["Selar", 4, "Paladar", "Escrita", "Prende uma criatura num círculo por 1 hora; Car resiste", "3d6 psíquico", "Sangue e sal"]],SP=["Visão", "Audição", "Tato", "Olfato", "Paladar"];
-$('lf').innerHTML=SP.map(s=>`<details><summary><b>${s}</b></summary>`+FE[s].map((f,i)=>`<p><label><input type="checkbox" id="f${s}${i}"> ${f[1]} (${f[0]?f[0]+'º':'truque'})</label>${f[2]}. <button data-f="${s},${i}">Conjurar</button></p>`).join('')+'</details>').join('');
-$('lr').innerHTML=RI.map((r,i)=>`<details><summary><label style="display:inline"><input type="checkbox" id="r${i}"> ${r[0]}</label> (dif. ${r[1]}, ${r[2]})</summary><p>${r[3]}. ${r[4]}. Custo: ${r[5]}. Componentes: ${r[6]}. Aprender: CD ${10+2*r[1]}.</p></details>`).join('');
+const H=window.HB||{},x=t=>String(t??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+(H.fei||[]).forEach(e=>FE[e.sup]?.push([parseInt(e.cir)||0,e.nome,e.efeito,e.id]));
+(H.rit||[]).forEach(e=>RI.push([e.nome,+e.dif||2,e.sup,e.exp,e.efeito,e.custo||'Nenhum',e.comp||'—',e.id]));
+const CICLO=['Visão','Audição','Tato','Paladar','Olfato'],NIVEL=['Plena','Próxima','Distante'];
+const afin=s=>{const d=Math.abs(CICLO.indexOf(s)-CICLO.indexOf($('sup').value));return Math.min(d,5-d)};
+const fid=(s,f,i)=>f[3]?'fh'+f[3]:'f'+s+i;
+$('lf').innerHTML=SP.map(s=>`<details><summary><b>${s}</b></summary>`+FE[s].map((f,i)=>`<p><label><input type="checkbox" id="${x(fid(s,f,i))}"> ${x(f[1])}${f[3]?' ✦':''} (${f[0]?f[0]+'º':'truque'})</label>${x(f[2])}. <small data-a="${s},${i}"></small> <button data-f="${s},${i}">Conjurar</button></p>`).join('')+'</details>').join('');
+$('lr').innerHTML=RI.map((r,i)=>`<details><summary><label style="display:inline"><input type="checkbox" id="${x(r[7]?'rh'+r[7]:'r'+i)}"> ${x(r[0])}${r[7]?' ✦':''}</label> (dif. ${r[1]}, ${x(r[2])})</summary><p>${x(r[3])}. ${x(r[4])}. Custo: ${x(r[5])}. Componentes: ${x(r[6])}. Aprender: CD ${10+2*r[1]}. <br><small data-ra="${i}"></small></p></details>`).join('');
 $('armas').innerHTML=[0,1,2].map(i=>`<div class="g">${inp('an'+i,'placeholder="Arma" aria-label="Arma"')}<select id="aa${i}" aria-label="Atributo"><option value="0">Força</option><option value="1">Destreza</option></select>${inp('ad'+i,'placeholder="Dado, ex. 1d8" aria-label="Dado de dano"')}<b id="ar${i}"></b></div>`).join('');
 const F=()=>[...document.querySelectorAll('input,select,textarea')],K='ficha-d12';
 const linhas=i=>$(i).value.split('\n').filter(t=>t.trim()).length;
@@ -269,7 +297,7 @@ function calc(){
   $('v'+i).textContent=sg((p[1]<0?0:m[p[1]])+(c.checked||p[1]<0?pb:0))+($('e'+i).checked?' +1d4':'')});
  const pv=die+m[2]+(lv-1)*Math.max(1,die/2+1+m[2]),mana=hum?0:pb+1+kl[5]+(r=='Bruxo pleno'?1:0)+(bru&&lv>=10&&$('par').value=='Reserva Profunda'?2:0);
  const marco=[5,11,17].filter(x=>lv>=x).length,gratis=hum?0:marco+2+(bru&&$('dad').value=='Feitiço Extra'?1:0);
- const rec=Math.max(1,3-Math.max(0,linhas('fac')-(hum?5:3))-Math.max(0,(hum?0:linhas('fei')+SP.reduce((t,s)=>t+FE[s].filter((f,i)=>$('f'+s+i).checked).length,0)-gratis)));
+ const rec=Math.max(1,3-Math.max(0,linhas('fac')-(hum?5:3))-Math.max(0,(hum?0:linhas('fei')+SP.reduce((t,s)=>t+FE[s].filter((f,i)=>$(fid(s,f,i)).checked).length,0)-gratis)));
  $('ft').textContent=hum?'Feitiços (humanos não usam)':`Feitiços (${gratis} grátis, até 1º círculo, um por linha)`;$('fei').disabled=hum;
  const at=kl[3]!=null&&kl[3]>=0?m[kl[3]]:Math.max(m[3],m[4],m[5]),cd=8+pb+at,cmax=lv>=11?3:lv>=5?2:1;
  const [base,lim]=$('arm').value.split(',').map(Number);$('ca_v')&&0;
@@ -280,7 +308,10 @@ function calc(){
  const L=kl[2]==2?Math.ceil(lv/2):lv,T=[[2],[3],[4,2],[4,3],[4,3,2],[4,3,3],[4,3,3,1],[4,3,3,2],[4,3,3,3,1],[4,3,3,3,2],[4,3,3,3,2,1],[4,3,3,3,2,1],[4,3,3,3,2,1,1],[4,3,3,3,2,1,1],[4,3,3,3,2,1,1,1],[4,3,3,3,2,1,1,1],[4,3,3,3,2,1,1,1,1],[4,3,3,3,3,1,1,1,1],[4,3,3,3,3,2,1,1,1],[4,3,3,3,3,2,2,1,1]];
  const esp=kl[2]==1||(kl[2]==2&&lv>1)?'Espaços de classe: '+T[L-1].map((q,i)=>`${i+1}º×${q}`).join(', '):kl[2]==3?'Pontos de magia: veja a tabela do Bruxo no A5E':'Classe sem espaços de magia';
  $('magia').textContent=(hum?'Humanos não conjuram feitiços. ':`Suporte ${$('sup').value}. CD ${cd}, ataque ${sg(pb+at)}, até ${cmax}º círculo, ${gratis} feitiços grátis. `)+esp+`. Traço de classe: ${kl[6]}.`;
- SP.forEach(s=>FE[s].forEach((f,i)=>document.querySelector(`[data-f="${s},${i}"]`).disabled=hum||f[0]>cmax));
+ SP.forEach(s=>FE[s].forEach((f,i)=>{const b=document.querySelector(`[data-f="${s},${i}"]`),a=afin(s),dc=1-a,c=f[0]+a;b.disabled=hum||f[0]>cmax;b.dataset.cd=cd+dc;b.dataset.atq=sg(pb+at+dc);
+  document.querySelector(`[data-a="${s},${i}"]`).textContent=hum?'':`Afinidade ${NIVEL[a].toLowerCase()}: ${c} de mana, CD ${cd+dc}, ataque ${sg(pb+at+dc)}.`}));
+ RI.forEach((r,i)=>{const a=afin(r[2]);document.querySelector(`[data-ra="${i}"]`).textContent=hum?'':`Afinidade ${NIVEL[a].toLowerCase()}: aprender com CD ${10+2*r[1]+2*(a-1)}${a==1?'':a?', custo com 1d6 psíquico a mais':', custo com 1d6 a menos'}.`});
+ $('afim').textContent=hum?'':`Base: ${$('sup').value}. Próximos: ${SP.filter(s=>afin(s)==1).join(' e ')}. Distantes: ${SP.filter(s=>afin(s)==2).join(' e ')}.`;
  $('est').innerHTML=[['Vida',`${pv-n('dano')}/${pv}`],['Mana',`${mana-n('gasta')}/${mana}`],['Recarga',rec],['Proficiência',sg(pb)],['CA',ca],['CD feitiço/ritual',cd],['Rituais',sg(m[3]+($('p'+ix2).checked?pb:0))],['Dados de Vida',`${Math.max(0,lv-n('dv'))}d${die}`],...(cl=='Licantropo'?[['Transformações',lv>=20?'∞':pb]]:cl=='Vampiro'?[['Sangue (máx.)',pb+Math.floor(lv/2)]]:[]),['Deslocamento',pesoTotal()>cargaMax(m[2])?'6 m':'9 m'],['Iniciativa',sg(m[1])],['Corpo a corpo',sg(m[0]+pb)],['À distância',sg(m[1]+pb)]].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('');
  const al=[];if(pv-n('dano')<=pv/2)al.push('Metade da vida ou menos: dano psíquico agora pede Sabedoria CD 12, ou há estresse mental.');if(n('gasta')>mana)al.push('Mana insuficiente.');if(hum&&[1,2,3].includes(KL[$('cls').selectedIndex][2]))al.push('Humanos não usam classes conjuradoras: escolha outra.');if(n('gasta')<0||n('dano')<0)al.push('Valores negativos não valem.');if(SU&&r=='Dúplico pleno')al.push('Dúplicos plenos não podem ser '+cl+'.');$('alerta').textContent=al.join(' ');
  const cap=[10,12,13,14,15,16][Math.min(5,Math.max(0,m[2]))],peso=[...Array(14)].reduce((s,_,i)=>s+n('w'+i),0);
@@ -296,8 +327,8 @@ $('curto').onclick=()=>set({gasta:0});
 $('longo').onclick=()=>set({gasta:0,dano:0,dv:Math.max(0,n('dv')-Math.max(1,Math.floor(n('nivel')/2))),c0:'',c3:''});
 $('sessao').onclick=()=>{calc();const r=[...$('est').children][2].querySelector('b').textContent;set({destino:r})};
 let conf=0;$('limpar').onclick=e=>{if(!conf){conf=1;e.target.textContent='Clique de novo para apagar';return}try{localStorage.removeItem(K)}catch(x){}location.reload()};
-document.addEventListener('click',e=>{const d=e.target.dataset.f;if(!d)return;const [s,i]=d.split(','),f=FE[s][i],c=f[0]?f[0]+(s!=$('sup').value?1:0):s!=$('sup').value?1:0,max=+$('est').children[1].querySelector('b').textContent.split('/')[0];
- if(c>max){$('alerta').textContent='Mana insuficiente para '+f[1]+'.';return}set({gasta:n('gasta')+c});$('alerta').textContent=`${f[1]} conjurado: ${c} de mana.`;$('alerta').scrollIntoView({block:'nearest'})});
+document.addEventListener('click',e=>{const d=e.target.dataset.f;if(!d)return;const [s,i]=d.split(','),f=FE[s][i],c=f[0]+afin(s),max=+$('est').children[1].querySelector('b').textContent.split('/')[0];
+ if(c>max){$('alerta').textContent='Mana insuficiente para '+f[1]+'.';return}set({gasta:n('gasta')+c});$('alerta').textContent=`${f[1]} conjurado: ${c} de mana, CD ${e.target.dataset.cd}, ataque ${e.target.dataset.atq}.`;$('alerta').scrollIntoView({block:'nearest'})});
 document.querySelectorAll('[data-aba]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.aba').forEach((a,i)=>a.hidden=i!=b.dataset.aba);document.querySelectorAll('[data-aba]').forEach(x=>x.setAttribute('aria-pressed',x==b))});
 calc();
 <\/script></body></html>
@@ -313,13 +344,13 @@ calc();
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Alegreya Sans",sans-serif}
 main{max-width:860px;margin:auto;padding:16px 16px 180px}h1{font:400 2rem "IM Fell English",serif;margin:0 0 12px}
 nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-button{font:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:20px;padding:5px 13px;cursor:pointer}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:2px;padding:5px 13px;cursor:pointer}
 nav button[aria-pressed=true]{background:var(--red);color:var(--on)}
 .tier{text-align:center;position:relative;padding-top:26px}
 .tier:before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:3px solid var(--red)}
 .tier h2{font:400 1.1rem "IM Fell English",serif;margin:0 0 8px;color:var(--dim)}
 .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;border-top:3px solid var(--red);padding-top:12px}
-.row button{border-radius:8px;border-color:var(--red);min-width:110px;font-weight:700}
+.row button{border-radius:2px;border-color:var(--red);min-width:110px;font-weight:700}
 .row button[aria-pressed=true]{background:var(--red);color:var(--on)}
 .off{opacity:.4}.off .row,.off:before{border-color:var(--dim)}
 #info{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:3px solid var(--red);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0));max-height:35%;overflow:auto}
@@ -343,43 +374,33 @@ const uid=()=>"u"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const SUPOS=["Visão","Audição","Tato","Olfato","Paladar"];
-const CATS={inicio:"Início",regras:"Regras D12",herancas:"Heranças",malditas:"Classes amaldiçoadas",magia:"Magia",best:"Bestiário e itens",meus:"Minhas páginas"};
+const CATS={inicio:"Início",regras:"Regras D12",herancas:"Heranças",malditas:"Classes amaldiçoadas",magia:"Magia",best:"Bestiário e itens",meus:"Nossas páginas"};
 const TOOLS=[["ficha","Ficha do personagem"],["arvore","Árvore de habilidades"],["oficina","Oficina de homebrew"]];
-const STARTER="<p>Escreva aqui. A barra de ferramentas acima formata: <b>negrito</b>, <i>itálico</i>, títulos, listas, tabelas, imagens e dados de rolagem (⚄).</p>";
+const STARTER="<p><br></p>";
 const SEED=[
 {id:"inicio",t:"Início",c:"inicio",h:`
-<p class="lead">Regras caseiras de <strong>D&amp;D 5e / A5E</strong> — originalmente <em>Fate</em> — para a campanha <strong>o Carmesim</strong>: bruxos escondidos entre mundanos, maldições e a Mão Carmesim. Nível inicial sugerido: 3.</p>
-<p>Este site reúne tudo em um lugar só: o <strong>compêndio</strong> (regras, heranças, feitiços, rituais e bestiário) e as <strong>ferramentas</strong> (ficha de personagem e árvore de habilidades). Tudo é editável: cada página tem um botão <strong>Editar</strong> com barra de formatação, e o que você criar na <a href="#t/oficina">Oficina de homebrew</a> entra sozinho nas páginas do compêndio. Suas alterações ficam salvas neste navegador — faça backup em <a href="#s">Ajustes</a>.</p>
-<div class="grid">
-<a class="tile" href="#p/regras">Regras D12</a>
-<a class="tile" href="#p/sangue-bruxo">Heranças</a>
-<a class="tile" href="#p/licantropo">Classes amaldiçoadas</a>
-<a class="tile" href="#p/feiticos">Feitiços</a>
-<a class="tile" href="#p/rituais">Rituais</a>
-<a class="tile" href="#p/bestiario">Bestiário</a>
-<a class="tile" href="#t/ficha">Ficha do personagem</a>
-</div>
-<h2>Comece por aqui</h2>
-<ul>
-<li><a href="#p/como-editar">Como usar e editar</a> — escrever, formatar, criar páginas e fazer backup.</li>
-<li><a href="#t/ficha">Ficha do personagem</a> — a ficha automática original, embutida no site.</li>
-<li><a href="#t/oficina">Oficina de homebrew</a> — crie feitiços, rituais, itens e monstros; eles aparecem no compêndio.</li>
-</ul>
-<h2>Fontes</h2>
-<p>O conteúdo D12 vem da seção “D12: o Carmesim” da consulta A5E em português; a ficha e a árvore de habilidades estão incorporadas na íntegra. A5ESRD de levelup5e.com, sob CC BY 4.0; tradução Taverna do Velho, CC BY 4.0.</p>`},
+<p class="lead">Bruxos escondidos no meio dos mundanos, maldições e a Mão Carmesim. Aqui ficam as regras da nossa mesa, em D&amp;D 5e / A5E (a campanha começou em Fate).</p>
+<h2>Vai criar um personagem?</h2>
+<ol>
+<li>Escolha a herança: <a href="#p/sangue-bruxo">Sangue-Bruxo</a>, <a href="#p/duplico">Dúplico</a> ou <a href="#p/humano">Humano</a>.</li>
+<li>Escolha a classe. Veja o que muda nas <a href="#p/classes-a5e">classes do A5E</a>, ou olhe <a href="#p/licantropo">Licantropo</a> e <a href="#p/vampiro">Vampiro</a>.</li>
+<li>Preencha a <a href="#t/ficha">ficha</a>. O nível inicial sugerido é 3.</li>
+</ol>
+<h2>Durante o jogo</h2>
+<p>Para consultar: <a href="#p/regras">regras gerais</a>, <a href="#p/feiticos">feitiços</a>, <a href="#p/rituais">rituais</a>, <a href="#p/afinidade">afinidade</a> e <a href="#p/bestiario">bestiário</a>.</p>
+<p>Inventou um feitiço, item ou monstro? Cadastre na <a href="#t/oficina">oficina</a> e ele aparece na página certa.</p>
+<hr>
+<p><small>Base: A5ESRD de levelup5e.com, CC BY 4.0; tradução Taverna do Velho, CC BY 4.0.</small></p>`},
 {id:"como-editar",t:"Como usar e editar",c:"inicio",h:`
-<h2>Editar qualquer página</h2>
-<p>Em toda página há um botão <strong>Editar</strong>. Ele abre uma barra de ferramentas: negrito, itálico, sublinhado e riscado; títulos (H2/H3), parágrafo e citação; listas comum e numerada; <strong>tabelas</strong> (pergunta colunas×linhas); <strong>imagens</strong> (endereço ou arquivo do computador); separador; <strong>link</strong>; e <strong>dado de rolagem</strong> (⚄). As alterações salvam sozinhas enquanto você digita; “Concluir” volta à leitura e “Descartar” desfaz a edição inteira.</p>
-<h2>Criar páginas</h2>
-<p>Em “Minhas páginas”, no menu lateral, use <strong>+ Nova página</strong>: dê um título e escolha a seção. Toda página pode ser renomeada, movida, exportada como HTML ou excluída — as originais também.</p>
-<h2>Dados clicáveis</h2>
-<p>Qualquer “1d6”, “2d8+3”… escrito no compêndio vira um botão de dado: clique para rolar. O campo no rodapé do menu lateral rola qualquer expressão, tipo “4d6”.</p>
-<h2>Oficina de homebrew</h2>
-<p>Crie <strong>feitiços</strong> (aparecem na página Feitiços), <strong>rituais</strong> (na página Rituais), <strong>itens mágicos</strong> (em Itens mágicos) e <strong>monstros</strong> (no Bestiário). Dá para exportar e importar o homebrew em JSON, para compartilhar entre navegadores e jogadores.</p>
-<h2>Ferramentas</h2>
-<p>A <a href="#t/ficha">ficha</a> e a <a href="#t/arvore">árvore de habilidades</a> originais estão embutidas e funcionam dentro do site. A ficha salva os dados neste navegador; para levá-la a outro lugar, baixe o arquivo pela página dela.</p>
-<h2>Backup</h2>
-<p>Em <a href="#s">Ajustes</a>: exportar tudo (JSON), importar, restaurar as páginas originais (sem apagar as suas) ou limpar tudo. Imagens grandes demais podem estourar o limite do navegador — nesse caso exporte o backup e reduza as imagens.</p>`},
+<h2>Mexer numa página</h2>
+<p>Clique em Editar, escreva e clique em Concluir. O texto vai sendo salvo enquanto você digita. O botão ? da barra mostra os atalhos.</p>
+<p>Em "Mais opções" dá para renomear, mover, duplicar, excluir ou voltar a uma versão anterior.</p>
+<h2>Página nova</h2>
+<p>Use "Nova página" no menu. Serve para resumo de sessão, personagem, lugar, o que precisar.</p>
+<h2>Dados</h2>
+<p>Qualquer 1d6 ou 2d8+3 escrito no texto pode ser clicado para rolar. O campo no fim do menu rola o que você digitar.</p>
+<h2>Cópia de segurança</h2>
+<p>De vez em quando, vá em <a href="#s">Ajustes</a> e exporte tudo.</p>`},
 {id:"regras",t:"Regras gerais",c:"regras",h:`
 <p><em>Proposta de regras caseiras, para testar em mesa. Nível inicial sugerido: 3.</em></p>
 <p>A primeira versão usava o SRD de Fate, então os números foram reescalados para o d20.</p>
@@ -408,7 +429,7 @@ const SEED=[
 <tr><td>Meio-Dúplico</td><td>Enganação</td><td>Rosto Emprestado curto</td><td>Visão no escuro e Mente Espelhada</td></tr>
 <tr><td>Humano</td><td>Uma à escolha</td><td>Intrépido</td><td>Contatos</td></tr>
 </tbody></table>
-<p><small>Fonte: seção “D12: o Carmesim” da consulta A5E em português.</small></p>`},
+`},
 {id:"sangue-bruxo",t:"Herança: Sangue-Bruxo",c:"herancas",h:`
 <ul>
 <li><strong>Tamanho e deslocamento:</strong> Médio ou Pequeno, 9 m.</li>
@@ -594,13 +615,36 @@ const SEED=[
 <tr><td>Cataclísmica (C6)</td><td>17 ou mais</td><td>A entidade “desconhecida”</td></tr>
 </tbody></table>
 <p>O grau diz o tamanho do perigo para a cidade. Antes de cada combate, ajuste a quantidade de inimigos ao nível e ao tamanho do grupo.</p>`},
+{id:"afinidade",t:"Afinidade com os suportes",c:"magia",h:`
+<p class="lead">O suporte escolhido é a <strong>base</strong> do conjurador. Quanto mais perto da base estiver o suporte de um feitiço ou ritual, mais fácil é usá-lo.</p>
+<h2>O ciclo dos sentidos</h2>
+<p><strong>Visão → Audição → Tato → Paladar → Olfato → Visão</strong></p>
+<p>Os dois sentidos ao lado da base no ciclo são <strong>próximos</strong>. Os outros dois são <strong>distantes</strong>.</p>
+<table>
+<thead><tr><th>Base</th><th>Próximos</th><th>Distantes</th></tr></thead>
+<tbody>
+<tr><td>Visão</td><td>Audição, Olfato</td><td>Tato, Paladar</td></tr>
+<tr><td>Audição</td><td>Visão, Tato</td><td>Paladar, Olfato</td></tr>
+<tr><td>Tato</td><td>Audição, Paladar</td><td>Visão, Olfato</td></tr>
+<tr><td>Paladar</td><td>Tato, Olfato</td><td>Visão, Audição</td></tr>
+<tr><td>Olfato</td><td>Paladar, Visão</td><td>Audição, Tato</td></tr>
+</tbody></table>
+<h2>Efeitos</h2>
+<table>
+<thead><tr><th>Afinidade</th><th>Feitiço: mana</th><th>Feitiço: CD e ataque</th><th>Ritual: CD para aprender</th><th>Ritual: custo</th></tr></thead>
+<tbody>
+<tr><td><strong>Plena</strong> (a base)</td><td>Normal</td><td>+1</td><td>−2</td><td>1d6 a menos</td></tr>
+<tr><td><strong>Próxima</strong></td><td>+1</td><td>Normal</td><td>Normal</td><td>Normal</td></tr>
+<tr><td><strong>Distante</strong></td><td>+2</td><td>−1</td><td>+2</td><td>1d6 psíquico a mais</td></tr>
+</tbody></table>
+<p>Truques também pagam o mana extra. Quem não tem suporte (humanos) não tem afinidade: faz rituais pela regra normal.</p>`},
 {id:"feiticos",t:"Feitiços e suportes",c:"magia",h:`
 <p>Todo conjurador de feitiços (Bruxo ou Dúplico) tem um <strong>suporte</strong>: o sentido por onde expressa a magia.</p>
 <ul>
 <li><strong>Custo:</strong> mana igual ao círculo; truques são grátis.</li>
 <li><strong>Círculo máximo:</strong> 1º no nível 1, 2º no nível 5 e 3º no nível 11.</li>
 <li><strong>Quantidade:</strong> 2 de graça, mais 1 nos níveis 5, 11 e 17. Além disso, cada um custa 1 de recarga.</li>
-<li><strong>Fora do suporte:</strong> +1 de mana.</li>
+<li><strong>Fora do suporte:</strong> veja <a href="#p/afinidade">Afinidade com os suportes</a>.</li>
 <li><strong>CD e ataque:</strong> 8 + proficiência + atributo; ataque é proficiência + atributo.</li>
 <li><strong>Expressão elaborada:</strong> gastando também a ação bônus (música, dança), +2 na CD ou no ataque.</li>
 <li><strong>Casa da Magia:</strong> num lugar familiar, ganha um dado de especialização no ataque de feitiço.</li>
@@ -874,7 +918,7 @@ function drawNav(){
   if(q&&!ps.length)continue;
   html+="<h3>"+label+"</h3>";
   html+=ps.map(p=>'<a class="nl'+(route.v==="p"&&route.id===p.id?" on":"")+'" href="#p/'+p.id+'">'+esc(p.t)+"</a>").join("");
-  if(cat==="meus")html+='<button class="mini newp" data-act="newp">+ Nova página</button>';
+  if(cat==="meus")html+='<button class="mini newp" data-act="newp">Nova página</button>';
  }
  html+="<h3>Ferramentas</h3>"+TOOLS.map(([k,l])=>'<a class="nl'+(route.v==="t"&&route.id===k?" on":"")+'" href="#t/'+k+'">'+l+"</a>").join("");
  html+='<a class="nl'+(route.v==="s"?" on":"")+'" href="#s">Ajustes e backup</a>';
@@ -890,14 +934,15 @@ function draw(){
  scrollTo(0,0);
 }
 function viewPage(p){
- return '<div class="thead"><span class="kicker">'+esc(CATS[p.c]||"")+'</span><h1 class="pageT">'+esc(p.t)+'</h1>'+
+ return '<div class="thead"><h1 class="pageT">'+esc(p.t)+'</h1>'+
  '<div class="actions">'+
- '<button class="btn solid" data-act="edit">✎ Editar</button>'+
+ '<button class="btn solid" data-act="edit">Editar</button>'+
+ '<details class="mais"><summary>Mais opções</summary><div>'+
  '<button class="btn ghost" data-act="print">Imprimir</button>'+
  '<button class="btn ghost" data-act="rename">Renomear</button>'+
  '<button class="btn ghost" data-act="move">Mover</button>'+
  '<button class="btn ghost" data-act="exp">Exportar</button>'+
- '<button class="btn danger" data-act="del">Excluir</button></div>'+
+ '<button class="btn danger" data-act="del">Excluir</button></div></details></div>'+
  (p.u?'<p class="muted">Última edição: '+new Date(p.u).toLocaleString("pt-BR")+"</p>":"")+
  '</div><div id="toolbar" hidden>'+toolbarHTML()+'</div><article><div class="content" id="ed" data-pid="'+esc(p.id)+'">'+p.h+"</div></article>";
 }
@@ -912,7 +957,7 @@ function toolbarHTML(){
  +b("link","","🔗","Inserir link")+b("unlink","","⨯","Remover link")+b("img","","🖼","Imagem")+b("table","","▦","Tabela")+b("hr","","—","Separador")+b("dice","","⚄","Dado")
  +'<span class="sep"></span>'
  +b("undo","","↶","Desfazer")+b("redo","","↷","Refazer")+b("removeFormat","","⌫","Limpar formatação")
- +'<span class="end"><button class="btn solid mini" data-act="done">✓ Concluir</button><button class="btn ghost mini" data-act="revert">Descartar</button></span>';
+ +'<span class="end"><button class="btn solid mini" data-act="done">Concluir</button><button class="btn ghost mini" data-act="revert">Descartar</button></span>';
 }
 function pretty(){
  const ed=$("#ed");if(!ed)return;
@@ -922,7 +967,7 @@ function pretty(){
 }
 function renderHB(k){
  const L=S.hb[k];
- if(!L.length)return '<p class="muted">Nada aqui ainda — o que você criar na <a href="#t/oficina">Oficina de homebrew</a> aparece nesta página.</p>';
+ if(!L.length)return '<p class="muted">Ainda não tem nada aqui. Dá para criar na <a href="#t/oficina">oficina</a>.</p>';
  if(k==="fei")return '<div class="hbbox"><h3>Feitiços homebrew</h3><table><thead><tr><th>Feitiço</th><th>Suporte</th><th>Círculo</th><th>Efeito</th></tr></thead><tbody>'+L.map(e=>"<tr><td><b>"+esc(e.nome)+"</b></td><td>"+esc(e.sup)+"</td><td>"+esc(e.cir)+"</td><td>"+esc(e.efeito)+"</td></tr>").join("")+"</tbody></table></div>";
  if(k==="rit")return '<div class="hbbox"><h3>Rituais homebrew</h3><table><thead><tr><th>Ritual (dif.)</th><th>Suporte e expressão</th><th>Efeito</th><th>Custo</th><th>Componentes</th></tr></thead><tbody>'+L.map(e=>"<tr><td><b>"+esc(e.nome)+"</b> ("+esc(e.dif)+")</td><td>"+esc(e.sup)+", "+esc(e.exp)+"</td><td>"+esc(e.efeito)+"</td><td>"+esc(e.custo||"—")+"</td><td>"+esc(e.comp||"—")+"</td></tr>").join("")+"</tbody></table></div>";
  if(k==="mon")return '<div class="hbbox"><h3>Monstros homebrew</h3>'+L.map(e=>'<div class="card"><div class="chead"><b>'+esc(e.nome)+"</b><span>"+esc([e.grau&&"grau "+e.grau,e.nd&&"ND "+e.nd,e.tipo].filter(Boolean).join(" · "))+'</span></div><p>'+esc(e.desc)+"</p></div>").join("")+"</div>";
@@ -935,7 +980,7 @@ function startEdit(){
  const acts=$(".thead .actions");if(acts)acts.hidden=true;
  const ed=$("#ed");ed.querySelectorAll(".dice").forEach(d=>d.replaceWith(document.createTextNode(d.textContent)));ed.normalize();ed.contentEditable="true";ed.classList.add("editing");ed.focus();
 }
-function endEdit(){flushEdit();draw();toast("Página salva ✓")}
+function endEdit(){flushEdit();draw();toast("Página salva")}
 function revertEdit(){
  if(!editMode)return;
  if(!confirm("Descartar TODAS as alterações desta edição?"))return;
@@ -1060,10 +1105,10 @@ function exportPage(p){
 }
 // ---------- oficina ----------
 const HBF={
- fei:{lab:"Feitiços",ic:"✦",fields:[{n:"nome",l:"Nome",t:"i"},{n:"sup",l:"Suporte",t:"s",o:SUPOS},{n:"cir",l:"Círculo",t:"s",o:["Truque","1º","2º","3º"]},{n:"efeito",l:"Efeito",t:"a",w:1}]},
- rit:{lab:"Rituais",ic:"⚗",fields:[{n:"nome",l:"Nome",t:"i"},{n:"dif",l:"Dificuldade",t:"s",o:["2","3","4"]},{n:"sup",l:"Suporte",t:"s",o:SUPOS},{n:"exp",l:"Expressão",t:"s",o:["Dança","Escrita","Música","Vocalização","Visualização"]},{n:"efeito",l:"Efeito",t:"a",w:1},{n:"custo",l:"Custo",t:"i"},{n:"comp",l:"Componentes",t:"i"}]},
- item:{lab:"Itens mágicos",ic:"◈",fields:[{n:"nome",l:"Nome",t:"i"},{n:"tipo",l:"Tipo",t:"s",o:["Talismã","Amuleto","Medalhão","Poção","Varinha","Livro","Outro"]},{n:"rar",l:"Raridade",t:"s",o:["Comum","Incomum","Rara","Muito rara","Lendária"]},{n:"desc",l:"Descrição",t:"a",w:1}]},
- mon:{lab:"Monstros",ic:"☠",fields:[{n:"nome",l:"Nome",t:"i"},{n:"nd",l:"ND",t:"i"},{n:"grau",l:"Grau (Escala Ganzer)",t:"s",o:["O1","I3","D4","C5","C6","—"]},{n:"tipo",l:"Tipo",t:"s",o:["Demônio","Besta","Humanoide","Morto-vivo","Espírito","Fada","Outro"]},{n:"desc",l:"Traços e ações",t:"a",w:1}]}
+ fei:{lab:"Feitiços",ic:"",fields:[{n:"nome",l:"Nome",t:"i"},{n:"sup",l:"Suporte",t:"s",o:SUPOS},{n:"cir",l:"Círculo",t:"s",o:["Truque","1º","2º","3º"]},{n:"efeito",l:"Efeito",t:"a",w:1}]},
+ rit:{lab:"Rituais",ic:"",fields:[{n:"nome",l:"Nome",t:"i"},{n:"dif",l:"Dificuldade",t:"s",o:["2","3","4"]},{n:"sup",l:"Suporte",t:"s",o:SUPOS},{n:"exp",l:"Expressão",t:"s",o:["Dança","Escrita","Música","Vocalização","Visualização"]},{n:"efeito",l:"Efeito",t:"a",w:1},{n:"custo",l:"Custo",t:"i"},{n:"comp",l:"Componentes",t:"i"}]},
+ item:{lab:"Itens mágicos",ic:"",fields:[{n:"nome",l:"Nome",t:"i"},{n:"tipo",l:"Tipo",t:"s",o:["Talismã","Amuleto","Medalhão","Poção","Varinha","Livro","Outro"]},{n:"rar",l:"Raridade",t:"s",o:["Comum","Incomum","Rara","Muito rara","Lendária"]},{n:"desc",l:"Descrição",t:"a",w:1}]},
+ mon:{lab:"Monstros",ic:"",fields:[{n:"nome",l:"Nome",t:"i"},{n:"nd",l:"ND",t:"i"},{n:"grau",l:"Grau (Escala Ganzer)",t:"s",o:["O1","I3","D4","C5","C6","—"]},{n:"tipo",l:"Tipo",t:"s",o:["Demônio","Besta","Humanoide","Morto-vivo","Espírito","Fada","Outro"]},{n:"desc",l:"Traços e ações",t:"a",w:1}]}
 };
 function fieldHTML(f,v){
  if(f.t==="s")return "<label>"+f.l+'<select name="'+f.n+'">'+f.o.map(o=>"<option"+(v&&v[f.n]===o?" selected":"")+">"+o+"</option>").join("")+"</select></label>";
@@ -1072,38 +1117,41 @@ function fieldHTML(f,v){
 }
 function viewOficina(){
  const F=HBF[hbTab];const editing=S.hb[hbTab].find(x=>x.id===hbEdit)||null;
- const tabs=Object.entries(HBF).map(([k,v])=>'<button class="tab'+(k===hbTab?" on":"")+'" data-act="hbtab" data-k="'+k+'">'+v.ic+" "+v.lab+"</button>").join("");
+ const tabs=Object.entries(HBF).map(([k,v])=>'<button class="tab'+(k===hbTab?" on":"")+'" data-act="hbtab" data-k="'+k+'">'+v.lab+"</button>").join("");
  const form='<form id="hbf" data-eid="'+(editing?editing.id:"")+'">'+F.fields.map(f=>fieldHTML(f,editing)).join("")+'<div class="actions"><button class="btn solid" type="submit">'+(editing?"Salvar alteração":"Adicionar ao compêndio")+"</button>"+(editing?'<button type="button" class="btn ghost" data-act="hbcancel">Cancelar edição</button>':"")+"</div></form>";
  const list=S.hb[hbTab].map(e=>{
   const meta=[e.sup,e.cir,e.dif&&("dif. "+e.dif),e.exp,e.tipo,e.rar,e.grau,e.nd&&("ND "+e.nd)].filter(Boolean).join(" · ");
   const desc=e.efeito||e.desc||"";
   return '<div class="card"><div class="chead"><b>'+esc(e.nome)+"</b><span>"+esc(meta)+'</span><span class="cbtns"><button class="mini" data-act="hbedit" data-id="'+e.id+'">editar</button><button class="mini" data-act="hbdel" data-id="'+e.id+'">excluir</button></span></div>'+(desc?"<p>"+esc(desc)+"</p>":"")+(e.custo?'<p class="muted">Custo: '+esc(e.custo)+" · Componentes: "+esc(e.comp||"—")+"</p>":"")+"</div>";
  }).join("")||'<p class="muted">Nada criado ainda neste tipo. O que você criar entra no compêndio automaticamente.</p>';
- return '<div class="thead"><span class="kicker">Ferramenta</span><h1 class="pageT">Oficina de homebrew</h1><p>Crie coisas do Carmesim: feitiços entram na página <a href="#p/feiticos">Feitiços</a>, rituais em <a href="#p/rituais">Rituais</a>, monstros no <a href="#p/bestiario">Bestiário</a> e itens em <a href="#p/itens">Itens mágicos</a>.</p></div><div class="tabs">'+tabs+'</div><div class="oficina"><h2 style="margin-top:14px">'+F.ic+" "+F.lab+(editing?" — editando":"")+"</h2>"+form+"<h2>"+F.lab+" criados ("+S.hb[hbTab].length+")</h2>"+list+'<h2>Compartilhar</h2><p class="muted">Exporte o homebrew em JSON para levar a outro navegador ou enviar a alguém; importar mescla pelo nome (entradas com o mesmo nome são substituídas).</p><div class="actions"><button class="btn ghost" data-act="exp-hb">Exportar homebrew</button><button class="btn ghost" data-act="imp-hb">Importar homebrew</button></div></div>';
+ return '<div class="thead"><h1 class="pageT">Oficina de homebrew</h1><p>O que for criado aqui entra sozinho no site: feitiços na página <a href="#p/feiticos">Feitiços</a>, rituais em <a href="#p/rituais">Rituais</a>, monstros no <a href="#p/bestiario">Bestiário</a> e itens em <a href="#p/itens">Itens mágicos</a>.</p></div><div class="tabs">'+tabs+'</div><div class="oficina"><h2 style="margin-top:14px">'+F.lab+(editing?" — editando":"")+"</h2>"+form+"<h2>"+F.lab+" criados ("+S.hb[hbTab].length+")</h2>"+list+'<h2>Compartilhar</h2><p class="muted">Exporte o homebrew em JSON para levar a outro navegador ou enviar a alguém; importar mescla pelo nome (entradas com o mesmo nome são substituídas).</p><div class="actions"><button class="btn ghost" data-act="exp-hb">Exportar homebrew</button><button class="btn ghost" data-act="imp-hb">Importar homebrew</button></div></div>';
 }
 function hbSubmit(f){
  const F=HBF[hbTab];const e={id:f.dataset.eid||uid()};
  F.fields.forEach(fd=>{e[fd.n]=(f.elements[fd.n].value||"").trim()});
  if(!e.nome){toast("Dê um nome à criação");return}
  S.hb[hbTab]=S.hb[hbTab].filter(x=>x.id!==e.id);
- S.hb[hbTab].push(e);hbEdit=null;save();draw();toast("Entrou no compêndio ✓");
+ S.hb[hbTab].push(e);hbEdit=null;save();draw();toast("Adicionado");
 }
 // ---------- ferramentas ----------
-function SRC(k){const el=document.getElementById("src-"+k);return el.textContent.split("<\\/script").join("</scr"+"ipt")}
+function SRC(k){const h=document.getElementById("src-"+k).textContent.split("<\\/script").join("</scr"+"ipt");
+ if(k!=="ficha")return h;
+ const hb=JSON.stringify({fei:S.hb.fei,rit:S.hb.rit}).replace(/</g,"\\u003c");
+ return h.replace("<script>",()=>"<script>window.HB="+hb+"</scr"+"ipt><script>")}
 function viewTool(k){
- const cfg={ficha:{title:"Ficha D12: o Carmesim",note:"A ficha calcula modificadores, perícias, vida, mana e carga — e salva sozinha no navegador, mesmo aqui dentro. Para levar a outro lugar, baixe o arquivo."},
+ const cfg={ficha:{title:"Ficha D12: o Carmesim",note:"Os números se calculam sozinhos. A ficha fica salva neste navegador; para levar a outro, exporte o personagem."},
  arvore:{title:"Árvore de habilidades",note:"Escolha a classe amaldiçoada e a espécie ou linhagem, toque num nó para ler a regra e ajuste o nível para ver o que está liberado."}}[k];
- return '<div class="thead"><span class="kicker">Ferramenta</span><h1 class="pageT">'+cfg.title+'</h1><div class="actions"><button class="btn solid" data-act="dl-'+k+'">⤓ Baixar arquivo</button><button class="btn ghost" data-act="rl-'+k+'">↻ Recarregar</button></div><p class="muted">'+cfg.note+"</p></div><iframe"+' id="ifr" title="'+cfg.title+'"></iframe>';
+ return '<div class="thead"><h1 class="pageT">'+cfg.title+'</h1><div class="actions"><button class="btn solid" data-act="dl-'+k+'">Baixar arquivo</button><button class="btn ghost" data-act="rl-'+k+'">Recarregar</button></div><p class="muted">'+cfg.note+"</p></div><iframe"+' id="ifr" title="'+cfg.title+'"></iframe>';
 }
 // ---------- ajustes ----------
 function viewSettings(){
  const th=t=>'<button class="btn'+(S.theme===t?" solid":"")+'" data-act="settheme" data-v="'+t+'">'+({auto:"Automático",light:"Claro",dark:"Escuro"})[t]+"</button>";
- return '<div class="thead"><span class="kicker">Ajustes</span><h1 class="pageT">Ajustes e backup</h1></div><div class="oficina" style="padding-top:0">'
+ return '<div class="thead"><h1 class="pageT">Ajustes e backup</h1></div><div class="oficina" style="padding-top:0">'
  +"<h2>Tema</h2><div class=\"actions\">"+th("auto")+th("light")+th("dark")+"</div>"
  +'<h2>Backup</h2><p class="muted">Páginas e homebrew ficam na nuvem, compartilhados entre vocês. Exporte um arquivo JSON para guardar uma cópia; importar substitui o conteúdo atual <b>para os dois</b>. A ficha e o histórico de versões ficam só neste navegador.</p><div class="actions"><button class="btn solid" data-act="exp-back">Exportar tudo</button><button class="btn ghost" data-act="imp-back">Importar backup</button></div>'
  +'<h2>Restaurar</h2><p class="muted">Repõe as páginas originais do compêndio (regras, magia, bestiário). Suas páginas e o homebrew continuam.</p><div class="actions"><button class="btn" data-act="restore">Restaurar páginas originais</button></div>'
  +'<h2>Cópia local</h2><p class="muted">Apaga a cópia guardada neste navegador e recarrega. O conteúdo da nuvem não é apagado.</p><div class="actions"><button class="btn danger" data-act="wipe">Limpar cópia local</button></div>'
- +'<h2>Sobre</h2><p>Feito para organizar a campanha <em>D12: o Carmesim</em>. Conteúdo: seção D12 da consulta A5E em português (A5ESRD de levelup5e.com, CC BY 4.0; tradução Taverna do Velho, CC BY 4.0) e as ferramentas ficha e árvore embutidas na íntegra.</p><p class="muted">Se algo sumir, use o backup. Se o navegador reclamar de espaço, exporte, limpe imagens grandes e importe de volta.</p></div>';
+ +'<h2>Créditos</h2><p>A5ESRD de levelup5e.com, CC BY 4.0; tradução Taverna do Velho, CC BY 4.0.</p></div>';
 }
 // ---------- eventos ----------
 document.addEventListener("click",e=>{
@@ -1138,7 +1186,7 @@ document.addEventListener("click",e=>{
  else if(a==="restore"){
   if(!confirm("Restaurar as páginas originais do compêndio? Edições feitas nelas (suas e da outra pessoa) serão substituídas; páginas criadas e o homebrew continuam."))return;
   SEED.forEach(sp=>{const i=S.pages.findIndex(p=>p.id===sp.id);if(i>=0)S.pages[i]={id:sp.id,t:sp.t,c:sp.c,h:sp.h,u:0};else S.pages.push({id:sp.id,t:sp.t,c:sp.c,h:sp.h,u:0})});
-  save();draw();toast("Páginas originais restauradas ✓");
+  save();draw();toast("Páginas originais restauradas");
  }
  else if(a==="wipe"){
   confWipe++;
@@ -1165,7 +1213,7 @@ $("#fileb").addEventListener("change",e=>{
   d.pages=d.pages.filter(p=>!REMOVIDAS.has(p.id));S=d;TXT={};if(!S.theme)S.theme="auto";
   ["fei","rit","item","mon"].forEach(k=>{S.hb[k]=S.hb[k]||[]});
   SEED.forEach(sp=>{if(!S.pages.some(p=>p.id===sp.id))S.pages.push({id:sp.id,t:sp.t,c:sp.c,h:sp.h,u:0})});
-  save();applyTheme();go("p","inicio");draw();toast("Backup importado ✓");
+  save();applyTheme();go("p","inicio");draw();toast("Backup importado");
  }catch(x){toast("Arquivo inválido — use um backup exportado por este site")}};
  r.readAsText(f);
 });
