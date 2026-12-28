@@ -18,7 +18,7 @@ service cloud.firestore {
 ```
 
 4. Configurações do projeto > Seus apps > Web (</>). Copie os valores para o `config.js`.
-5. No GitHub, crie um repositório, envie `index.html`, `sync.js` e `config.js`, e ative Settings > Pages (branch main).
+5. No GitHub, crie um repositório, envie `index.html`, `sync.js`, `qol.js` e `config.js`, e ative Settings > Pages (branch main).
 6. No Firebase: Authentication > Configurações > Domínios autorizados > adicione `SEUUSUARIO.github.io`.
 
 Seu amigo só abre o link e clica em "Entrar com Google".

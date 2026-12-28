@@ -15,9 +15,15 @@ const app=initializeApp(firebaseConfig),auth=A.getAuth(app),db=F.getFirestore(ap
 
 const known=new Map();let ready=false,stop=null;
 const sig=p=>JSON.stringify([p.t,p.c,p.h]);
-const send=(id,data,s)=>{const before=known.get(id);known.set(id,s);
-  F.setDoc(F.doc(db,"site",id),data).catch(()=>{known.set(id,before);
-  toast("⚠ Não salvou na nuvem (sem permissão ou página acima de 1 MB).",1)})};
+// indicador de salvamento na barra de cima
+const nuvem=document.createElement("span");nuvem.className="sub";nuvem.setAttribute("role","status");
+let pending=0,failed=false;
+const status=()=>nuvem.textContent=!navigator.onLine?"⚠ sem internet":failed?"⚠ não salvou":pending?"☁ salvando…":"☁ salvo";
+addEventListener("online",status);addEventListener("offline",status);
+addEventListener("beforeunload",e=>{if(pending||failed){e.preventDefault();e.returnValue=""}});
+const send=(id,data,s)=>{const before=known.get(id);known.set(id,s);pending++;status();
+  F.setDoc(F.doc(db,"site",id),data).then(()=>{failed=false},()=>{known.set(id,before);failed=true;
+  toast("⚠ Não salvou na nuvem (sem permissão ou página acima de 1 MB).",1)}).finally(()=>{pending--;status()})};
 
 const localSave=save;
 save=function(){
@@ -41,25 +47,48 @@ function receive(snap){
     for(const p of S.pages)known.set("p_"+p.id,sig(p));
     known.set("hb",JSON.stringify(S.hb));
   }
-  let changed=false;
+  let changed=false,left=null,copied=false;
   for(const c of snap.docChanges()){
     if(c.doc.metadata.hasPendingWrites||c.type==="removed")continue;
     const d=c.doc.data(),id=c.doc.id;
+    if(REMOVIDAS.has(d.id))continue;
     if(id==="hb"){if(known.get(id)!==d.json){S.hb=JSON.parse(d.json);known.set(id,d.json);changed=true}continue}
     const i=S.pages.findIndex(p=>p.id===d.id),s=d.del?"del":sig(d);
     if(!first&&known.get(id)===s)continue;
-    if(editMode&&d.id===route.id)toast("⚠ A outra pessoa alterou esta página. Copie seu texto antes de sair da edição.",1);
+    // a outra pessoa mexeu na página que está aberta no editor
+    const ed=document.querySelector("#ed");
+    if(!first&&editMode&&ed?.dataset.pid===d.id&&i>=0){
+      const mine=S.pages[i],local=snapshotHTML(),unsaved=local!==mine.h;
+      if(d.del||d.h!==mine.h){
+        window.guardar?.(d.id,local);
+        clearTimeout(tmr);editMode=false;left=d.id;
+        if(unsaved||(d.del&&dirty)){ // nada se perde: o seu texto vira uma página à parte
+          const copy={id:uid(),t:mine.t+" (minha versão)",c:mine.c,h:local,u:Date.now()};
+          S.pages.push(copy);copied=true;left=copy.id;
+          toast('⚠ A outra pessoa mudou esta página. Seu texto está em "'+copy.t+'".',1);
+        }else toast(d.del?"A outra pessoa excluiu esta página.":"Página atualizada pela outra pessoa. Saí da edição.",1);
+        dirty=false;
+      }
+    }
     if(d.del){if(i>=0)S.pages.splice(i,1)}
     else{const p={id:d.id,t:d.t,c:d.c,h:d.h,u:d.u};if(i>=0)S.pages[i]=p;else S.pages.push(p)}
     known.set(id,s);changed=true;
   }
   ready=true;gate.hidden=true;gate.style.display="none";
+  if(copied)save();
+  if(first){document.querySelector("#wrap").inert=false;status()}
   if(changed||first){TXT={};localSave();
-    if(!editMode&&(first||route.v==="p"))draw();else drawNav()}
+    const oficina=route.v==="t"&&route.id==="oficina"&&!document.activeElement?.closest("#hbf,#busca");
+    if(left){ // vai para a cópia; se a página sumiu sem cópia, para o Início
+      const alvo=S.pages.some(p=>p.id===left)?left:"inicio";
+      if(alvo!==route.id){go("p",alvo);route={v:"p",id:alvo}}
+    }
+    if(!editMode&&(first||route.v==="p"||oficina)){const y=scrollY;draw();if(!left)scrollTo(0,y)}else drawNav()}
 }
 
 const out=document.createElement("button");out.textContent="Sair";out.onclick=()=>A.signOut(auth).then(()=>location.reload());
-document.querySelector(".topbar").append(out);
+document.querySelector(".topbar").append(nuvem,out);
+document.querySelector("#wrap").inert=true; // nada de atalhos atrás da tela de login
 btn.onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(()=>msg.textContent="O login falhou. Abra no Chrome ou Safari e permita pop-ups.");
 
 A.onAuthStateChanged(auth,user=>{
