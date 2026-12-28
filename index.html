@@ -1,0 +1,1431 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>o Carmesim — compêndio & oficina</title>
+<meta name="description" content="Compêndio editável da campanha D12: o Carmesim — regras, heranças, classes amaldiçoadas, feitiços, rituais, bestiário, o mundo do Acervo Mágico, ficha de personagem e oficina de homebrew.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 12c14 20 26 34 26 50a26 26 0 1 1-52 0C24 46 36 32 50 12Z' fill='%239b1230'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2efe7;--card:#fdfcf8;--ink:#26203a;--dim:#6f6a80;--red:#9b1230;--red2:#6f0c22;--on:#fff;--line:#ddd5c4;--soft:#e9e2d1;--code:#f0ead9;--shadow:0 10px 30px rgba(38,32,58,.14)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151020;--card:#1f1830;--ink:#eae5f4;--dim:#9c97b4;--red:#e0566f;--red2:#8f2a43;--on:#1a1220;--line:#372b52;--soft:#191228;--code:#241c38;--shadow:0 10px 30px rgba(0,0,0,.5)}}
+:root[data-theme=dark]{--bg:#151020;--card:#1f1830;--ink:#eae5f4;--dim:#9c97b4;--red:#e0566f;--red2:#8f2a43;--on:#1a1220;--line:#372b52;--soft:#191228;--code:#241c38;--shadow:0 10px 30px rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans","Segoe UI",system-ui,sans-serif}
+a{color:var(--red)} a:hover{color:var(--red2)}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.topbar .brand{font:400 1.25rem "IM Fell English",Georgia,serif;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.topbar .sub{color:var(--dim);font-size:.85em;font-style:italic}
+.topbar .grow{flex:1}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--red)}
+.icon{width:36px;height:32px;display:inline-flex;align-items:center;justify-content:center;padding:0;font-size:1.05em}
+#wrap{display:grid;grid-template-columns:276px 1fr;min-height:calc(100vh - 49px)}
+#nav{background:var(--card);border-right:1px solid var(--line);padding:12px 12px 20px;overflow:auto;height:calc(100vh - 49px);position:sticky;top:49px;display:flex;flex-direction:column;gap:10px}
+#nav::-webkit-scrollbar{width:8px}#nav::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+#q{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;color:var(--ink)}
+#q:focus{outline:2px solid var(--red);border-color:transparent}
+#list{display:flex;flex-direction:column;gap:2px}
+#list h3{margin:14px 0 4px;font:400 .82rem "IM Fell English",serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:3px}
+#list .nl{display:block;padding:4px 10px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:.97em;line-height:1.25}
+#list .nl:hover{background:var(--soft)}
+#list .nl.on{background:var(--soft);color:var(--red);font-weight:700;border-left:3px solid var(--red)}
+.mini{font-size:.8rem;padding:3px 9px;border-radius:6px}
+.newp{margin-top:6px}
+.roller{margin-top:auto;display:flex;gap:6px;align-items:center;padding-top:12px;border-top:1px dashed var(--line)}
+.roller span{font-size:1.2em;color:var(--red)}
+.roller input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:4px 8px;color:var(--ink);font:inherit}
+.roller button{padding:4px 10px}
+main{padding:0 0 80px}
+.thead{max-width:860px;margin:0 auto;padding:26px 22px 0}
+.kicker{font-variant:small-caps;letter-spacing:.12em;color:var(--red);font-weight:700;font-size:.9em}
+.pageT{font:400 2.15rem/1.12 "IM Fell English",Georgia,serif;margin:.15em 0 .25em}
+.lead{font-size:1.12em}
+.muted{color:var(--dim)} small{color:var(--dim)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.btn{border:1px solid var(--red);color:var(--red);background:transparent;border-radius:9px;padding:6px 14px;font-weight:700}
+.btn:hover{background:var(--red);color:var(--on)}
+.btn.solid{background:var(--red);color:var(--on)}
+.btn.solid:hover{background:var(--red2);border-color:var(--red2)}
+.btn.ghost{border-color:var(--line);color:var(--ink);font-weight:400}
+.btn.ghost:hover{border-color:var(--red);color:var(--red);background:transparent}
+.btn.danger{border-color:#a33;color:#c33} .btn.danger:hover{background:#a33;color:#fff;border-color:#a33}
+article{max-width:860px;margin:0 auto;padding:6px 22px 60px}
+article h2{font:400 1.55rem "IM Fell English",Georgia,serif;margin:1.9em 0 .45em;padding-bottom:.18em;border-bottom:2px solid var(--red)}
+article h3{font:400 1.22rem "IM Fell English",Georgia,serif;margin:1.5em 0 .35em;color:var(--dim)}
+article h4{margin:1.2em 0 .3em}
+article p{margin:.55em 0}
+article ul,article ol{padding-left:1.35em;margin:.5em 0}
+article li{margin:.22em 0}
+article blockquote{margin:1em 0;padding:.15em 1em;border-left:3px solid var(--red);color:var(--dim);font-style:italic}
+article blockquote p{margin:.35em 0}
+article hr{border:0;border-top:1px solid var(--line);margin:1.6em auto;width:60%}
+article code{background:var(--code);border-radius:5px;padding:1px 5px;font-size:.9em}
+article pre{background:var(--code);border-radius:9px;padding:12px;overflow:auto}
+article img{max-width:100%;border-radius:10px}
+.tw{overflow-x:auto;margin:1em 0}
+article table{border-collapse:collapse;width:100%;font-size:.93em}
+article th{background:var(--ink);color:var(--bg);font-variant:small-caps;letter-spacing:.04em;font-weight:700}
+article th,article td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+article tbody tr:nth-child(even){background:var(--soft)}
+.todo{border:1px dashed var(--line);border-radius:9px;padding:10px 14px;color:var(--dim);font-style:italic;background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:16px 0}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:10px 12px;font-weight:700;color:var(--ink)!important;text-decoration:none;font-size:.95em}
+.tile:hover{border-color:var(--red);box-shadow:var(--shadow)}
+.dice{display:inline-block;background:var(--red);color:var(--on);border-radius:6px;padding:0 7px;margin:0 1px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;line-height:1.45;white-space:nowrap}
+.dice:hover{background:var(--red2)}
+.hbbox{background:var(--card);border:1px solid var(--red);border-radius:12px;margin:1.5em 0;padding:12px 16px;box-shadow:var(--shadow)}
+.hbbox h3{margin:.1em 0 .5em;color:var(--red);font-size:1.05rem}
+.hbmark{margin:1.2em 0}
+.editing .hbmark{border:1px dashed var(--red);border-radius:8px;padding:6px 10px}
+.editing .hbmark::before{content:"♢ entradas de homebrew aparecem aqui (não apague)";color:var(--dim);font-style:italic;font-size:.85em}
+#toolbar{position:sticky;top:56px;z-index:30;max-width:860px;margin:8px auto 0;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#toolbar .tb{min-width:32px;height:30px;padding:0 7px;border-radius:7px;font-size:.92em}
+#toolbar .tb:hover{border-color:var(--red);color:var(--red);background:var(--soft)}
+#toolbar .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+#toolbar .end{margin-left:auto;display:flex;gap:6px}
+#toolbar b{font-family:Georgia,serif}
+#ed.editing{outline:2px dashed var(--red);outline-offset:6px;border-radius:4px}
+#ed.editing:focus{outline-style:solid}
+#ifr{width:100%;height:calc(100vh - 215px);min-height:420px;border:1px solid var(--line);border-radius:12px;background:#fff;display:block;max-width:1040px;margin:0 auto;box-shadow:var(--shadow)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;max-width:860px;margin:0 auto;padding:0 22px}
+.tab{border-radius:20px;padding:5px 14px}
+.tab.on{background:var(--red);color:var(--on);border-color:var(--red);font-weight:700}
+.oficina{max-width:860px;margin:0 auto;padding:14px 22px 60px}
+.oficina form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;box-shadow:var(--shadow)}
+.oficina form .wide,.oficina form .actions{grid-column:1/-1}
+.oficina form label{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:.9em;color:var(--dim)}
+.oficina form input,.oficina form select,.oficina form textarea{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 9px;font:inherit;color:var(--ink);width:100%}
+.oficina form textarea{min-height:64px;resize:vertical}
+.card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 14px;margin:8px 0}
+.card .chead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card .chead b{font-size:1.05em}
+.card .chead>span{color:var(--dim);font-size:.9em}
+.card .cbtns{margin-left:auto;display:flex;gap:4px}
+.card p{margin:.4em 0;font-size:.95em}
+#overlay{position:fixed;inset:0;background:rgba(20,12,34,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:18px}
+.mcard{background:var(--card);border-radius:14px;border-top:4px solid var(--red);box-shadow:var(--shadow);padding:20px 22px;max-width:430px;width:100%}
+.mcard h3{margin:.2em 0 .7em;font:400 1.4rem "IM Fell English",serif}
+.mcard label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.9em;color:var(--dim);margin:10px 0}
+.mcard input,.mcard select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;color:var(--ink);width:100%}
+.mcard .actions{justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:22px;font-weight:700;opacity:0;transition:.25s;z-index:70;pointer-events:none;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.bubble{position:fixed;z-index:80;background:var(--ink);color:var(--bg);border:1px solid var(--red);border-radius:11px;padding:6px 14px;text-align:center;box-shadow:var(--shadow);animation:pop .18s}
+.bubble b{display:block;font:700 1.5rem/1 Georgia,serif}
+.bubble small{color:inherit}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+@media(max-width:920px){
+ #wrap{grid-template-columns:1fr}
+ #nav{position:fixed;left:0;top:49px;bottom:0;height:auto;width:280px;transform:translateX(-105%);transition:transform .22s;z-index:50;box-shadow:var(--shadow)}
+ body.navopen #nav{transform:none}
+}
+.oficina h2{font:400 1.5rem "IM Fell English",Georgia,serif;margin:1.8em 0 .5em;padding-bottom:.18em;border-bottom:2px solid var(--red)}
+@media print{
+ .topbar,#nav,#toolbar,.actions,.tabs,#toast{display:none!important}
+ #wrap{display:block} main{padding:0}
+ #ed.editing{outline:none}
+ article,.thead{max-width:none}
+ body{background:#fff}
+ .dice{background:#9b1230;color:#fff}
+}
+</style></head><body>
+<div class="topbar">
+ <button class="icon" id="menu" aria-label="Abrir menu">☰</button>
+ <a class="brand" href="#p/inicio">o Carmesim</a><span class="sub">compêndio &amp; oficina</span>
+ <span class="grow"></span>
+ <button class="icon" data-act="theme" title="Tema: auto / claro / escuro">◐</button>
+</div>
+<div id="wrap">
+ <aside id="nav" aria-label="Navegação">
+  <input id="q" type="search" placeholder="Buscar página… ( / )">
+  <nav id="list"></nav>
+  <div class="roller"><span title="Rolagem de dados">⚄</span><input id="rollq" placeholder="2d6+3" aria-label="Expressão de dado"><button data-act="rollq" class="mini">rolar</button></div>
+ </aside>
+ <main id="main"></main>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="fileb" accept="application/json,.json" hidden>
+<input type="file" id="fileh" accept="application/json,.json" hidden>
+<div id="overlay" hidden></div>
+<div id="toast" role="status"></div>
+<script type="text/plain" id="src-ficha"><!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ficha D12: o Carmesim</title>
+<meta name="claude:search" content="Ficha de personagem automática para a campanha D12: o Carmesim, homebrew de D&D 5e e A5E. Calcula modificadores, perícias, vida, mana, recarga e carga. Visual em pergaminho e vinho, com retrato oval.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fff;--fg:#0a0a0a;--soft:#666;--red:#9b1020;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141012;--fg:#f4eeee;--soft:#a99;--red:#e0586a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141012;--fg:#f4eeee;--soft:#a99;--red:#e0586a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 Montserrat,sans-serif}
+main{max-width:900px;margin:auto;padding:12px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0}
+h1{font-size:2rem}h2{background:var(--fg);color:var(--bg);padding:2px 12px;font-size:1.6rem;margin:22px 0 10px}
+input,select,textarea,button{font:inherit;color:var(--fg);background:var(--bg);border:0;border-bottom:2px solid var(--fg);padding:4px;min-width:0;width:100%}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--red)}
+button{border:2px solid var(--fg);cursor:pointer;width:auto;padding:6px 12px;font-weight:700}
+textarea{border:1px solid var(--soft);min-height:70px;resize:vertical}
+:focus-visible{outline:3px solid var(--red)}
+label{display:block;font-weight:700}[hidden]{display:none!important}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.p{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;text-align:center}
+.p div{width:104px;height:100px;clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%);background:var(--fg);color:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;padding-top:8px;font-size:11px;font-weight:700}
+.p b{font:1.8rem/1.1 Anton,Impact,sans-serif}
+.p input{width:52px;text-align:center;background:none;color:inherit;border-color:currentColor;padding:0}
+.sk{columns:2 240px}.sk label{display:flex;gap:8px;align-items:center;font-weight:400;break-inside:avoid;padding:2px 0}
+.sk b{margin-left:auto;font-family:Anton,Impact,sans-serif;font-size:1.1rem}
+.r{display:grid;grid-template-columns:1fr 70px;gap:8px}
+small{color:var(--soft)}#peso.over{color:var(--red);font-weight:700}
+details{border-bottom:2px solid var(--fg);padding:4px 0}summary{cursor:pointer}details label input{width:18px}#armas .g{margin:6px 0}
+header{border-bottom:3px solid var(--fg);padding-bottom:8px;margin-bottom:12px}
+.p.mini{justify-content:flex-start;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.p.mini div{width:auto;height:auto;clip-path:none;background:none;color:var(--fg);border:2px solid var(--fg);padding:3px}.p.mini b{font-size:1.25rem}
+nav{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}nav button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+#alerta{margin:6px 0;color:var(--red);font-weight:700}#alerta:empty{display:none}
+.sk{columns:2 260px}section>h2:first-child{margin-top:0}
+</style></head><body><main>
+<header><h1>D12: o Carmesim</h1><div class="p mini" id="est"></div><p id="alerta" role="status"></p><nav><button data-aba="0" aria-pressed="true">Personagem</button><button data-aba="1" aria-pressed="false">Perícias</button><button data-aba="2" aria-pressed="false">Combate</button><button data-aba="3" aria-pressed="false">Magia</button><button data-aba="4" aria-pressed="false">Mochila</button></nav></header>
+<section class="aba"><div class="g">
+<label>Nome<input id="nome"></label>
+<label>Raça<select id="raca"><option>Bruxo pleno</option><option>Meio-Bruxo</option><option>Dúplico pleno</option><option>Meio-Dúplico</option><option>Humano</option></select></label>
+<label id="lsup">Suporte<select id="sup"><option>Paladar</option><option>Olfato</option><option>Tato</option><option>Audição</option><option>Visão</option></select></label>
+<label>Dádiva<select id="dad"></select></label>
+<label id="lpar">Paradigma (nível 10)<select id="par"></select></label>
+<label>Idade<input id="idade" type="number" min="0"></label>
+<label>Idiomas<input id="idiomas"></label>
+<label>Antecedente<input id="antec"></label>
+<label>Destino<input id="dest"></label>
+<label>Classe<select id="cls"><option>Adepto</option><option>Arauto</option><option selected>Bardo</option><option>Bruxo</option><option>Clérigo</option><option>Druida</option><option>Feiticeiro</option><option>Furioso</option><option>Guerreiro</option><option>Ladino</option><option>Mago</option><option>Marechal</option><option>Patrulheiro</option><option>Licantropo</option><option>Vampiro</option></select></label>
+<label id="lsub">Espécie ou linhagem<select id="subc"></select></label>
+<label>Nível<input id="nivel" type="number" min="1" max="20" value="3"></label>
+</div>
+<p id="traços"></p>
+<h2>Atributos</h2><div class="p" id="attr"></div>
+<h2>Salvaguardas e passivos</h2><div class="p" id="salv"></div>
+<h2>Aspectos</h2><div class="g" id="asp"></div>
+</section>
+<section class="aba" hidden><h2>Perícias</h2><small>Marque a proficiência. “Esp.” soma 1d4 (especialização).</small><div class="sk" id="per"></div>
+</section>
+<section class="aba" hidden><h2>Recursos</h2>
+<div class="g" style="margin-top:10px">
+<label>Dano sofrido<input id="dano" type="number" min="0" value="0"></label>
+<label>Mana gasta<input id="gasta" type="number" min="0" value="0"></label>
+<label>Pontos de Destino<input id="destino" type="number" min="0" value="3"></label>
+<label>Dados de Vida gastos<input id="dv" type="number" min="0" value="0"></label>
+</div>
+<p><button id="curto">Descanso curto</button> <button id="longo">Descanso longo</button> <button id="sessao">Nova sessão</button></p>
+
+<h2>Combate e defesa</h2><div class="g"><label>Armadura<select id="arm"><option value="10,9">Sem armadura</option><option value="11,9">Leve (11)</option><option value="13,2">Média (13)</option><option value="16,0">Pesada (16)</option></select></label><label>Escudo (+2)<input type="checkbox" id="esc"></label><label>Bônus extra de CA<input id="cax" type="number" value="0"></label></div><div id="armas"></div>
+<h2>Consequências</h2><div id="cons"></div>
+</section>
+<section class="aba" hidden><h2>Feitiços D12</h2><p id="magia"></p><div id="lf"></div>
+<h2>Rituais</h2><div id="lr"></div>
+<h2>Façanhas e feitiços</h2>
+<div class="g">
+<label>Façanhas (3 grátis, 5 para humanos; uma por linha)<textarea id="fac"></textarea></label>
+<label><span id="ft">Feitiços</span><textarea id="fei"></textarea></label>
+<label>Rituais aprendidos<textarea id="rit"></textarea></label>
+</div>
+</section>
+<section class="aba" hidden><h2>Inventário</h2><p id="peso"></p><div id="inv"></div>
+<h3>Saque rápido</h3><div class="g" id="saq"></div>
+
+</section>
+<p><button id="limpar">Apagar ficha</button> <small>A ficha é salva neste navegador.</small></p>
+</main><script>
+const $=i=>document.getElementById(i),A=['FOR','DES','CON','INT','SAB','CAR'];
+const P=[['Acrobacia',1],['Arcanismo',3],['Atletismo',0],['Atuação',5],['Contatos',5],['Enganação',5],['Furtividade',1],['História',3],['Intimidação',5],['Intuição',4],['Investigação',3],['Adestrar Animais',4],['Medicina',4],['Natureza',3],['Percepção',4],['Persuasão',5],['Preparar',3],['Prestidigitação',1],['Religião',3],['Rituais',3],['Sobrevivência',4],['Sorte',-1],['Cultura',3],['Engenharia',3]];
+const inp=(id,x='')=>`<input id="${id}" ${x}>`,n=i=>+$(i).value||0,sg=v=>(v<0?'−':'+')+Math.abs(v);
+$('attr').innerHTML=A.map((a,i)=>`<div>${a}${inp('a'+i,'type="number" value="10" aria-label="'+a+'"')}<b id="m${i}"></b></div>`).join('');
+$('per').innerHTML=P.map((p,i)=>`<label><input type="checkbox" id="p${i}" aria-label="proficiência em ${p[0]}">${p[0]}<b id="v${i}"></b><input type="checkbox" id="e${i}" aria-label="especialização em ${p[0]}" title="Especialização"><small>Esp.</small></label>`).join('');
+$('asp').innerHTML=['Conceito','Dificuldade','Relacionamento','Outro aspecto','Outro aspecto '].map((a,i)=>`<label>${a}${inp('s'+i)}</label>`).join('');
+$('cons').innerHTML=[['Suave','2d6'],['Moderada','4d6'],['Severa','6d6'],['Suave extra (opcional)','2d6']].map((c,i)=>`<label>${c[0]}, reduz ${c[1]}${inp('c'+i,'placeholder="Vazia: escreva o ferimento ou trauma ao usar"')}</label>`).join('');
+$('inv').innerHTML=Array.from({length:14},(_,i)=>`<div class="r">${inp('i'+i,'placeholder="Item" aria-label="Item"')}${inp('w'+i,'type="number" min="0" placeholder="Peso" aria-label="Peso"')}</div>`).join('');
+$('saq').innerHTML=[0,1,2,3].map(i=>inp('q'+i,'aria-label="Saque rápido"')).join('');
+const D={b:[['Feitiço Extra','Foco Afinado','Sangue Resistente'],['Ritualista Nato','Reserva Profunda','Sentido Desperto']],d:[['Eco de Pensamento','Corpo Fluido','Trejeitos Roubados'],['Troca Veloz','Cópia Duradoura','Reflexo Vivo']],h:[['Foco Engenhoso','Sobrevivente Obstinado','Viajante Vigoroso'],['Aprendiz Voraz','Determinado','Vento às Costas']]};
+function opcoes(){const r=$('raca').value,g=r.includes('Bruxo')?'b':r=='Humano'?'h':'d';['dad','par'].forEach((id,i)=>{const e=$(id);if(e.dataset.g!=g){e.dataset.g=g;e.innerHTML=D[g][i].map(x=>`<option>${x}</option>`).join('')}})}
+const KL=[["Adepto", 8, 0, -1, [0, 1], 2, "Gaste 1 de mana para dar +1d6 de dano num ataque desarmado, pelo Tato"], ["Arauto", 10, 2, 5, [4, 5], 1, "Gaste 1 de mana para dar a um aliado um dado de especialização numa resistência"], ["Bardo", 8, 1, 5, [1, 5], 0, "Feitiços de Audição expressos com música ganham +1 na CD"], ["Bruxo", 8, 3, null, [3, 4], 0, "Um descanso curto devolve também 1 ponto de Destino, 1 vez por dia"], ["Clérigo", 8, 1, 4, [4, 5], 0, "Seus feitiços de cura rolam 1 dado a mais"], ["Druida", 8, 1, 4, [0, 4], 0, "Aprende rituais de Olfato e Paladar com vantagem"], ["Feiticeiro", 6, 1, 5, [2, 5], 0, "1 vez por descanso, conjura um feitiço fora do suporte sem custo extra"], ["Furioso", 12, 0, -1, [0, 2], 2, "Em fúria, pode conjurar feitiços de Tato"], ["Guerreiro", 10, 0, -1, [0, 2], 2, "Ao acertar um ataque, pode conjurar um truque como ação bônus, 1 vez por turno"], ["Ladino", 8, 0, -1, [1, 3], 2, "Conjura sem gestos nem voz aparentes usando Furtividade contra Percepção"], ["Mago", 6, 1, 3, [3, 4], 0, "Aprende rituais com um dado de especialização"], ["Marechal", 10, 0, -1, [4, 5], 2, "Aliados que ajudam num ritual seu reduzem mais 1d6 do custo"], ["Patrulheiro", 10, 2, 4, [0, 1], 1, "Dado de especialização para seguir rastros de magia"],["Licantropo",10,0,-1,[0,2],2,"Espécie e Forma de Fera desde o nível 1"],["Vampiro",8,0,-1,[1,5],2,"Pontos de Sangue e linhagem a partir do nível 3"]],FE={"Visão": [[0, "Faísca", "Cria luz do tamanho de uma vela numa superfície vista"], [0, "Rabisco Vivo", "Um desenho se move por 1 minuto"], [1, "Ofuscar", "Des resiste ou fica cego até o fim do próximo turno"], [1, "Sinal Oculto", "Escrita que só o destinatário lê, por 1 dia"], [2, "Duplo de Luz", "Imagem sua por 1 minuto; ataques contra você com desvantagem até ela ser atingida"], [3, "Janela", "Vê e ouve um lugar conhecido por 1 minuto, com concentração"]], "Audição": [[0, "Estalo", "Barulho num ponto a até 18 m"], [0, "Recado", "Sussurro ouvido por uma pessoa a até 36 m"], [1, "Grito Cortante", "Con resiste; 2d8 trovejante, metade no sucesso"], [1, "Acalanto", "Sab resiste ou fica enfeitiçado por 1 minuto; dano encerra"], [2, "Bolha de Silêncio", "Nenhum som entra ou sai de um raio de 3 m por 10 minutos"], [3, "Coro de Guerra", "Até 3 aliados somam 1d4 a ataques e resistências, com concentração"]], "Tato": [[0, "Empurrão", "Move um objeto de até 5 kg a até 9 m"], [0, "Morno ou Frio", "Aquece ou gela um copo de líquido"], [1, "Punho Reforçado", "Seu próximo ataque corpo a corpo causa +2d6"], [1, "Apoio Físico", "Triplica a distância de salto e anula 6 m de queda"], [2, "Congelar", "Con resiste ou fica contido até o fim do próximo turno; 3d6 de frio"], [3, "Onda de Calor", "Cone de 9 m; Des resiste; 6d6 de fogo, metade no sucesso"]], "Olfato": [[0, "Perfume", "Cria ou remove um cheiro"], [0, "Nariz Atento", "Identifica o último cheiro forte do local"], [1, "Faro", "Dado de especialização para rastrear por 1 hora"], [1, "Aroma Atraente", "Sab resiste ou caminha até você no próximo turno"], [2, "Repelir", "Raio de 3 m; Con resiste ou não consegue se aproximar por 1 minuto"], [3, "Miasma", "Raio de 6 m; Con resiste ou fica envenenado; 4d6 venenoso"]], "Paladar": [[0, "Temperar", "Muda o gosto de um alimento"], [0, "Provar", "Descobre se algo está envenenado ou estragado"], [1, "Remédio", "Uma bebida cura 1d8 + atributo"], [1, "Veneno", "Uma dose causa 2d8; Con resiste para metade"], [2, "Antídoto", "Encerra veneno ou doença comum"], [3, "Banquete", "Até 6 pessoas recuperam 2d8 e ganham +1 em resistências por 1 hora"]]},RI=[["Invisibilidade", 2, "Visão", "Dança", "Como invisibilidade, por 2 turnos; termina ao atacar", "Nenhum", "—"], ["Força", 2, "Tato", "Escrita", "+2 em ataques corpo a corpo na cena", "1d6 de dano", "Sangue humano"], ["Neblina", 2, "Visão", "Dança", "Névoa de raio 4,5 m que também atrapalha aliados", "Nenhum", "Água"], ["Visão", 3, "Visão", "Visualização", "+2 em Investigação; −2 em Constituição e ataques", "3d6 psíquico a partir do 3º uso", "Ouro"], ["Audição", 3, "Audição", "Visualização", "Vantagem para ouvir por 1 hora", "2d6 psíquico se estender", "—"], ["Degeneração", 3, "Paladar", "Vocalização", "Sab resiste; alvo sofre +1d6 por fonte de dano por 1 rodada", "2d6 de dano", "Ervas venenosas"], ["Disfarçar", 3, "Visão", "Escrita", "Muda a aparência de um objeto na cena", "Nenhum", "Tinta prateada"], ["Tradução", 3, "Visão", "Escrita", "Compreende textos na cena (efeito a confirmar)", "Nenhum", "Tinta prateada"], ["Medo", 3, "Audição", "Música", "Cone de 6 m; Sab resiste ou 3d6 psíquico e amedrontado", "Falha crítica atinge aliados", "Instrumento musical"], ["Marionete", 4, "Tato", "Dança", "Sab resiste ou 2d6 psíquico e você controla o próximo turno", "1d6 psíquico", "—"], ["Silêncio", 4, "Audição", "Música", "Raio 6 m; Con resiste; 4d6 trovejante e surdez por 2 rodadas", "Atinge aliados", "Instrumento de cordas"], ["Conexão", 4, "Tato", "Escrita", "Sab resiste; dano em um fere os dois por 10 minutos", "Marca de sangue", "Sangue dos dois"], ["Círculo de Proteção", 2, "Visão", "Escrita", "Quem está no círculo de 3 m soma +2 em resistências por 1 hora", "Nenhum", "Sal"], ["Rastro", 2, "Olfato", "Visualização", "Sabe a direção do dono de um objeto por 1 hora", "1d6 psíquico", "Objeto pessoal"], ["Purificar", 2, "Paladar", "Vocalização", "Limpa veneno de comida e água para 10 pessoas", "Nenhum", "Ervas frescas"], ["Eco do Passado", 3, "Audição", "Vocalização", "Ouve o último minuto de conversa no local", "2d6 psíquico", "Sino"], ["Revelar Face", 3, "Visão", "Visualização", "Mostra a forma verdadeira de Dúplicos no cômodo", "1d6 psíquico", "Espelho"], ["Vigília", 3, "Olfato", "Dança", "Alarme numa casa por 8 horas", "Nenhum", "Incenso"], ["Cura Partilhada", 4, "Tato", "Dança", "Divide os pontos de vida de até 4 participantes como quiserem", "1d6 por participante", "Fita vermelha"], ["Selar", 4, "Paladar", "Escrita", "Prende uma criatura num círculo por 1 hora; Car resiste", "3d6 psíquico", "Sangue e sal"]],SP=["Visão", "Audição", "Tato", "Olfato", "Paladar"];
+$('lf').innerHTML=SP.map(s=>`<details><summary><b>${s}</b></summary>`+FE[s].map((f,i)=>`<p><label><input type="checkbox" id="f${s}${i}"> ${f[1]} (${f[0]?f[0]+'º':'truque'})</label>${f[2]}. <button data-f="${s},${i}">Conjurar</button></p>`).join('')+'</details>').join('');
+$('lr').innerHTML=RI.map((r,i)=>`<details><summary><label style="display:inline"><input type="checkbox" id="r${i}"> ${r[0]}</label> (dif. ${r[1]}, ${r[2]})</summary><p>${r[3]}. ${r[4]}. Custo: ${r[5]}. Componentes: ${r[6]}. Aprender: CD ${10+2*r[1]}.</p></details>`).join('');
+$('armas').innerHTML=[0,1,2].map(i=>`<div class="g">${inp('an'+i,'placeholder="Arma" aria-label="Arma"')}<select id="aa${i}" aria-label="Atributo"><option value="0">Força</option><option value="1">Destreza</option></select>${inp('ad'+i,'placeholder="Dado, ex. 1d8" aria-label="Dado de dano"')}<b id="ar${i}"></b></div>`).join('');
+const F=()=>[...document.querySelectorAll('input,select,textarea')],K='ficha-d12';
+const linhas=i=>$(i).value.split('\n').filter(t=>t.trim()).length;
+const ix2=P.findIndex(p=>p[0]=='Rituais'),pesoTotal=()=>[...Array(14)].reduce((t,_,i)=>t+n('w'+i),0),cargaMax=c=>[10,12,13,14,15,16][Math.min(5,Math.max(0,c))];
+function calc(){
+ const cl=$('cls').value,SU={Licantropo:['Lobo','Gato','Corvo','Lebre','Urso','Lagarto','Roedor','Réptil (serpente)','Anfíbio'],Vampiro:['Sedutor','Caçador','Hemomante']}[cl],sc=$('subc');$('lsub').hidden=!SU||(cl!='Licantropo'&&n('nivel')<3);if(SU&&sc.dataset.c!=cl){sc.dataset.c=cl;sc.innerHTML=SU.map(x=>`<option>${x}</option>`).join('');if(SU.includes(window.SS))sc.value=window.SS}
+ opcoes();
+ const r=$('raca').value,bru=r.includes('Bruxo'),hum=r=='Humano',lv=Math.min(20,Math.max(1,n('nivel'))),pb=2+Math.floor((lv-1)/4),m=A.map((_,i)=>Math.floor((n('a'+i)-10)/2)),kl=KL[$('cls').selectedIndex],die=kl[1];
+ $('lsup').hidden=hum;$('lpar').hidden=lv<10;
+ m.forEach((v,i)=>$('m'+i).textContent=sg(v));
+ const auto=bru?1:hum?4:5;
+ P.forEach((p,i)=>{const c=$('p'+i);if(i==auto){c.checked=true;c.disabled=true}else if(c.disabled){c.disabled=false;c.checked=false}
+  $('v'+i).textContent=sg((p[1]<0?0:m[p[1]])+(c.checked||p[1]<0?pb:0))+($('e'+i).checked?' +1d4':'')});
+ const pv=die+m[2]+(lv-1)*Math.max(1,die/2+1+m[2]),mana=hum?0:pb+1+kl[5]+(r=='Bruxo pleno'?1:0)+(bru&&lv>=10&&$('par').value=='Reserva Profunda'?2:0);
+ const marco=[5,11,17].filter(x=>lv>=x).length,gratis=hum?0:marco+2+(bru&&$('dad').value=='Feitiço Extra'?1:0);
+ const rec=Math.max(1,3-Math.max(0,linhas('fac')-(hum?5:3))-Math.max(0,(hum?0:linhas('fei')+SP.reduce((t,s)=>t+FE[s].filter((f,i)=>$('f'+s+i).checked).length,0)-gratis)));
+ $('ft').textContent=hum?'Feitiços (humanos não usam)':`Feitiços (${gratis} grátis, até 1º círculo, um por linha)`;$('fei').disabled=hum;
+ const at=kl[3]!=null&&kl[3]>=0?m[kl[3]]:Math.max(m[3],m[4],m[5]),cd=8+pb+at,cmax=lv>=11?3:lv>=5?2:1;
+ const [base,lim]=$('arm').value.split(',').map(Number);$('ca_v')&&0;
+ const ca=base+Math.min(m[1],lim)+($('esc').checked?2:0)+n('cax');
+ [0,1,2].forEach(i=>{const a=m[+$('aa'+i).value||0];$('ar'+i).textContent=`Ataque ${sg(a+pb)}, dano ${$('ad'+i).value||'—'} ${sg(a)}`});
+ const pas=i=>10+(i>=0?m[P[i][1]]+($('p'+i).checked?pb:0):0),ix=x=>P.findIndex(p=>p[0]==x);
+ $('salv').innerHTML=A.map((a,i)=>[a,sg(m[i]+(kl[4].includes(i)?pb:0))]).concat(['Percepção','Investigação','Intuição'].map(x=>[x+' passiva',pas(ix(x))])).map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('');
+ const L=kl[2]==2?Math.ceil(lv/2):lv,T=[[2],[3],[4,2],[4,3],[4,3,2],[4,3,3],[4,3,3,1],[4,3,3,2],[4,3,3,3,1],[4,3,3,3,2],[4,3,3,3,2,1],[4,3,3,3,2,1],[4,3,3,3,2,1,1],[4,3,3,3,2,1,1],[4,3,3,3,2,1,1,1],[4,3,3,3,2,1,1,1],[4,3,3,3,2,1,1,1,1],[4,3,3,3,3,1,1,1,1],[4,3,3,3,3,2,1,1,1],[4,3,3,3,3,2,2,1,1]];
+ const esp=kl[2]==1||(kl[2]==2&&lv>1)?'Espaços de classe: '+T[L-1].map((q,i)=>`${i+1}º×${q}`).join(', '):kl[2]==3?'Pontos de magia: veja a tabela do Bruxo no A5E':'Classe sem espaços de magia';
+ $('magia').textContent=(hum?'Humanos não conjuram feitiços. ':`Suporte ${$('sup').value}. CD ${cd}, ataque ${sg(pb+at)}, até ${cmax}º círculo, ${gratis} feitiços grátis. `)+esp+`. Traço de classe: ${kl[6]}.`;
+ SP.forEach(s=>FE[s].forEach((f,i)=>document.querySelector(`[data-f="${s},${i}"]`).disabled=hum||f[0]>cmax));
+ $('est').innerHTML=[['Vida',`${pv-n('dano')}/${pv}`],['Mana',`${mana-n('gasta')}/${mana}`],['Recarga',rec],['Proficiência',sg(pb)],['CA',ca],['CD feitiço/ritual',cd],['Rituais',sg(m[3]+($('p'+ix2).checked?pb:0))],['Dados de Vida',`${Math.max(0,lv-n('dv'))}d${die}`],...(cl=='Licantropo'?[['Transformações',lv>=20?'∞':pb]]:cl=='Vampiro'?[['Sangue (máx.)',pb+Math.floor(lv/2)]]:[]),['Deslocamento',pesoTotal()>cargaMax(m[2])?'6 m':'9 m'],['Iniciativa',sg(m[1])],['Corpo a corpo',sg(m[0]+pb)],['À distância',sg(m[1]+pb)]].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('');
+ const al=[];if(pv-n('dano')<=pv/2)al.push('Metade da vida ou menos: dano psíquico agora pede Sabedoria CD 12, ou há estresse mental.');if(n('gasta')>mana)al.push('Mana insuficiente.');if(hum&&[1,2,3].includes(KL[$('cls').selectedIndex][2]))al.push('Humanos não usam classes conjuradoras: escolha outra.');if(n('gasta')<0||n('dano')<0)al.push('Valores negativos não valem.');if(SU&&r=='Dúplico pleno')al.push('Dúplicos plenos não podem ser '+cl+'.');$('alerta').textContent=al.join(' ');
+ const cap=[10,12,13,14,15,16][Math.min(5,Math.max(0,m[2]))],peso=[...Array(14)].reduce((s,_,i)=>s+n('w'+i),0);
+ $('peso').textContent=`Carga ${peso} de ${cap}`+(peso>cap?': sobrecarga, desvantagem em testes físicos e −3 m de deslocamento.':'');$('peso').className=peso>cap?'over':'';
+ const sb={Paladar:'especialização contra veneno',Olfato:'especialização para rastrear pelo cheiro',Tato:'truque Empurrão',Audição:'truque Recado',Visão:'visão no escuro 18 m'}[$('sup').value];
+ $('traços').textContent='Deslocamento 9 m. '+(hum?'Aprendiz Rápido (uma perícia extra), Intrépido, Rede Mundana (Contatos), sem feitiços nem classe conjuradora':bru?`Foco Natural (varinha), ${sb}${r=='Meio-Bruxo'?', uma perícia e uma ferramenta extras':', +1 de mana'}`:`Visão no escuro 18 m, Rosto Emprestado (${pb} usos, ${r=='Meio-Dúplico'?'1 hora, Mente Espelhada':'8 horas, fraqueza a magia reveladora'})`)+`. Dádiva: ${$('dad').value}.`+(lv>=10?` Paradigma: ${$('par').value}.`:'')+' Cultura: '+(hum?'Sociedade Mundana':bru?'Comunidade Mágica':'Entre Rostos')+'. Detalhes no capítulo D12.';
+}
+const salvar=()=>{try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(F().filter(e=>e.id).map(e=>[e.id,e.type=='checkbox'?e.checked:e.value]))))}catch(e){}};
+try{const d=JSON.parse(localStorage.getItem(K)||'{}');window.SS=d.subc;if(d.raca=='Sangue-Bruxo')d.raca=d.lin=='Sub-bruxo'||d.dad=='Sub-bruxo'?'Meio-Bruxo':'Bruxo pleno';if(d.raca)$('raca').value=d.raca;opcoes();F().forEach(e=>{if(e.id in d)e.type=='checkbox'?e.checked=d[e.id]:e.value=d[e.id]});if(!$('cls').value)$('cls').value='Bardo'}catch(e){}
+document.addEventListener('input',()=>{calc();salvar()});
+const set=o=>{for(const k in o)$(k).value=o[k];calc();salvar()};
+$('curto').onclick=()=>set({gasta:0});
+$('longo').onclick=()=>set({gasta:0,dano:0,dv:Math.max(0,n('dv')-Math.max(1,Math.floor(n('nivel')/2))),c0:'',c3:''});
+$('sessao').onclick=()=>{calc();const r=[...$('est').children][2].querySelector('b').textContent;set({destino:r})};
+let conf=0;$('limpar').onclick=e=>{if(!conf){conf=1;e.target.textContent='Clique de novo para apagar';return}try{localStorage.removeItem(K)}catch(x){}location.reload()};
+document.addEventListener('click',e=>{const d=e.target.dataset.f;if(!d)return;const [s,i]=d.split(','),f=FE[s][i],c=f[0]?f[0]+(s!=$('sup').value?1:0):s!=$('sup').value?1:0,max=+$('est').children[1].querySelector('b').textContent.split('/')[0];
+ if(c>max){$('alerta').textContent='Mana insuficiente para '+f[1]+'.';return}set({gasta:n('gasta')+c});$('alerta').textContent=`${f[1]} conjurado: ${c} de mana.`;$('alerta').scrollIntoView({block:'nearest'})});
+document.querySelectorAll('[data-aba]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.aba').forEach((a,i)=>a.hidden=i!=b.dataset.aba);document.querySelectorAll('[data-aba]').forEach(x=>x.setAttribute('aria-pressed',x==b))});
+calc();
+<\/script></body></html>
+</script>
+<script type="text/plain" id="src-arvore"><title>Árvore de habilidades D12: o Carmesim</title>
+<meta name="claude:search" content="Árvore de habilidades interativa de um RPG caseiro, com classes amaldiçoadas, heranças, feitiços e rituais. Toque num nó para ler a regra e ajuste o nível para ver o que está liberado.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Alegreya+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceef2;--card:#fff;--ink:#1e1a2c;--dim:#6b677a;--red:#9b1230;--on:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1a1624;--card:#282236;--ink:#ece8f4;--dim:#a49fb5;--red:#e0566f;--on:#1a1624;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1a1624;--card:#282236;--ink:#ece8f4;--dim:#a49fb5;--red:#e0566f;--on:#1a1624;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Alegreya Sans",sans-serif}
+main{max-width:860px;margin:auto;padding:16px 16px 180px}h1{font:400 2rem "IM Fell English",serif;margin:0 0 12px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:20px;padding:5px 13px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--red);color:var(--on)}
+.tier{text-align:center;position:relative;padding-top:26px}
+.tier:before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:3px solid var(--red)}
+.tier h2{font:400 1.1rem "IM Fell English",serif;margin:0 0 8px;color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;border-top:3px solid var(--red);padding-top:12px}
+.row button{border-radius:8px;border-color:var(--red);min-width:110px;font-weight:700}
+.row button[aria-pressed=true]{background:var(--red);color:var(--on)}
+.off{opacity:.4}.off .row,.off:before{border-color:var(--dim)}
+#info{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:3px solid var(--red);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0));max-height:35%;overflow:auto}
+</style>
+<main><h1>D12: o Carmesim</h1><nav id="a"></nav><nav id="b"></nav><label>Nível <b id="v"></b> <input id="lv" type="range" min="1" max="20" value="1"></label><div id="t"></div></main>
+<div id="info" aria-live="polite">Toque num nó para ler a regra.</div>
+<script>
+const T={"Licantropo": {"Lobo": [{"t": "Nível 1", "l": 1, "ns": [{"n": "Forma de Fera", "d": "veja abaixo. Armas naturais 1d8 + For. Você escolhe a Espécie e recebe a passiva e a ativa dela.", "p": ""}, {"n": "Passiva", "d": "Humano: +2 (+1d4 se especialista) para rastrear pelo faro. Fera: Vantagem em ataques com aliado adjacente ao alvo.", "p": ""}, {"n": "Ativa", "d": "Humano: Investida: ação bônus, move 3 m até um inimigo. Fera: Move o deslocamento inteiro e derruba se acertar (For resiste).", "p": ""}, {"n": "Controle", "d": "Duração: 3 rodadas. CD 13. Ao transformar, ao sofrer dano e ao derrubar um inimigo.", "p": ""}]}, {"t": "Nível 2", "l": 2, "ns": [{"n": "Sentidos da Fera", "d": "dado de especialização em Percepção e Sobrevivência.", "p": ""}]}, {"t": "Nível 3", "l": 3, "ns": [{"n": "Freio", "d": "com controle, pode encerrar a transformação com uma ação bônus.", "p": ""}]}, {"t": "Nível 5", "l": 5, "ns": [{"n": "Ataque extra.", "d": "Ataque extra.", "p": ""}, {"n": "Controle", "d": "Duração: 1 minuto. CD 12. Ao transformar e ao ficar sangrando.", "p": ""}]}, {"t": "Nível 7", "l": 7, "ns": [{"n": "Regeneração", "d": "sangrando na forma de fera, recupera PV iguais à proficiência no início do turno, exceto após dano de prata.", "p": ""}]}, {"t": "Nível 9", "l": 9, "ns": [{"n": "Traço de fera", "d": "Uivo: inimigos a 9 m, Sab ou amedrontados", "p": ""}, {"n": "Controle", "d": "Duração: 10 minutos. CD 11. Ao ficar sangrando.", "p": ""}]}, {"t": "Nível 11", "l": 11, "ns": [{"n": "Garras amaldiçoadas", "d": "armas naturais passam a 1d10 e contam como mágicas.", "p": ""}]}, {"t": "Nível 13", "l": 13, "ns": [{"n": "Controle", "d": "Duração: 1 hora. CD 10. Ao ficar sangrando, com vantagem.", "p": ""}]}, {"t": "Nível 14", "l": 14, "ns": [{"n": "Traço de fera", "d": "Aliados a 9 m somam 1d4 aos ataques", "p": ""}]}, {"t": "Nível 17", "l": 17, "ns": [{"n": "Domínio da Lua", "d": "transforma sem gastar ação e pode conjurar transformado.", "p": ""}, {"n": "Controle", "d": "Duração: 1 hora. CD —. Controle total.", "p": ""}]}, {"t": "Nível 20", "l": 20, "ns": [{"n": "Alfa", "d": "For e Con +2 (máximo 22); transformações sem limite.", "p": ""}]}, {"t": "Marcas da Fera (1d4)", "l": 1, "ns": [{"n": "Marca 1", "d": "Olhos amarelos", "p": ""}, {"n": "Marca 2", "d": "presas", "p": ""}, {"n": "Marca 3", "d": "orelhas pontudas", "p": ""}, {"n": "Marca 4", "d": "pelagem nos braços", "p": ""}]}], "Gato": [{"t": "Nível 1", "l": 1, "ns": [{"n": "Forma de Fera", "d": "veja abaixo. Armas naturais 1d8 + For. Você escolhe a Espécie e recebe a passiva e a ativa dela.", "p": ""}, {"n": "Passiva", "d": "Humano: Visão no escuro 9 m; queda conta 3 m a menos. Fera: Visão no escuro 18 m e escalada.", "p": ""}, {"n": "Ativa", "d": "Humano: Bote: +1d6 contra quem não vê você, 1 vez por turno. Fera: +3d6 e pode se esconder em seguida.", "p": ""}, {"n": "Controle", "d": "Duração: 3 rodadas. CD 13. Ao transformar, ao sofrer dano e ao derrubar um inimigo.", "p": ""}]}, {"t": "Nível 2", "l": 2, "ns": [{"n": "Sentidos da Fera", "d": "dado de especialização em Percepção e Sobrevivência.", "p": ""}]}, {"t": "Nível 3", "l": 3, "ns": [{"n": "Freio", "d": "com controle, pode encerrar a transformação com uma ação bônus.", "p": ""}]}, {"t": "Nível 5", "l": 5, "ns": [{"n": "Ataque extra.", "d": "Ataque extra.", "p": ""}, {"n": "Controle", "d": "Duração: 1 minuto. CD 12. Ao transformar e ao ficar sangrando.", "p": ""}]}, {"t": "Nível 7", "l": 7, "ns": [{"n": "Regeneração", "d": "sangrando na forma de fera, recupera PV iguais à proficiência no início do turno, exceto após dano de prata.", "p": ""}]}, {"t": "Nível 9", "l": 9, "ns": [{"n": "Traço de fera", "d": "Sem dano de queda até 18 m; não pode ser derrubado", "p": ""}, {"n": "Controle", "d": "Duração: 10 minutos. CD 11. Ao ficar sangrando.", "p": ""}]}, {"t": "Nível 11", "l": 11, "ns": [{"n": "Garras amaldiçoadas", "d": "armas naturais passam a 1d10 e contam como mágicas.", "p": ""}]}, {"t": "Nível 13", "l": 13, "ns": [{"n": "Controle", "d": "Duração: 1 hora. CD 10. Ao ficar sangrando, com vantagem.", "p": ""}]}, {"t": "Nível 14", "l": 14, "ns": [{"n": "Traço de fera", "d": "Sete vidas: 1 vez por descanso longo, ao cair a 0 PV fica com PV iguais ao nível", "p": ""}]}, {"t": "Nível 17", "l": 17, "ns": [{"n": "Domínio da Lua", "d": "transforma sem gastar ação e pode conjurar transformado.", "p": ""}, {"n": "Controle", "d": "Duração: 1 hora. CD —. Controle total.", "p": ""}]}, {"t": "Nível 20", "l": 20, "ns": [{"n": "Alfa", "d": "For e Con +2 (máximo 22); transformações sem limite.", "p": ""}]}, {"t": "Marcas da Fera (1d4)", "l": 1, "ns": [{"n": "Marca 1", "d": "Pupilas em fenda", "p": ""}, {"n": "Marca 2", "d": "bigodes", "p": ""}, {"n": "Marca 3", "d": "orelhas", "p": ""}, {"n": "Marca 4", "d": "cauda", "p": ""}]}], "Corvo": [{"t": "Nível 1", "l": 1, "ns": [{"n": "Forma de Fera", "d": "veja abaixo. Armas naturais 1d8 + For. Você escolhe a Espécie e recebe a passiva e a ativa dela.", "p": ""}, {"n": "Passiva", "d": "Humano: Memória perfeita para rostos e vozes. Fera: Voo 9 m.", "p": ""}, {"n": "Ativa", "d": "Humano: Mau agouro: reação, um inimigo a 9 m subtrai 1d4 de uma rolagem. Fera: Subtrai 1d8.", "p": ""}, {"n": "Controle", "d": "Duração: 3 rodadas. CD 13. Ao transformar, ao sofrer dano e ao derrubar um inimigo.", "p": ""}]}, {"t": "Nível 2", "l": 2, "ns": [{"n": "Sentidos da Fera", "d": "dado de especialização em Percepção e Sobrevivência.", "p": ""}]}, {"t": "Nível 3", "l": 3, "ns": [{"n": "Freio", "d": "com controle, pode encerrar a transformação com uma ação bônus.", "p": ""}]}, {"t": "Nível 5", "l": 5, "ns": [{"n": "Ataque extra.", "d": "Ataque extra.", "p": ""}, {"n": "Controle", "d": "Duração: 1 minuto. CD 12. Ao transformar e ao ficar sangrando.", "p": ""}]}, {"t": "Nível 7", "l": 7, "ns": [{"n": "Regeneração", "d": "sangrando na forma de fera, recupera PV iguais à proficiência no início do turno, exceto após dano de prata.", "p": ""}]}, {"t": "Nível 9", "l": 9, "ns": [{"n": "Traço de fera", "d": "Vê pelos olhos de corvos próximos", "p": ""}, {"n": "Controle", "d": "Duração: 10 minutos. CD 11. Ao ficar sangrando.", "p": ""}]}, {"t": "Nível 11", "l": 11, "ns": [{"n": "Garras amaldiçoadas", "d": "armas naturais passam a 1d10 e contam como mágicas.", "p": ""}]}, {"t": "Nível 13", "l": 13, "ns": [{"n": "Controle", "d": "Duração: 1 hora. CD 10. Ao ficar sangrando, com vantagem.", "p": ""}]}, {"t": "Nível 14", "l": 14, "ns": [{"n": "Traço de fera", "d": "1 vez por descanso, impõe nova rolagem a um inimigo", "p": ""}]}, {"t": "Nível 17", "l": 17, "ns": [{"n": "Domínio da Lua", "d": "transforma sem gastar ação e pode conjurar transformado.", "p": ""}, {"n": "Controle", "d": "Duração: 1 hora. CD —. Controle total.", "p": ""}]}, {"t": "Nível 20", "l": 20, "ns": [{"n": "Alfa", "d": "For e Con +2 (máximo 22); transformações sem limite.", "p": ""}]}, {"t": "Marcas da Fera (1d4)", "l": 1, "ns": [{"n": "Marca 1", "d": "Penas no cabelo", "p": ""}, {"n": "Marca 2", "d": "olhos negros", "p": ""}, {"n": "Marca 3", "d": "unhas escuras", "p": ""}, {"n": "Marca 4", "d": "voz rouca", "p": ""}]}], "Lebre": [{"t": "Nível 1", "l": 1, "ns": [{"n": "Forma de Fera", "d": "veja abaixo. Armas naturais 1d8 + For. Você escolhe a Espécie e recebe a passiva e a ativa dela.", "p": ""}, {"n": "Passiva", "d": "Humano: +1,5 m de deslocamento. Fera: +6 m e salto em dobro.", "p": ""}, {"n": "Ativa", "d": "Humano: Disparar como ação bônus. Fera: Dispara sem provocar ataques de oportunidade.", "p": ""}, {"n": "Controle", "d": "Duração: 3 rodadas. CD 13. Ao transformar, ao sofrer dano e ao derrubar um inimigo.", "p": ""}]}, {"t": "Nível 2", "l": 2, "ns": [{"n": "Sentidos da Fera", "d": "dado de especialização em Percepção e Sobrevivência.", "p": ""}]}, {"t": "Nível 3", "l": 3, "ns": [{"n": "Freio", "d": "com controle, pode encerrar a transformação com uma ação bônus.", "p": ""}]}, {"t": "Nível 5", "l": 5, "ns": [{"n": "Ataque extra.", "d": "Ataque extra.", "p": ""}, {"n": "Controle", "d": "Duração: 1 minuto. CD 12. Ao transformar e ao ficar sangrando.", "p": ""}]}, {"t": "Nível 7", "l": 7, "ns": [{"n": "Regeneração", "d": "sangrando na forma de fera, recupera PV iguais à proficiência no início do turno, exceto após dano de prata.", "p": ""}]}, {"t": "Nível 9", "l": 9, "ns": [{"n": "Traço de fera", "d": "Esquiva: reação, desvantagem a um ataque contra você", "p": ""}, {"n": "Controle", "d": "Duração: 10 minutos. CD 11. Ao ficar sangrando.", "p": ""}]}, {"t": "Nível 11", "l": 11, "ns": [{"n": "Garras amaldiçoadas", "d": "armas naturais passam a 1d10 e contam como mágicas.", "p": ""}]}, {"t": "Nível 13", "l": 13, "ns": [{"n": "Controle", "d": "Duração: 1 hora. CD 10. Ao ficar sangrando, com vantagem.", "p": ""}]}, {"t": "Nível 14", "l": 14, "ns": [{"n": "Traço de fera", "d": "Após mover 6 m, ataque extra como ação bônus; vantagem em salvaguardas de Des", "p": ""}]}, {"t": "Nível 17", "l": 17, "ns": [{"n": "Domínio da Lua", "d": "transforma sem gastar ação e pode conjurar transformado.", "p": ""}, {"n": "Controle", "d": "Duração: 1 hora. CD —. Controle total.", "p": ""}]}, {"t": "Nível 20", "l": 20, "ns": [{"n": "Alfa", "d": "For e Con +2 (máximo 22); transformações sem limite.", "p": ""}]}, {"t": "Marcas da Fera (1d4)", "l": 1, "ns": [{"n": "Marca 1", "d": "Orelhas longas", "p": ""}, {"n": "Marca 2", "d": "nariz inquieto", "p": ""}, {"n": "Marca 3", "d": "pés alongados", "p": ""}, {"n": "Marca 4", "d": "pelo macio no pescoço", "p": ""}]}], "Urso": [{"t": "Nível 1", "l": 1, "ns": [{"n": "Forma de Fera", "d": "veja abaixo. Armas naturais 1d8 + For. Você escolhe a Espécie e recebe a passiva e a ativa dela.", "p": ""}, {"n": "Passiva", "d": "Humano: Carga em dobro. Fera: PV temporários extras iguais ao nível.", "p": ""}, {"n": "Ativa", "d": "Humano: Abraço: agarra com ação bônus. Fera: Agarra ao acertar; o alvo fica contido.", "p": ""}, {"n": "Controle", "d": "Duração: 3 rodadas. CD 13. Ao transformar, ao sofrer dano e ao derrubar um inimigo.", "p": ""}]}, {"t": "Nível 2", "l": 2, "ns": [{"n": "Sentidos da Fera", "d": "dado de especialização em Percepção e Sobrevivência.", "p": ""}]}, {"t": "Nível 3", "l": 3, "ns": [{"n": "Freio", "d": "com controle, pode encerrar a transformação com uma ação bônus.", "p": ""}]}, {"t": "Nível 5", "l": 5, "ns": [{"n": "Ataque extra.", "d": "Ataque extra.", "p": ""}, {"n": "Controle", "d": "Duração: 1 minuto. CD 12. Ao transformar e ao ficar sangrando.", "p": ""}]}, {"t": "Nível 7", "l": 7, "ns": [{"n": "Regeneração", "d": "sangrando na forma de fera, recupera PV iguais à proficiência no início do turno, exceto após dano de prata.", "p": ""}]}, {"t": "Nível 9", "l": 9, "ns": [{"n": "Traço de fera", "d": "Patada: acerta até 2 alvos adjacentes com uma ação", "p": ""}, {"n": "Controle", "d": "Duração: 10 minutos. CD 11. Ao ficar sangrando.", "p": ""}]}, {"t": "Nível 11", "l": 11, "ns": [{"n": "Garras amaldiçoadas", "d": "armas naturais passam a 1d10 e contam como mágicas.", "p": ""}]}, {"t": "Nível 13", "l": 13, "ns": [{"n": "Controle", "d": "Duração: 1 hora. CD 10. Ao ficar sangrando, com vantagem.", "p": ""}]}, {"t": "Nível 14", "l": 14, "ns": [{"n": "Traço de fera", "d": "Resiste a todo dano, exceto psíquico e prata", "p": ""}]}, {"t": "Nível 17", "l": 17, "ns": [{"n": "Domínio da Lua", "d": "transforma sem gastar ação e pode conjurar transformado.", "p": ""}, {"n": "Controle", "d": "Duração: 1 hora. CD —. Controle total.", "p": ""}]}, {"t": "Nível 20", "l": 20, "ns": [{"n": "Alfa", "d": "For e Con +2 (máximo 22); transformações sem limite.", "p": ""}]}, {"t": "Marcas da Fera (1d4)", "l": 1, "ns": [{"n": "Marca 1", "d": "Garras grossas", "p": ""}, {"n": "Marca 2", "d": "orelhas redondas", "p": ""}, {"n": "Marca 3", "d": "pelos densos", "p": ""}, {"n": "Marca 4", "d": "voz grave", "p": ""}]}], "Lagarto": [{"t": "Nível 1", "l": 1, "ns": [{"n": "Forma de Fera", "d": "veja abaixo. Armas naturais 1d8 + For. Você escolhe a Espécie e recebe a passiva e a ativa dela.", "p": ""}, {"n": "Passiva", "d": "Humano: Sente calor de criaturas a 3 m. Fera: Couraça: +2 CA e escalada.", "p": ""}, {"n": "Ativa", "d": "Humano: Endurecer: reação, reduz o dano em 1d6. Fera: Reduz em 2d6 + Con.", "p": ""}, {"n": "Controle", "d": "Duração: 3 rodadas. CD 13. Ao transformar, ao sofrer dano e ao derrubar um inimigo.", "p": ""}]}, {"t": "Nível 2", "l": 2, "ns": [{"n": "Sentidos da Fera", "d": "dado de especialização em Percepção e Sobrevivência.", "p": ""}]}, {"t": "Nível 3", "l": 3, "ns": [{"n": "Freio", "d": "com controle, pode encerrar a transformação com uma ação bônus.", "p": ""}]}, {"t": "Nível 5", "l": 5, "ns": [{"n": "Ataque extra.", "d": "Ataque extra.", "p": ""}, {"n": "Controle", "d": "Duração: 1 minuto. CD 12. Ao transformar e ao ficar sangrando.", "p": ""}]}, {"t": "Nível 7", "l": 7, "ns": [{"n": "Regeneração", "d": "sangrando na forma de fera, recupera PV iguais à proficiência no início do turno, exceto após dano de prata.", "p": ""}]}, {"t": "Nível 9", "l": 9, "ns": [{"n": "Traço de fera", "d": "Cauda solta: 1 vez por descanso curto, reação, metade do dano e move 3 m", "p": ""}, {"n": "Controle", "d": "Duração: 10 minutos. CD 11. Ao ficar sangrando.", "p": ""}]}, {"t": "Nível 11", "l": 11, "ns": [{"n": "Garras amaldiçoadas", "d": "armas naturais passam a 1d10 e contam como mágicas.", "p": ""}]}, {"t": "Nível 13", "l": 13, "ns": [{"n": "Controle", "d": "Duração: 1 hora. CD 10. Ao ficar sangrando, com vantagem.", "p": ""}]}, {"t": "Nível 14", "l": 14, "ns": [{"n": "Traço de fera", "d": "Dano físico sem prata reduzido em valor igual à proficiência", "p": ""}]}, {"t": "Nível 17", "l": 17, "ns": [{"n": "Domínio da Lua", "d": "transforma sem gastar ação e pode conjurar transformado.", "p": ""}, {"n": "Controle", "d": "Duração: 1 hora. CD —. Controle total.", "p": ""}]}, {"t": "Nível 20", "l": 20, "ns": [{"n": "Alfa", "d": "For e Con +2 (máximo 22); transformações sem limite.", "p": ""}]}, {"t": "Marcas da Fera (1d4)", "l": 1, "ns": [{"n": "Marca 1", "d": "Escamas", "p": ""}, {"n": "Marca 2", "d": "língua bífida", "p": ""}, {"n": "Marca 3", "d": "pálpebra lateral", "p": ""}, {"n": "Marca 4", "d": "cauda curta", "p": ""}]}], "Roedor": [{"t": "Nível 1", "l": 1, "ns": [{"n": "Forma de Fera", "d": "veja abaixo. Armas naturais 1d8 + For. Você escolhe a Espécie e recebe a passiva e a ativa dela.", "p": ""}, {"n": "Passiva", "d": "Humano: Passa por frestas como criatura Pequena. Fera: Passa por frestas como criatura Miúda.", "p": ""}, {"n": "Ativa", "d": "Humano: Escapar: desengajar como ação bônus. Fera: Desengaja e se esconde com a mesma ação bônus.", "p": ""}, {"n": "Controle", "d": "Duração: 3 rodadas. CD 13. Ao transformar, ao sofrer dano e ao derrubar um inimigo.", "p": ""}]}, {"t": "Nível 2", "l": 2, "ns": [{"n": "Sentidos da Fera", "d": "dado de especialização em Percepção e Sobrevivência.", "p": ""}]}, {"t": "Nível 3", "l": 3, "ns": [{"n": "Freio", "d": "com controle, pode encerrar a transformação com uma ação bônus.", "p": ""}]}, {"t": "Nível 5", "l": 5, "ns": [{"n": "Ataque extra.", "d": "Ataque extra.", "p": ""}, {"n": "Controle", "d": "Duração: 1 minuto. CD 12. Ao transformar e ao ficar sangrando.", "p": ""}]}, {"t": "Nível 7", "l": 7, "ns": [{"n": "Regeneração", "d": "sangrando na forma de fera, recupera PV iguais à proficiência no início do turno, exceto após dano de prata.", "p": ""}]}, {"t": "Nível 9", "l": 9, "ns": [{"n": "Traço de fera", "d": "Roer: dano dobrado em objetos; mordida reduz a CA de armadura em 1 (máx. 2)", "p": ""}, {"n": "Controle", "d": "Duração: 10 minutos. CD 11. Ao ficar sangrando.", "p": ""}]}, {"t": "Nível 11", "l": 11, "ns": [{"n": "Garras amaldiçoadas", "d": "armas naturais passam a 1d10 e contam como mágicas.", "p": ""}]}, {"t": "Nível 13", "l": 13, "ns": [{"n": "Controle", "d": "Duração: 1 hora. CD 10. Ao ficar sangrando, com vantagem.", "p": ""}]}, {"t": "Nível 14", "l": 14, "ns": [{"n": "Traço de fera", "d": "Ninhada: 1 vez por descanso longo, enxame em 3 m por 1 minuto, 3d6 no início do turno dos inimigos", "p": ""}]}, {"t": "Nível 17", "l": 17, "ns": [{"n": "Domínio da Lua", "d": "transforma sem gastar ação e pode conjurar transformado.", "p": ""}, {"n": "Controle", "d": "Duração: 1 hora. CD —. Controle total.", "p": ""}]}, {"t": "Nível 20", "l": 20, "ns": [{"n": "Alfa", "d": "For e Con +2 (máximo 22); transformações sem limite.", "p": ""}]}, {"t": "Marcas da Fera (1d4)", "l": 1, "ns": [{"n": "Marca 1", "d": "Incisivos longos", "p": ""}, {"n": "Marca 2", "d": "cauda pelada", "p": ""}, {"n": "Marca 3", "d": "orelhas grandes", "p": ""}, {"n": "Marca 4", "d": "olhos vermelhos", "p": ""}]}], "Réptil (serpente)": [{"t": "Nível 1", "l": 1, "ns": [{"n": "Forma de Fera", "d": "veja abaixo. Armas naturais 1d8 + For. Você escolhe a Espécie e recebe a passiva e a ativa dela.", "p": ""}, {"n": "Passiva", "d": "Humano: Vantagem contra veneno. Fera: Imune a veneno e percepção às cegas 3 m.", "p": ""}, {"n": "Ativa", "d": "Humano: Presas: ação bônus, o próximo acerto causa +1d6 venenoso. Fera: +3d6 venenoso; Con ou envenenado.", "p": ""}, {"n": "Controle", "d": "Duração: 3 rodadas. CD 13. Ao transformar, ao sofrer dano e ao derrubar um inimigo.", "p": ""}]}, {"t": "Nível 2", "l": 2, "ns": [{"n": "Sentidos da Fera", "d": "dado de especialização em Percepção e Sobrevivência.", "p": ""}]}, {"t": "Nível 3", "l": 3, "ns": [{"n": "Freio", "d": "com controle, pode encerrar a transformação com uma ação bônus.", "p": ""}]}, {"t": "Nível 5", "l": 5, "ns": [{"n": "Ataque extra.", "d": "Ataque extra.", "p": ""}, {"n": "Controle", "d": "Duração: 1 minuto. CD 12. Ao transformar e ao ficar sangrando.", "p": ""}]}, {"t": "Nível 7", "l": 7, "ns": [{"n": "Regeneração", "d": "sangrando na forma de fera, recupera PV iguais à proficiência no início do turno, exceto após dano de prata.", "p": ""}]}, {"t": "Nível 9", "l": 9, "ns": [{"n": "Traço de fera", "d": "Troca de pele: 1 vez por descanso curto, encerra envenenado, agarrado ou contido", "p": ""}, {"n": "Controle", "d": "Duração: 10 minutos. CD 11. Ao ficar sangrando.", "p": ""}]}, {"t": "Nível 11", "l": 11, "ns": [{"n": "Garras amaldiçoadas", "d": "armas naturais passam a 1d10 e contam como mágicas.", "p": ""}]}, {"t": "Nível 13", "l": 13, "ns": [{"n": "Controle", "d": "Duração: 1 hora. CD 10. Ao ficar sangrando, com vantagem.", "p": ""}]}, {"t": "Nível 14", "l": 14, "ns": [{"n": "Traço de fera", "d": "Olhar hipnótico: 1 vez por descanso curto, Sab ou incapacitado por 1 turno", "p": ""}]}, {"t": "Nível 17", "l": 17, "ns": [{"n": "Domínio da Lua", "d": "transforma sem gastar ação e pode conjurar transformado.", "p": ""}, {"n": "Controle", "d": "Duração: 1 hora. CD —. Controle total.", "p": ""}]}, {"t": "Nível 20", "l": 20, "ns": [{"n": "Alfa", "d": "For e Con +2 (máximo 22); transformações sem limite.", "p": ""}]}, {"t": "Marcas da Fera (1d4)", "l": 1, "ns": [{"n": "Marca 1", "d": "Olhos de serpente", "p": ""}, {"n": "Marca 2", "d": "presas", "p": ""}, {"n": "Marca 3", "d": "escamas no rosto", "p": ""}, {"n": "Marca 4", "d": "língua bífida", "p": ""}]}], "Anfíbio": [{"t": "Nível 1", "l": 1, "ns": [{"n": "Forma de Fera", "d": "veja abaixo. Armas naturais 1d8 + For. Você escolhe a Espécie e recebe a passiva e a ativa dela.", "p": ""}, {"n": "Passiva", "d": "Humano: Prende o fôlego por 10 minutos. Fera: Respira na água; natação 9 m.", "p": ""}, {"n": "Ativa", "d": "Humano: Língua: ação bônus, puxa objeto solto a 4,5 m. Fera: Puxa criatura a 9 m (For resiste).", "p": ""}, {"n": "Controle", "d": "Duração: 3 rodadas. CD 13. Ao transformar, ao sofrer dano e ao derrubar um inimigo.", "p": ""}]}, {"t": "Nível 2", "l": 2, "ns": [{"n": "Sentidos da Fera", "d": "dado de especialização em Percepção e Sobrevivência.", "p": ""}]}, {"t": "Nível 3", "l": 3, "ns": [{"n": "Freio", "d": "com controle, pode encerrar a transformação com uma ação bônus.", "p": ""}]}, {"t": "Nível 5", "l": 5, "ns": [{"n": "Ataque extra.", "d": "Ataque extra.", "p": ""}, {"n": "Controle", "d": "Duração: 1 minuto. CD 12. Ao transformar e ao ficar sangrando.", "p": ""}]}, {"t": "Nível 7", "l": 7, "ns": [{"n": "Regeneração", "d": "sangrando na forma de fera, recupera PV iguais à proficiência no início do turno, exceto após dano de prata.", "p": ""}]}, {"t": "Nível 9", "l": 9, "ns": [{"n": "Traço de fera", "d": "Pele tóxica: quem acerta você de perto sofre 1d6 venenoso", "p": ""}, {"n": "Controle", "d": "Duração: 10 minutos. CD 11. Ao ficar sangrando.", "p": ""}]}, {"t": "Nível 11", "l": 11, "ns": [{"n": "Garras amaldiçoadas", "d": "armas naturais passam a 1d10 e contam como mágicas.", "p": ""}]}, {"t": "Nível 13", "l": 13, "ns": [{"n": "Controle", "d": "Duração: 1 hora. CD 10. Ao ficar sangrando, com vantagem.", "p": ""}]}, {"t": "Nível 14", "l": 14, "ns": [{"n": "Traço de fera", "d": "Metamorfose: 1 vez por descanso longo, ação bônus, recupera 4d10 + Con PV", "p": ""}]}, {"t": "Nível 17", "l": 17, "ns": [{"n": "Domínio da Lua", "d": "transforma sem gastar ação e pode conjurar transformado.", "p": ""}, {"n": "Controle", "d": "Duração: 1 hora. CD —. Controle total.", "p": ""}]}, {"t": "Nível 20", "l": 20, "ns": [{"n": "Alfa", "d": "For e Con +2 (máximo 22); transformações sem limite.", "p": ""}]}, {"t": "Marcas da Fera (1d4)", "l": 1, "ns": [{"n": "Marca 1", "d": "Membranas nos dedos", "p": ""}, {"n": "Marca 2", "d": "pele úmida", "p": ""}, {"n": "Marca 3", "d": "olhos saltados", "p": ""}, {"n": "Marca 4", "d": "manchas coloridas", "p": ""}]}]}, "Vampiro": {"Sedutor": [{"t": "Nível 1", "l": 1, "ns": [{"n": "Mordida (1d6 + Des ou For) e visão no escuro 18 m. Sol", "d": "desvantagem em ataques e 1d6 radiante por turno sob sol direto sem cobertura.", "p": ""}]}, {"t": "Nível 2", "l": 2, "ns": [{"n": "Poderes do Sangue", "d": "gaste 1 ponto para curar 1d8 + Car, ganhar +3 m ou somar 1d6 a um ataque.", "p": ""}]}, {"t": "Nível 3", "l": 3, "ns": [{"n": "Sedutor", "d": "1 ponto: Sab ou enfeitiçado", "p": ""}]}, {"t": "Nível 5", "l": 5, "ns": [{"n": "Ataque extra.", "d": "Ataque extra.", "p": ""}]}, {"t": "Nível 7", "l": 7, "ns": [{"n": "Andar nas paredes.", "d": "Andar nas paredes.", "p": ""}]}, {"t": "Nível 9", "l": 9, "ns": [{"n": "Sedutor II", "d": "Lê emoções e pensamentos superficiais", "p": ""}]}, {"t": "Nível 11", "l": 11, "ns": [{"n": "Predador", "d": "o dado dos Poderes do Sangue dobra.", "p": ""}]}, {"t": "Nível 14", "l": 14, "ns": [{"n": "Sedutor III", "d": "Comanda um alvo enfeitiçado por 1 turno", "p": ""}]}, {"t": "Nível 17", "l": 17, "ns": [{"n": "Névoa", "d": "2 pontos para virar névoa por 1 minuto.", "p": ""}]}, {"t": "Nível 20", "l": 20, "ns": [{"n": "Ancião", "d": "o sol causa só desvantagem; recupera 2 pontos ao rolar iniciativa.", "p": ""}]}], "Caçador": [{"t": "Nível 1", "l": 1, "ns": [{"n": "Mordida (1d6 + Des ou For) e visão no escuro 18 m. Sol", "d": "desvantagem em ataques e 1d6 radiante por turno sob sol direto sem cobertura.", "p": ""}]}, {"t": "Nível 2", "l": 2, "ns": [{"n": "Poderes do Sangue", "d": "gaste 1 ponto para curar 1d8 + Car, ganhar +3 m ou somar 1d6 a um ataque.", "p": ""}]}, {"t": "Nível 3", "l": 3, "ns": [{"n": "Caçador", "d": "+1d6 contra quem está sangrando", "p": ""}]}, {"t": "Nível 5", "l": 5, "ns": [{"n": "Ataque extra.", "d": "Ataque extra.", "p": ""}]}, {"t": "Nível 7", "l": 7, "ns": [{"n": "Andar nas paredes.", "d": "Andar nas paredes.", "p": ""}]}, {"t": "Nível 9", "l": 9, "ns": [{"n": "Caçador II", "d": "Passos silenciosos: dado de especialização em Furtividade", "p": ""}]}, {"t": "Nível 11", "l": 11, "ns": [{"n": "Predador", "d": "o dado dos Poderes do Sangue dobra.", "p": ""}]}, {"t": "Nível 14", "l": 14, "ns": [{"n": "Caçador III", "d": "Ação bônus para atacar um alvo sangrando", "p": ""}]}, {"t": "Nível 17", "l": 17, "ns": [{"n": "Névoa", "d": "2 pontos para virar névoa por 1 minuto.", "p": ""}]}, {"t": "Nível 20", "l": 20, "ns": [{"n": "Ancião", "d": "o sol causa só desvantagem; recupera 2 pontos ao rolar iniciativa.", "p": ""}]}], "Hemomante": [{"t": "Nível 1", "l": 1, "ns": [{"n": "Mordida (1d6 + Des ou For) e visão no escuro 18 m. Sol", "d": "desvantagem em ataques e 1d6 radiante por turno sob sol direto sem cobertura.", "p": ""}]}, {"t": "Nível 2", "l": 2, "ns": [{"n": "Poderes do Sangue", "d": "gaste 1 ponto para curar 1d8 + Car, ganhar +3 m ou somar 1d6 a um ataque.", "p": ""}]}, {"t": "Nível 3", "l": 3, "ns": [{"n": "Hemomante", "d": "Raio de sangue 2d6, 18 m, 1 ponto", "p": ""}]}, {"t": "Nível 5", "l": 5, "ns": [{"n": "Ataque extra.", "d": "Ataque extra.", "p": ""}]}, {"t": "Nível 7", "l": 7, "ns": [{"n": "Andar nas paredes.", "d": "Andar nas paredes.", "p": ""}]}, {"t": "Nível 9", "l": 9, "ns": [{"n": "Hemomante II", "d": "Raio passa a 4d6", "p": ""}]}, {"t": "Nível 11", "l": 11, "ns": [{"n": "Predador", "d": "o dado dos Poderes do Sangue dobra.", "p": ""}]}, {"t": "Nível 14", "l": 14, "ns": [{"n": "Hemomante III", "d": "3 pontos: cone de 9 m, 8d6, Con metade", "p": ""}]}, {"t": "Nível 17", "l": 17, "ns": [{"n": "Névoa", "d": "2 pontos para virar névoa por 1 minuto.", "p": ""}]}, {"t": "Nível 20", "l": 20, "ns": [{"n": "Ancião", "d": "o sol causa só desvantagem; recupera 2 pontos ao rolar iniciativa.", "p": ""}]}]}, "Heranças": {"Sangue-Bruxo": [{"t": "Criação", "l": 1, "ns": [{"n": "Traço principal", "d": "Bruxo pleno: Mana no Sangue: +1 de mana máxima. Meio-Bruxo: Entre Dois Mundos: uma perícia e uma ferramenta extras.", "p": ""}, {"n": "Feitiços", "d": "Bruxo pleno: Sim. Meio-Bruxo: Sim.", "p": ""}]}, {"t": "Suporte (escolha um)", "l": 1, "ns": []}, {"t": "Dádiva (escolha uma)", "l": 1, "ns": [{"n": "Feitiço Extra", "d": "você conhece um feitiço de 1º círculo a mais, sem gastar recarga.", "p": ""}, {"n": "Foco Afinado", "d": "uma vez entre descansos, ganha um dado de especialização em um ataque de magia ou teste de Rituais.", "p": ""}, {"n": "Sangue Resistente", "d": "dado de especialização em resistências contra magia; recupera 1 de mana 1 vez por descanso longo, como ação bônus.", "p": ""}]}, {"t": "Paradigma, nível 10", "l": 10, "ns": [{"n": "Ritualista Nato", "d": "1 vez por descanso longo, realiza um ritual conhecido como ação, sem pagar o custo.", "p": ""}, {"n": "Reserva Profunda", "d": "seu máximo de mana aumenta em 2.", "p": ""}, {"n": "Sentido Desperto", "d": "conjura detectar magia à vontade.", "p": ""}]}], "Dúplico": [{"t": "Criação", "l": 1, "ns": [{"n": "Duração da cópia", "d": "Dúplico pleno: 8 horas. Meio-Dúplico: 1 hora.", "p": ""}, {"n": "Forma", "d": "Dúplico pleno: Humanoide ou animal pequeno. Meio-Dúplico: Humanoide de tamanho parecido.", "p": ""}, {"n": "Extra", "d": "Dúplico pleno: Nenhum. Meio-Dúplico: Vantagem contra ser enfeitiçado (Mente Espelhada).", "p": ""}, {"n": "Fraqueza", "d": "Dúplico pleno: Desvantagem contra magia que revela a forma verdadeira. Meio-Dúplico: Nenhuma.", "p": ""}]}, {"t": "Dádiva (escolha uma)", "l": 1, "ns": [{"n": "Eco de Pensamento", "d": "1 vez por descanso longo, conjura detectar pensamentos (Carisma).", "p": ""}, {"n": "Corpo Fluido", "d": "Rosto Emprestado também muda altura (até 30 cm) e compleição.", "p": ""}, {"n": "Trejeitos Roubados", "d": "após observar alguém por 1 minuto, ganha um dado de especialização em testes para se passar por essa pessoa.", "p": ""}]}, {"t": "Paradigma, nível 10", "l": 10, "ns": [{"n": "Troca Veloz", "d": "Rosto Emprestado vira ação bônus.", "p": ""}, {"n": "Cópia Duradoura", "d": "o Meio-Dúplico mantém a cópia por 8 horas; o pleno a mantém mesmo inconsciente.", "p": ""}, {"n": "Reflexo Vivo", "d": "1 vez por descanso longo, quando erram um ataque contra você, o atacante repete o ataque contra uma criatura adjacente.", "p": ""}]}], "Humano": [{"t": "Criação", "l": 1, "ns": [{"n": "Traços", "d": "Perícia: Uma à escolha. Intrépido e Contatos.", "p": ""}]}, {"t": "Dádiva (escolha uma)", "l": 1, "ns": [{"n": "Foco Engenhoso", "d": "Concentração Inexorável e Especialista Residente.", "p": ""}, {"n": "Sobrevivente Obstinado", "d": "Banquete e Fome e Perseverança Radical.", "p": ""}, {"n": "Viajante Vigoroso", "d": "Corrida Desesperada, Maratonista e Fortitude do Peregrino.", "p": ""}]}, {"t": "Paradigma, nível 10", "l": 10, "ns": [{"n": "Aprendiz Voraz", "d": "dado de especialização em três perícias ou ferramentas.", "p": ""}, {"n": "Determinado", "d": "uma vez entre descansos, sangrando, trata um ataque ou resistência como 20 natural.", "p": ""}, {"n": "Vento às Costas", "d": "+3 m de deslocamento; ignora terreno difícil ao Disparar.", "p": ""}]}]}, "Feitiços": {"Visão": [{"t": "Círculo 1", "l": 1, "ns": [{"n": "Ofuscar", "d": "Des resiste ou fica cego até o fim do próximo turno", "p": ""}, {"n": "Sinal Oculto", "d": "Escrita que só o destinatário lê, por 1 dia", "p": ""}]}, {"t": "Círculo 2", "l": 1, "ns": [{"n": "Duplo de Luz", "d": "Imagem sua por 1 minuto; ataques contra você com desvantagem até ela ser atingida", "p": ""}]}, {"t": "Círculo 3", "l": 1, "ns": [{"n": "Janela", "d": "Vê e ouve um lugar conhecido por 1 minuto, com concentração", "p": ""}]}, {"t": "Círculo Truque", "l": 1, "ns": [{"n": "Faísca", "d": "Cria luz do tamanho de uma vela numa superfície vista", "p": ""}, {"n": "Rabisco Vivo", "d": "Um desenho se move por 1 minuto", "p": ""}]}], "Audição": [{"t": "Círculo 1", "l": 1, "ns": [{"n": "Grito Cortante", "d": "Con resiste; 2d8 trovejante, metade no sucesso", "p": ""}, {"n": "Acalanto", "d": "Sab resiste ou fica enfeitiçado por 1 minuto; dano encerra", "p": ""}]}, {"t": "Círculo 2", "l": 1, "ns": [{"n": "Bolha de Silêncio", "d": "Nenhum som entra ou sai de um raio de 3 m por 10 minutos", "p": ""}]}, {"t": "Círculo 3", "l": 1, "ns": [{"n": "Coro de Guerra", "d": "Até 3 aliados somam 1d4 a ataques e resistências, com concentração", "p": ""}]}, {"t": "Círculo Truque", "l": 1, "ns": [{"n": "Estalo", "d": "Barulho num ponto a até 18 m", "p": ""}, {"n": "Recado", "d": "Sussurro ouvido por uma pessoa a até 36 m", "p": ""}]}], "Tato": [{"t": "Círculo 1", "l": 1, "ns": [{"n": "Punho Reforçado", "d": "Seu próximo ataque corpo a corpo causa +2d6", "p": ""}, {"n": "Apoio Físico", "d": "Triplica a distância de salto e anula 6 m de queda", "p": ""}]}, {"t": "Círculo 2", "l": 1, "ns": [{"n": "Congelar", "d": "Con resiste ou fica contido até o fim do próximo turno; 3d6 de frio", "p": ""}]}, {"t": "Círculo 3", "l": 1, "ns": [{"n": "Onda de Calor", "d": "Cone de 9 m; Des resiste; 6d6 de fogo, metade no sucesso", "p": ""}]}, {"t": "Círculo Truque", "l": 1, "ns": [{"n": "Empurrão", "d": "Move um objeto de até 5 kg a até 9 m", "p": ""}, {"n": "Morno ou Frio", "d": "Aquece ou gela um copo de líquido", "p": ""}]}], "Olfato": [{"t": "Círculo 1", "l": 1, "ns": [{"n": "Faro", "d": "Dado de especialização para rastrear por 1 hora", "p": ""}, {"n": "Aroma Atraente", "d": "Sab resiste ou caminha até você no próximo turno", "p": ""}]}, {"t": "Círculo 2", "l": 1, "ns": [{"n": "Repelir", "d": "Raio de 3 m; Con resiste ou não consegue se aproximar por 1 minuto", "p": ""}]}, {"t": "Círculo 3", "l": 1, "ns": [{"n": "Miasma", "d": "Raio de 6 m; Con resiste ou fica envenenado; 4d6 venenoso", "p": ""}]}, {"t": "Círculo Truque", "l": 1, "ns": [{"n": "Perfume", "d": "Cria ou remove um cheiro", "p": ""}, {"n": "Nariz Atento", "d": "Identifica o último cheiro forte do local", "p": ""}]}], "Paladar": [{"t": "Círculo 1", "l": 1, "ns": [{"n": "Remédio", "d": "Uma bebida cura 1d8 + atributo", "p": ""}, {"n": "Veneno", "d": "Uma dose causa 2d8; Con resiste para metade", "p": ""}]}, {"t": "Círculo 2", "l": 1, "ns": [{"n": "Antídoto", "d": "Encerra veneno ou doença comum", "p": ""}]}, {"t": "Círculo 3", "l": 1, "ns": [{"n": "Banquete", "d": "Até 6 pessoas recuperam 2d8 e ganham +1 em resistências por 1 hora", "p": ""}]}, {"t": "Círculo Truque", "l": 1, "ns": [{"n": "Temperar", "d": "Muda o gosto de um alimento", "p": ""}, {"n": "Provar", "d": "Descobre se algo está envenenado ou estragado", "p": ""}]}]}, "Rituais": {"Por dificuldade": [{"t": "Dificuldade 2", "l": 1, "ns": [{"n": "Invisibilidade", "d": "Visão, dança. Como invisibilidade, por 2 turnos; termina ao atacar. Custo: Nenhum. Componentes: —.", "p": ""}, {"n": "Força", "d": "Tato, escrita. +2 em ataques corpo a corpo na cena. Custo: 1d6 de dano. Componentes: Sangue humano.", "p": ""}, {"n": "Neblina", "d": "Visão, dança. Névoa de raio 4,5 m que também atrapalha aliados. Custo: Nenhum. Componentes: Água.", "p": ""}, {"n": "Círculo de Proteção", "d": "Visão, escrita. Quem está no círculo de 3 m soma +2 em resistências por 1 hora. Custo: Nenhum. Componentes: Sal.", "p": ""}, {"n": "Rastro", "d": "Olfato, visualização. Sabe a direção do dono de um objeto por 1 hora. Custo: 1d6 psíquico. Componentes: Objeto pessoal.", "p": ""}, {"n": "Purificar", "d": "Paladar, vocalização. Limpa veneno de comida e água para 10 pessoas. Custo: Nenhum. Componentes: Ervas frescas.", "p": ""}]}, {"t": "Dificuldade 3", "l": 1, "ns": [{"n": "Visão", "d": "Visão, visualização. +2 em Investigação; −2 em Constituição e ataques. Custo: 3d6 psíquico a partir do 3º uso. Componentes: Ouro.", "p": ""}, {"n": "Audição", "d": "Audição, visualização. Vantagem para ouvir por 1 hora. Custo: 2d6 psíquico se estender. Componentes: —.", "p": ""}, {"n": "Degeneração", "d": "Paladar, vocalização. Sab resiste; alvo sofre +1d6 por fonte de dano por 1 rodada. Custo: 2d6 de dano. Componentes: Ervas venenosas.", "p": ""}, {"n": "Disfarçar", "d": "Visão, escrita. Muda a aparência de um objeto na cena. Custo: Nenhum. Componentes: Tinta prateada.", "p": ""}, {"n": "Tradução", "d": "Visão, escrita. Compreende textos na cena (efeito a confirmar). Custo: Nenhum. Componentes: Tinta prateada.", "p": ""}, {"n": "Medo", "d": "Audição, música. Cone de 6 m; Sab resiste ou 3d6 psíquico e amedrontado. Custo: Falha crítica atinge aliados. Componentes: Instrumento musical.", "p": ""}, {"n": "Eco do Passado", "d": "Audição, vocalização. Ouve o último minuto de conversa no local. Custo: 2d6 psíquico. Componentes: Sino.", "p": ""}, {"n": "Revelar Face", "d": "Visão, visualização. Mostra a forma verdadeira de Dúplicos no cômodo. Custo: 1d6 psíquico. Componentes: Espelho.", "p": ""}, {"n": "Vigília", "d": "Olfato, dança. Alarme numa casa por 8 horas. Custo: Nenhum. Componentes: Incenso.", "p": ""}]}, {"t": "Dificuldade 4", "l": 1, "ns": [{"n": "Marionete", "d": "Tato, dança. Sab resiste ou 2d6 psíquico e você controla o próximo turno. Custo: 1d6 psíquico. Componentes: —.", "p": ""}, {"n": "Silêncio", "d": "Audição, música. Raio 6 m; Con resiste; 4d6 trovejante e surdez por 2 rodadas. Custo: Atinge aliados. Componentes: Instrumento de cordas.", "p": ""}, {"n": "Conexão", "d": "Tato, escrita. Sab resiste; dano em um fere os dois por 10 minutos. Custo: Marca de sangue. Componentes: Sangue dos dois.", "p": ""}, {"n": "Cura Partilhada", "d": "Tato, dança. Divide os pontos de vida de até 4 participantes como quiserem. Custo: 1d6 por participante. Componentes: Fita vermelha.", "p": ""}, {"n": "Selar", "d": "Paladar, escrita. Prende uma criatura num círculo por 1 hora; Car resiste. Custo: 3d6 psíquico. Componentes: Sangue e sal.", "p": ""}]}]}, "Classes": {"Traços D12": [{"t": "Uma para cada classe", "l": 1, "ns": [{"n": "Adepto", "d": "Gaste 1 de mana para dar +1d6 de dano num ataque desarmado, pelo Tato. Mana extra: +2. Atributo: O maior entre Int, Sab e Car.", "p": ""}, {"n": "Arauto", "d": "Gaste 1 de mana para dar a um aliado um dado de especialização numa resistência. Mana extra: +1. Atributo: Carisma.", "p": ""}, {"n": "Bardo", "d": "Feitiços de Audição expressos com música ganham +1 na CD. Mana extra: +0. Atributo: Carisma.", "p": ""}, {"n": "Bruxo", "d": "Um descanso curto devolve também 1 ponto de Destino, 1 vez por dia. Mana extra: +0. Atributo: O maior entre Int, Sab e Car.", "p": ""}, {"n": "Clérigo", "d": "Seus feitiços de cura rolam 1 dado a mais. Mana extra: +0. Atributo: Sabedoria.", "p": ""}, {"n": "Druida", "d": "Aprende rituais de Olfato e Paladar com vantagem. Mana extra: +0. Atributo: Sabedoria.", "p": ""}, {"n": "Feiticeiro", "d": "1 vez por descanso, conjura um feitiço fora do suporte sem custo extra. Mana extra: +0. Atributo: Carisma.", "p": ""}, {"n": "Furioso", "d": "Em fúria, pode conjurar feitiços de Tato. Mana extra: +2. Atributo: O maior entre Int, Sab e Car.", "p": ""}, {"n": "Guerreiro", "d": "Ao acertar um ataque, pode conjurar um truque como ação bônus, 1 vez por turno. Mana extra: +2. Atributo: O maior entre Int, Sab e Car.", "p": ""}, {"n": "Ladino", "d": "Conjura sem gestos nem voz aparentes usando Furtividade contra Percepção. Mana extra: +2. Atributo: O maior entre Int, Sab e Car.", "p": ""}, {"n": "Mago", "d": "Aprende rituais com um dado de especialização. Mana extra: +0. Atributo: Inteligência.", "p": ""}, {"n": "Marechal", "d": "Aliados que ajudam num ritual seu reduzem mais 1d6 do custo. Mana extra: +2. Atributo: O maior entre Int, Sab e Car.", "p": ""}, {"n": "Patrulheiro", "d": "Dado de especialização para seguir rastros de magia. Mana extra: +1. Atributo: Sabedoria.", "p": ""}]}]}},$=i=>document.getElementById(i);let a=Object.keys(T)[0],b=Object.keys(T[a])[0];
+const btn=(p,txt,on,f)=>{const e=document.createElement('button');e.textContent=txt;e.setAttribute('aria-pressed',on);e.onclick=f;p.append(e)};
+function draw(){for(const [id,keys,cur,set] of [['a',Object.keys(T),a,k=>{a=k;b=Object.keys(T[k])[0]}],['b',Object.keys(T[a]),b,k=>b=k]]){$(id).innerHTML='';keys.forEach(k=>btn($(id),k,k==cur,()=>{set(k);$('info').textContent='Toque num nó para ler a regra.';draw()}))}
+const L=+$('lv').value;$('v').textContent=L;$('t').innerHTML='';
+for(const t of T[a][b]){if(!t.ns.length)continue;const s=document.createElement('section');s.className='tier'+(t.l>L?' off':'');s.innerHTML='<h2></h2><div class="row"></div>';s.firstChild.textContent=t.t;
+for(const n of t.ns)btn(s.lastChild,n.n,false,e=>{document.querySelectorAll('.row button').forEach(x=>x.setAttribute('aria-pressed',x==e.target));$('info').innerHTML='<b></b><br><span></span>';$('info').firstChild.textContent=n.n+' ('+b+', '+t.t+')';$('info').lastChild.textContent=n.d||n.n});$('t').append(s)}}
+$('lv').oninput=draw;draw();
+<\/script></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY="carmesim-site-v1";
+const uid=()=>"u"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SUPOS=["Visão","Audição","Tato","Olfato","Paladar"];
+const CATS={inicio:"Início",mundo:"O mundo — Acervo Mágico",regras:"Regras D12",herancas:"Heranças",malditas:"Classes amaldiçoadas",magia:"Magia",best:"Bestiário e itens",meus:"Minhas páginas"};
+const TOOLS=[["ficha","Ficha do personagem"],["arvore","Árvore de habilidades"],["oficina","Oficina de homebrew"]];
+const STARTER="<p>Escreva aqui. A barra de ferramentas acima formata: <b>negrito</b>, <i>itálico</i>, títulos, listas, tabelas, imagens e dados de rolagem (⚄).</p>";
+const SEED=[
+{id:"inicio",t:"Início",c:"inicio",h:`
+<p class="lead">Regras caseiras de <strong>D&amp;D 5e / A5E</strong> — originalmente <em>Fate</em> — para a campanha <strong>o Carmesim</strong>: bruxos escondidos entre mundanos, maldições e a Mão Carmesim. Nível inicial sugerido: 3.</p>
+<p>Este site reúne tudo em um lugar só: o <strong>compêndio</strong> (regras, heranças, feitiços, rituais e bestiário), o documento do mundo (<em>O Acervo Mágico</em>) e as <strong>ferramentas</strong> (ficha de personagem e árvore de habilidades). Tudo é editável: cada página tem um botão <strong>Editar</strong> com barra de formatação, e o que você criar na <a href="#t/oficina">Oficina de homebrew</a> entra sozinho nas páginas do compêndio. Suas alterações ficam salvas neste navegador — faça backup em <a href="#s">Ajustes</a>.</p>
+<div class="grid">
+<a class="tile" href="#p/regras">Regras D12</a>
+<a class="tile" href="#p/sangue-bruxo">Heranças</a>
+<a class="tile" href="#p/licantropo">Classes amaldiçoadas</a>
+<a class="tile" href="#p/feiticos">Feitiços</a>
+<a class="tile" href="#p/rituais">Rituais</a>
+<a class="tile" href="#p/bestiario">Bestiário</a>
+<a class="tile" href="#p/acervo-intro">O mundo</a>
+<a class="tile" href="#t/ficha">Ficha do personagem</a>
+</div>
+<h2>Comece por aqui</h2>
+<ul>
+<li><a href="#p/como-editar">Como usar e editar</a> — escrever, formatar, criar páginas e fazer backup.</li>
+<li><a href="#t/ficha">Ficha do personagem</a> — a ficha automática original, embutida no site.</li>
+<li><a href="#t/oficina">Oficina de homebrew</a> — crie feitiços, rituais, itens e monstros; eles aparecem no compêndio.</li>
+</ul>
+<h2>Fontes</h2>
+<p>O conteúdo D12 vem da seção “D12: o Carmesim” da consulta A5E em português; o mundo vem do PDF <em>O Acervo Mágico</em> (texto de Liam Calasso); a ficha e a árvore de habilidades estão incorporadas na íntegra. A5ESRD de levelup5e.com, sob CC BY 4.0; tradução Taverna do Velho, CC BY 4.0.</p>`},
+{id:"como-editar",t:"Como usar e editar",c:"inicio",h:`
+<h2>Editar qualquer página</h2>
+<p>Em toda página há um botão <strong>Editar</strong>. Ele abre uma barra de ferramentas: negrito, itálico, sublinhado e riscado; títulos (H2/H3), parágrafo e citação; listas comum e numerada; <strong>tabelas</strong> (pergunta colunas×linhas); <strong>imagens</strong> (endereço ou arquivo do computador); separador; <strong>link</strong>; e <strong>dado de rolagem</strong> (⚄). As alterações salvam sozinhas enquanto você digita; “Concluir” volta à leitura e “Descartar” desfaz a edição inteira.</p>
+<h2>Criar páginas</h2>
+<p>Em “Minhas páginas”, no menu lateral, use <strong>+ Nova página</strong>: dê um título e escolha a seção. Toda página pode ser renomeada, movida, exportada como HTML ou excluída — as originais também.</p>
+<h2>Dados clicáveis</h2>
+<p>Qualquer “1d6”, “2d8+3”… escrito no compêndio vira um botão de dado: clique para rolar. O campo no rodapé do menu lateral rola qualquer expressão, tipo “4d6”.</p>
+<h2>Oficina de homebrew</h2>
+<p>Crie <strong>feitiços</strong> (aparecem na página Feitiços), <strong>rituais</strong> (na página Rituais), <strong>itens mágicos</strong> (em Itens mágicos) e <strong>monstros</strong> (no Bestiário). Dá para exportar e importar o homebrew em JSON, para compartilhar entre navegadores e jogadores.</p>
+<h2>Ferramentas</h2>
+<p>A <a href="#t/ficha">ficha</a> e a <a href="#t/arvore">árvore de habilidades</a> originais estão embutidas e funcionam dentro do site. A ficha salva os dados neste navegador; para levá-la a outro lugar, baixe o arquivo pela página dela.</p>
+<h2>Backup</h2>
+<p>Em <a href="#s">Ajustes</a>: exportar tudo (JSON), importar, restaurar as páginas originais (sem apagar as suas) ou limpar tudo. Imagens grandes demais podem estourar o limite do navegador — nesse caso exporte o backup e reduza as imagens.</p>`},
+{id:"personagens",t:"Personagens da campanha",c:"mundo",h:`
+<table>
+<thead><tr><th>Personagem</th><th>Herança</th><th>Classe</th><th>Destaques</th></tr></thead>
+<tbody>
+<tr><td>William</td><td>Meio-Bruxo</td><td>Bardo</td><td>Adaga e varinha; toca contrabaixo como foco</td></tr>
+<tr><td>Núbia</td><td>Bruxo pleno</td><td>Mago</td><td>Varinha e maça estrela (precisa ganhar proficiência)</td></tr>
+<tr><td>Aziel</td><td>Bruxo pleno (a confirmar)</td><td>Ladino</td><td>Adagas envenenadas</td></tr>
+<tr><td>Yuri</td><td>Meio-Dúplico</td><td>Feiticeiro</td><td>Cartomante; o gato Yoru é um Dúplico</td></tr>
+</tbody></table>
+<p><strong>Ganchos:</strong> Aziel procura o Dúplico que roubou o corpo de Ansel. Para Yuri, ser meio-Dúplico pode ser um segredo que nem ele conhece, ligado ao incêndio no hospital.</p>
+<p class="todo">Página viva: registre aqui o elenco, NPJs e o que aconteceu nas sessões — clique em Editar.</p>`},
+{id:"acervo-intro",t:"O Acervo Mágico — introdução",c:"mundo",h:`
+<p class="muted">Extraído do PDF <em>O Acervo Mágico</em> — “Meu Mundo”, versão moderna por Liam Calasso. Texto preservado; as imagens do original não estão incluídas.</p>
+<h2>Prefácio</h2>
+<p>Olá, pessoa amável que está a ler isto!</p>
+<p>Primeiramente, eu, Calasso, vim neste breve momento dizer obrigado por ter aberto este documento. Segundamente, indicar o propósito da criação desta sequência exorbitante de caracteres e terceiramente dizer um pouco como vem sendo o processo de escrever ele. Este documento visa explicar como esse mundo fantástico do qual criei funciona nos mais trínsecos detalhes. Pois sempre quis explicar ele todo, mas eu necessitaria não de horas mas meses de conversa para alcançar esse objetivo. Além de que eu comecei a expandir esse mundo de tal maneira que, apesar de ser fácil para mim lembrar as informações antigas, não era fácil aos outros terem que vir a mim em busca de esclarecimentos toda vez que tinham uma dúvida. Então, para facilitar o acesso dessas informações, eu criei este documento da forma mais organizada, mesmo que amadora, do qual consegui. Espero que o conteúdo presente aqui seja do vosso agrado.</p>
+<p><em>obs.: As partes do livro com o “Ponto Lista”, como este da observação, são textos com informações extras sobre o assunto mostrado e logo não essenciais para se entendê-lo, com curiosidades de leitura adicional.</em></p>
+<p>— Liam Calasso. 🌻 Começo no dia 30 de outubro de 2022.</p>
+<h2>A caixa na casa da avó</h2>
+<p>Você vive somente mais um dia normal na sua vida pacata. Após se demitir, ainda cansada e morrendo de fome, você prepara um pacote de macarrão instantâneo que havia sobrado no armário.</p>
+<p>Ao olhar em volta, percebe o estado do seu apartamento, limpo. Inquietantemente limpo, do qual se encontra em uma espécie de estilo extremo de minimalismo, como um simples quadro em branco onde sua essência vazia e imaculada fosse destruída por pingos grotescos e sujos de tinta sobre a tela, como as caixas de mudança no seu apartamento quase vazio. Amanhã você se muda para sua nova casa, antiga residência de sua falecida avó.</p>
+<p>Ao chegar lá, o ar de antiguidade e nostalgia pairava. Talvez pelo cheiro da terra molhada em decorrência da chuva que havia no caminho junto do da madeira? A aparência antiga mas semi-limpa e familiar do lugar era agradável. Algo do qual lhe trazia um sentimento reconfortante, como um sorriso triste.</p>
+<p>Você anda pela casa, o chão de madeira com tábuas semidescoladas faz barulho ao caminhar. Ao chegar no antigo escritório de sua avó, você decide abrir as janelas. No momento em que as luzes invadem a casa, passando em meio às tábuas descoladas, reluz um brilho peculiar de lá. A tábua de onde vinha o brilho é puxada por você, que sai com facilidade.</p>
+<p>Você observa uma caixa de metal enferrujada. Logo na tampa há escritas encravadas que você não consegue identificar por conta da ferrugem. Ao abri-la, você se depara com alguns papéis antigos em uma língua ou alguma espécie de código do qual você desconhece. Você não sabe dizer ao certo como papéis assim puderam resistir ao tempo. Intrigada, você decide mandá-los a alguns amigos que se interessam e sabem decifrar códigos secretos e línguas não muito conhecidas. Você espera um mês para eles lhe mandarem alguma resposta, mas sem muita disposição. Por agora você segue com sua vida.</p>
+<p>Apesar de não entender, nesse meio período você dá uma olhada mais minuciosa sobre os pedaços de papel. Havia fotos do que parece ser sua avó jovem junto de sua família na praia, outra é dela já casada e com sua filha, além de, na caixa, haver o anel de casamento da foto sorridente dela. Do pouco que você pode interpretar daqueles papéis, um era semelhante a uma identidade de um país desconhecido, já a outra, com um documento de emigração desse tal país.</p>
+<p>Um quatro meses e meio depois, após um de seus amigos decifrar as cartas, você começa a pesquisar do que elas se tratam, só que tudo aquilo ficava cada vez mais e mais estranho à medida que você ia mais a fundo.</p>
+<p>O que você faria se descobrisse que algo surreal de se imaginar estivesse bem debaixo do seu nariz esse tempo todo? Uma realidade onde existe magia, folclores e lendas urbanas fossem mais reais do que nunca, e toda uma comunidade secreta e estruturada de bruxos se escondem nas sombras da sociedade entre as pessoas comuns da sua vida. Eles poderiam ser sua chefe, seu amigo, o padeiro da esquina, sua avó?</p>
+<p>De repente, e se muitas das coisas que lhe pareciam lapsos de memória confusos, como desenhos da sua infância empoeirados no fundo de uma caixa, fizessem agora tanto sentido quanto um sonho lúcido?</p>
+<p>Uma combinação de água, limão e bicarbonato de sódio. Misture. Coloque. Espere. Retire. A tampa enferrujada brilhava como nova e a escrita revelou: <strong>“O Acervo Mágico”</strong>.</p>
+<h3>Valhacouto, 25 de janeiro de 1929</h3>
+<blockquote><p>Alícia, finalmente consegui um lugar seguro e tempo para lhe escrever esta carta. Espero que todos aí estejam bem. Já faz muito tempo desde que eu saí de Lírio Negro depois dos ataques. As coisas não estão boas, mas poderiam estar piores, eu lhe garanto. Emílio está doente desde quando nossa comunidade foi mandada para Vila Paz antes de chegar em Valhacouto. Era para termos ficado lá, mas uma subcomunidade dos Farmacêuticos de lá recebeu um alerta da principal, avisando que tínhamos fugido e estavam nos esperando; teria sido o nosso fim. Valhacouto, apesar de ser vizinha de Paz, é uma comunidade de região verde, ficaremos bem por enquanto. Estou mais preocupada agora com Emílio e ter que começar uma vida nova do zero neste lugar que mal conheço. Pelo menos não estou sozinha por aqui. Infelizmente, estou muito cansada e só tenho este papel. Quando eu tiver outra oportunidade, por mais pequena que for, eu irei lhe escrever para que saiba que estamos indo bem. Prometo-lhe. Com amor, Raquel.</p></blockquote>
+<h2>Síntese da introdução</h2>
+<p>Esse mundo é extremamente semelhante ao nosso da vida real: os países são os mesmos, os pedaços de terra também e, junto, boa parte da história. Contudo, há a magia, que está em tudo e todos como uma lei natural do universo. Algo que gerou uma série de mudanças consideráveis na formação desse mundo em relação ao nosso, apesar de ser o mesmo.</p>
+<p>Nele há os mágicos, chamados, devido a contextos históricos, também de <strong>“bruxos”</strong>: seres humanos capazes de controlar essa magia diretamente e realizar feitiços. Os humanos não mágicos, chamados pelos bruxos de <strong>“mundanos”</strong>, podem controlar a mesma de forma indireta, como nós todos já fazemos ao acender uma lâmpada ou ao congelar água.</p>
+<p>Posteriormente, por conta da falta de compreensão sobre os bruxos e por puro ódio, a caça às bruxas entraria em seu auge. Em um ato de desespero, os bruxos se isolaram completamente do resto do mundo por séculos. Apesar de, com o passar do tempo, a caça às bruxas ter se enfraquecido em influência, os bruxos ainda temem o mundo exterior. Alguns se isolam por completo dos mundanos, outros se escondem em meio a eles, mas todos visam um dia poderem presenciar o mesmo céu e serem sinceros com o mundo sobre quem são.</p>`},
+{id:"magia-definicao",t:"A magia — definição e características",c:"mundo",h:`
+<p class="muted">Capítulo 1 — Magia, parte I.</p>
+<blockquote><p>“Algo que está presente em tudo e em todos. Uma lei da natureza tão básica e essencial quanto a física ou a química são para as ciências do nosso mundo. Apesar de ser objeto de estudo da ciência, ela não é só uma ferramenta, mas também uma forma de expressão, assim sendo uma forma de arte.”<br>— Heloíse Almeida (pesquisadora e cientista mundana brasileira, no livro <em>A Existência</em>)</p></blockquote>
+<h2>I — Definição</h2>
+<p>A magia é a arte, a ciência e a prática capaz de influenciar o curso dos acontecimentos e produzir efeitos ou fenômenos “extraordinários”, vistos por nós de fora dessa realidade como “não naturais”. Recorrendo à intervenção de seres fantásticos e à manipulação do princípio oculto presente na natureza de que tudo e todos possuem magia. Logo, ela é uma lei natural de tudo que existe, podendo ser executada por meio de fórmulas, rituais ou de ações simbólicas, chamadas de “feitiços”.</p>
+<blockquote><p>1 = 0,999999999999999…<br>Esta equação simples, que declara que a quantidade 0,999, seguida por uma sequência infinita de noves, é igual a um, é a equação favorita do cientista e bruxo francês Pierre Martin, que comenta sobre ela ao comparar a fórmula matemática à magia em seu livro: “Eu adoro como ela é simples — todo mundo entende o que ela diz — e como ela é provocativa. Muitas pessoas não acreditam que isto possa ser verdadeiro. É também lindamente equilibrada. O lado esquerdo representa o início da matemática, o lado direito representa os mistérios do infinito.”</p></blockquote>
+<h2>II — Características</h2>
+<p>Inicialmente, a magia é sem cheiro, sem gosto, sem textura, não produz som e é invisível a olho nu. Sendo algo que está aí, mas que não conseguimos perceber pelos nossos sentidos. No entanto, a magia pode vir a adquirir essas características, por exemplo ao produzir algum tipo de reação química.</p>
+<h3>Telecinese</h3>
+<p>A telecinese é a capacidade natural que a magia possui de exercer força sobre os corpos. O aspecto/característica natural da magia que a permite empurrar, puxar, levantar, baixar algo e manipular a sua natureza. Ela pode também quebrar e deformar coisas dependendo da força exercida. Na natureza, “a força” é responsável por alterar o estado de repouso ou movimento de um objeto. Quando se aplica uma força sobre um objeto, ele pode desenvolver uma aceleração ou até se deformar, como estabelecem as leis de Newton.</p>
+<h3>Estados da Realidade</h3>
+<p>Existem ao todo três estados da realidade: <strong>físico</strong> (estados dos corpos, matéria), <strong>mental</strong> (estado das mentes, consciência) e <strong>mágico</strong> (estado da magia, estado “astral”). Os estados influenciam uns aos outros, igual como em nossa realidade o estado físico e mental podem se afetar. Cada um desses estados pode receber estresse, que ocorre quando se força os limites saudáveis do próprio corpo. Quando se está cansado fisicamente ou mentalmente, isso poderá afetar a execução da magia.</p>
+<h3>Magia afetada</h3>
+<p>Os dois componentes que formam a capacidade mágica de um ser são o controle e a quantidade de energia mágica que aquele ser possui. Quando afetada, a magia vai ter os aspectos dela ligados ao controle desregulados: o feitiço pode não sair dependendo de qual seja e da circunstância. Caso saia, poderá ser de um jeito não programado — como com a potência diferente, a mira errada ou com o efeito errado.</p>
+<ul>
+<li>Nota-se uma tática comumente utilizada em batalhas de manipulação emocional de seres mágicos no intuito de negativamente afetar suas magias. No entanto, é importante ressaltar que as mudanças físicas e emocionais podem tanto afetar negativamente como positivamente o ser em questão. Quando liberadas emoções ou sensações que geram agonia no meio físico e/ou mental, o ser pode não ter sua magia afetada negativamente — ou até mesmo ter a magia afetada para melhor!</li>
+<li>Isso ocorre devido ao fato de que a influência das experiências e sensações na magia depende de inúmeros fatores, como o quão bem a pessoa consegue manter a concentração e controle sobre essas sensações, além da natureza desse ser. Devido à natureza imprevisível que a magia toma quando afetada, em alguns raros casos há pessoas que podem ter uma performance melhor quando se encontram em sensações negativas.</li>
+<li>Se o resultado da magia enquanto afetada é bom ou ruim depende unicamente da visão e objetivo da pessoa que a fez e do resultado obtido.</li>
+</ul>`},
+{id:"magia-energia",t:"Uso da magia e energia",c:"mundo",h:`
+<p class="muted">Capítulo 1 — Magia, parte II: o Artesão, o Marionetista e os limites do uso.</p>
+<h2>Uso da magia</h2>
+<p>Apesar de em nossos corpos existir apenas um único tipo de energia mágica, existe um fator que a categoriza: “as quantidades utilizadas para executar funções distintas para o ser viver em plenitude física, mental e mágica programada para ele”. No entanto, como usar essa energia de forma saudável sem exceder os seus limites?</p>
+<h3>O Artesão (energia essencial)</h3>
+<p>Primeiramente, nos nossos corpos existem as funções chamadas “essenciais”, que são priorizadas pelo corpo. Essas funções são responsáveis pela existência do seu corpo, mas não pela capacidade dele funcionar. Como se fosse o artesão responsável por criar uma marionete e mantê-la em bom estado para ser usada, mas não por pôr ela em funcionamento.</p>
+<ul>
+<li>Na maioria das situações e casos é uma energia de uso involuntário, mas podendo se tornar voluntária com treinamento específico ou como uma reação do corpo em situações de risco, como quando ele se sinta ameaçado e esteja sem energia mágica restante. Logo, a quantidade mantida para executar essas funções é “trancada” pelo corpo, não sendo de fácil acesso para o ser utilizar como bem entender.</li>
+<li>Essa quantidade de energia alimenta as memórias junto da personalidade do ser. Basicamente, a sua “essência”. A responsável por construir a base da existência da mente, do corpo e da alma.</li>
+</ul>
+<h3>O Marionetista (energia adicional)</h3>
+<p>As funções não essenciais, ou adicionais, são responsáveis por usos não priorizados da energia. Contudo, ainda sendo de extrema importância devido à sua função de pôr em funcionamento o corpo criado e suportado pela energia essencial.</p>
+<p>O uso dessa energia é dividido em três partes: a quantidade usada para o “físico”, para a “mente” e para a “magia”. Cada um dos estados possui uma espécie de “caixinha de energia mágica”, onde são armazenadas as quantidades usadas e suas formas de uso específicas do ser para fazer o corpo entrar em funcionamento físico, mental e mágico esperado para si mesmo.</p>
+<ul>
+<li>As quantidades usadas para cada um dos três estados adicionais já citados podem não ser iguais devido a características congênitas e hereditárias do ser, ou mudarem com o passar do tempo.</li>
+<li>Por exemplo: para executar qualquer coisa do meio físico, o corpo do ser por norma só usa a quantidade contida na caixinha destinada ao corpo físico. Algo que também vale para a caixa da mente e a caixa da magia.</li>
+<li>Quando uma dessas caixas fica com quantidades de energia muito abaixo do normal, o corpo busca fazer uma espécie de equilíbrio pegando emprestado energia das outras caixas. Assim, quando a caixa da magia se esgota e o ser, ao continuar usando magia, estará gastando energia das outras duas caixas restantes (físico e mente), ultrapassando o chamado “uso normal” — e o corpo reage de forma negativa para avisar o ser a tomar cuidado com o uso da magia daquele momento em diante.</li>
+<li>Quando o corpo se sente ameaçado ao não ter muita energia sobrando e em uma situação de perigo, ele pode destrancar a energia essencial, para que assim o ser tenha mais chances de sobreviver ao escapar ou lutar (modo de luta ou fuga). Contudo, o uso da energia essencial é extremamente arriscado por seus riscos à saúde, podendo levar à ocorrência de danos irreversíveis no corpo, na mente e na magia do ser.</li>
+</ul>
+<h3>Limites do uso da magia</h3>
+<p>Existem várias quantidades de uso da energia adicional, sendo um deles o “uso normal”, que é a quantidade considerada normal e saudável para um ser utilizar. Usar mais que isso é quando começa a ser preocupante para a saúde física, mental e mágica do ser.</p>
+<ul>
+<li><strong>Energia normal:</strong> é a quantidade padrão, a dita “normal” para aquele corpo; você se sente neutro ao ter essa quantidade de energia. “Quando essa quantidade começa a acabar, você sente um cansaço que vai aumentando com o gasto da magia gradativamente.”</li>
+<li><strong>Energia extra:</strong> é uma quantidade a mais do padrão de energia comum de um determinado corpo; você se sente superdisposto com essa quantidade de energia. “Essa energia não está sempre disponível, apenas quando a pessoa se sente superdisposta e energizada. Como vez ou outra dormimos e tem dias que, por algum motivo, acordamos mais dispostos que o normal.”</li>
+<li><strong>Energia essencial:</strong> quando o corpo gasta toda sua energia condicional, só lhe sobra a essencial para uso; você se sente cansado quando possui apenas essa quantidade de energia. “Essa energia não é facilmente acessível, o corpo possui uma reação natural a ‘travar’ essa parte da energia. O jeito de acessá-la é com costume e treino, mas a grande maioria dos seres mágicos não possuem essa habilidade e só podem acessá-la quando se encontram em situações de risco. Onde o corpo, como mecanismo de defesa, pode acabar destravando essa quantidade para aquele ser sobreviver.”</li>
+</ul>
+<p>Ao usar a energia mágica excedendo os seus limites, há estágios em seu uso marcados pelo:</p>
+<ol>
+<li><strong>Cansaço gradual</strong> — começo da transição entre a parte da energia normal e essencial.</li>
+<li><strong>Exaustão</strong> — sinal definitivo de que toda a parte da energia normal se esgotou.</li>
+<li><strong>Tontura e enjoo</strong> — entre outras formas de passar mal. Para algumas pessoas começa a sangrar o nariz, por exemplo.</li>
+<li><strong>Desmaio e possível morte</strong> — a morte ocorre caso a pessoa gaste o pouco que lhe sobrou de energia antes de desmaiar. Já que o desmaio e outras formas de passar mal são, às vezes, para impedir a pessoa de usar esse resto de magia restante, que é só o suficiente para o corpo poder recuperar o que foi gasto.</li>
+</ol>
+<p>Ao usar a quantidade essencial, na pior das hipóteses você pode ter danificado o seu estado mágico e causado um dano irreversível:</p>
+<ul>
+<li>Entre lapsos de memória na hora em que a magia foi usada, ou até toda vez que for usada dali em diante, como amnésia e/ou doenças relacionadas à demência.</li>
+<li>O ser em questão pode ter um menor desempenho em atividades devido ao cansaço físico e mental constante por desenvolver dificuldades para recuperar e executar magia, ou até mesmo perder a capacidade de usá-la por completo.</li>
+</ul>
+<h3>Recuperação da energia mágica</h3>
+<p>Para recuperar as suas energias é necessário descanso e nutrição. Dependendo do quanto restou de magia em seu corpo, ele poderá ter dificuldades para se recuperar só com o básico, o que poderá afetar negativamente o seu estado físico e psicológico mais duradouramente (o chamado “estresse mágico”). Logo, nesses casos é necessário atenção aos sinais e buscar atendimento especializado.</p>
+<ul>
+<li>Para uma vida mágica saudável é necessária uma boa nutrição, descanso e exercícios usando magia. É observado em estudos como o <em>The “Witchy” Extra Care on Health</em>, organizado por um grupo de estudantes da National Witchcraft Art School of Lindsay Clay (Escola de Artes Mágicas de Lindsay Clay), que o uso de magia para seres mágicos, de forma nem escassa nem exagerada, auxilia no controle e na menor incidência de estresse não só mágico como físico e mental.</li>
+</ul>
+<blockquote><p>“No que diz respeito à nossa pesquisa, não poderíamos deixar de notar como a limitação habitual em sua expressão mágica e a falta de uso de magia em bruxos do ‘exterior’ (bruxos que vivem na sociedade mundana) afetaram drasticamente suas saúdes tanto nos aspectos mágicos quanto físicos e mentais. Tornando as atividades relacionadas a eles consideravelmente mais difíceis de executar em comparação com aqueles que usam sua magia diariamente e mais livremente.”</p></blockquote>`},
+{id:"suportes",t:"Os 5 suportes da magia",c:"mundo",h:`
+<p class="muted">Capítulo 1 — Magia, parte III: os suportes, a expressão e o movimento.</p>
+<h2>III — Os 5 suportes da magia</h2>
+<p>Os 5 suportes são as formas pelas quais a magia pode ser percebida e expressa. As formas de expressão da magia se dão pelos cinco sentidos: paladar, audição, olfato, tato e visão.</p>
+<p>A magia não precisa da visão, do contato, do movimento, da fala etc. para ser executada. Por isso são chamados de “suportes”, pois servem para explorar as diversas possibilidades de expressá-la, compondo a <strong>Expressão da Magia</strong> de um indivíduo, que é determinada por um conjunto complexo de fatores biológicos, sociais e individuais (época, lugar em que se encontra, personalidade, sociedade, cultura, físico etc.).</p>
+<ul>
+<li>Por conta dos suportes existem as chamadas <strong>Casas da Magia</strong>: locais dos quais um determinado ser mágico está acostumado/familiarizado e, por isso, consegue executar magias com mais facilidade, por ter se acostumado com os estímulos sensoriais daquele lugar, assim não o estranhando e se sentindo mais à vontade.</li>
+</ul>
+<h2>Expressão da magia</h2>
+<p>Normalmente, seres mágicos utilizam a forma de expressão com que se sentem mais confortáveis e acostumados, pois será mais fácil para o ser executar magia dessa forma. Logo, alguns podem ter como forma de expressão desde algo mais escandaloso até a mais extrema forma discreta de expressão.</p>
+<p>Alguns podem se expressar magicamente melhor não produzindo som, não se mexendo, não tocando algo, não vendo algo — até mesmo não produzindo ou sentindo cheiros ou gostos.</p>
+<p>A ativação da magia funciona como se estivesse sendo feito um vídeo daquela pessoa, onde a magia dela vai olhar o “vídeo” e identificar como a pessoa age dentro do espaço de tempo dele. Onde alguém pode começar a cantar, produzir movimentos ou até ficar totalmente imóvel. O feitiço será acionado contanto que a pessoa não tenha errado uma parte chave do feitiço e haja a passagem do tempo (também chamada de “Movimento”), pois sem a passagem a magia não ocorre.</p>
+<ul>
+<li>Logo, supondo que existisse uma magia de paralisação do tempo, ela seria também capaz de paralisar feitiços.</li>
+<li>O tempo usado no “vídeo” varia indo desde unidades de tempo acima do megassegundo a unidades de tempo abaixo do microssegundo, ou seja, sendo infinito nos dois sentidos. Assim, não existindo um tempo mínimo ou máximo a ser colocado na sua expressão, pois a quantidade dele é manipulável, o que consequentemente o faz ser parte da expressão do feitiço.</li>
+</ul>
+<p>Em batalhas pode se encontrar, como parte de estratégias de combate, o uso de uma expressão com a qual o outro ser mágico inimigo não está acostumado a lidar. Um exemplo ligado a isso seria quando os dois usam a mesma língua como forma de expressão padrão e um deles decide usar uma língua da qual o outro não sabe, assim o tornando mais imprevisível.</p>
+<h3>A magia pelo Movimento</h3>
+<p>Como já citado anteriormente, o “Movimento” (passagem do tempo) é um aspecto da magia. No entanto, não estamos falando dele agora, mas sim do movimento que conhecemos: “variação de posição de uma determinada coisa em um determinado período de tempo”.</p>
+<p>Magias ligadas a ele mais comuns vão desde um simples movimento para auxiliar um feitiço — como precisar girar uma maçaneta à distância dela; assim, para facilitar o feitiço de abri-la, você faz o movimento de abrir uma maçaneta no ar. Comumente associadas ao Movimento:</p>
+<ul>
+<li><strong>Magia da dança</strong> — a forma mais complexa de magia do movimento. Cada um dos pedaços do seu corpo controla diferentes partes ou aspectos do feitiço que você está executando; comumente utilizada em rituais e magias que influenciam uma grande área.</li>
+<li><strong>Magia de sinais</strong> — a inserção das línguas de sinais na execução de magia, que é tanto algo visual quanto motório.</li>
+</ul>
+<h3>Percepções atípicas dos suportes</h3>
+<p>Pessoas com algum tipo de diferença na interpretação e na percepção desses suportes — algo que engloba pessoas com algum tipo de doença ou deficiência física ou mental — ainda podem ser afetadas e afetar outros seres com o determinado suporte “modificado”, apesar de maneiras diferentes.</p>
+<ul>
+<li>É totalmente possível e normal que a forma de expressão do ser mude com o passar do tempo de acordo com suas mudanças mentais e físicas, como ao perder algum dos sentidos. Além de ser perfeitamente comum para certos seres terem mais de uma forma de expressão da magia, que podem ser usadas separadamente para diferentes ocasiões.</li>
+</ul>
+<h2>1º) Visão</h2>
+<p>Em geral, seres mágicos têm facilidade de fazer magia em lugares que estão enxergando ou conseguem visualizar na própria cabeça, sabendo a estrutura e as dimensões do lugar.</p>
+<p>Formas de comunicação visual: escrita; desenho/pintura; língua de sinais; fotografia; e outros códigos, como os códigos secretos e cifras (código morse, cifra de César etc.).</p>
+<h3>{Línguas de Sinais}</h3>
+<p>Uma língua de sinais ou língua gestual é uma língua visual. Elas comumente surgem nas comunidades de pessoas surdas ou se derivam de outras línguas de sinais, possuindo um canal comunicativo diferente das línguas orais-auditivas, sendo o meio visual ao invés do sonoro. Os sinais, ou seja, as palavras, são articulados essencialmente pelas mãos e percebidos através da visão.</p>
+<p>Cada comunidade surda, que possui contextos de sua vivência diferentes — desde suas regiões e períodos históricos até mesmo raças —, pode possuir línguas de sinais próprias e distintas umas das outras. Igual a qualquer outra forma de comunicação, é claro que as línguas de sinais podem ser uma forma de expressar magia, sendo comum usar uma forma simplificada do meio de comunicação em certas ocasiões devido à rapidez necessária.</p>
+<p>Alguns exemplos de línguas de sinais mundanas:</p>
+<ul>
+<li><strong>Libras</strong> — Língua Brasileira de Sinais.</li>
+<li><strong>LSF</strong> — em francês <em>Langue des Signes Française</em>, Língua de Sinais Francesa.</li>
+<li><strong>ASL</strong> — em inglês <em>American Sign Language</em>, Língua Americana de Sinais.<ul><li><strong>Variante BASL ou BSV</strong> — <em>Black American Sign Language</em> ou <em>Black Sign Variation</em>: uma variação da ASL comumente utilizada por afro-americanos e suas respectivas comunidades.</li></ul></li>
+</ul>
+<p>Comunidades surdas mágicas possuem suas próprias línguas de sinais, muitas vezes influenciadas pelas comunidades próximas (inclusive mundanas); além de haver línguas específicas para execução de magia, ou uma mesma língua com uma variação apenas de forma para se adaptar para fazer magia em seus certos contextos, sendo diferente seu uso no dia a dia, em batalha etc.</p>
+<ul>
+<li>A língua de sinais dos mágicos nas comunidades brasileiras é uma variante da Libras, a <strong>Libras Mágica</strong> ou <strong>Libras M</strong>, que possui “sotaque” próprio e termos diferentes ou novos voltados para a realidade dos bruxos e seus saberes, onde inicialmente ocorreu sua variação como fruto da segregação dos bruxos.</li>
+<li>O bruxo cavaleiro germânico Ricard von Hanxleden, surdo filho de nobres que foi ensinado à língua de sinais por uma criada surda chamada Cäsarea Schmidt, popularizou o uso da língua de sinais em combate em 1437 ao incorporá-la na sua expressão mágica de batalha, sendo citado no que é atualmente o documento mais antigo datado falando sobre língua de sinais envolvendo magia e combate. Obviamente, apesar de não ser o primeiro a ter feito isso, ele a fez se tornar popular como assunto de estudo devido ao seu estrondoso desempenho quando aprendiz e quando se tornou cavaleiro, com diversos ganhos de méritos.</li>
+</ul>
+<h2>2º) Som</h2>
+<p>O som é a nossa percepção vinda das ondas mecânicas acústicas, sendo determinado pela sua direção em que se propaga e sua vibração; por ser uma onda mecânica, usa um meio para se propagar. Uma pessoa com problemas auditivos ou limitações na audição ainda pode usufruir e ser afetada por uma magia utilizando o som. Quanto mais perceptível para aquela pessoa for a vibração, seja pela audição ou pelo tato, mais ela será afetada pelo feitiço.</p>
+<p>Um ser mágico pode usar qualquer tipo de som para executar magia, como bater numa mesa, a própria fala, palmas etc. Ao utilizar um instrumento musical, caso ele não seja um instrumento musical mágico, produzido de uma maneira mais propensa a executar feitiços, logicamente será mais difícil, mas ainda assim possível executar magia expressada pelas ondas sonoras. O suporte do Som é percebido pela Audição e pelo Tato, e expresso pelos mesmos meios: voz e audição (expresso e percebido); tato (expresso e percebido).</p>
+<h3>{Línguas orais-auditivas}</h3>
+<p>A fala é uma forma mais complexa do que simplesmente fazer somente um som, afinal o uso de uma língua falada é um conjunto de sons e ainda com um propósito comunicativo, tanto em um sentido mais direto ou abstrato. O nível de complexidade vai aumentando indo do simples “som” para a “fala” e em seguida para a “música”, sendo a forma mais complexa de se fazer magia usando o som, devido à quantidade de fatores a serem levados em conta. Quanto maior a complexidade da expressão da magia, melhor será para a execução de feitiços “detalhados” (que possuem vários aspectos a serem levados em conta enquanto feitos, “complexos”). Qualquer língua pode ser utilizada para executar feitiços.</p>
+<p>Existem algumas línguas construídas chamadas <strong>“Línguas da Magia”</strong>: em suma, são línguas artificiais criadas e utilizadas com o único propósito de serem usadas para executar magia. A língua utilizada por um ser mágico depende totalmente da sua preferência pessoal; normalmente, seres mágicos utilizam a sua língua materna por conta da comodidade.</p>
+<h2>3º) Tato</h2>
+<p>O tato é responsável pela percepção de sensações como temperatura, dor, pressão, texturas, formas e tamanhos. A base do tato, tanto a sua expressão quanto a sua percepção, se dá através do toque. Um exemplo desse tipo de expressão da magia é quando um bruxo pega um copo d’água e, usando um feitiço de mudança de temperatura, transforma a água do copo em gelo.</p>
+<p>Comumente associadas ao tato:</p>
+<ul>
+<li><strong>Feitiço de apoio físico</strong> — feitiço, com diversos métodos de uso, que visa apoiar o corpo da pessoa em atividades físicas, como saltos, impacto de ataques etc.</li>
+<li><strong>Feitiço de mudança de temperatura</strong> — usa a magia para manipular a temperatura de algo. Ex.: ao socar alguém, você usa o contato dessa magia para aumentar o impacto causado pelo soco ao revesti-lo em magia, assim aumentando seu impacto.</li>
+</ul>
+<h3>{Línguas táteis}</h3>
+<p>Os meios de comunicação táteis são ainda um assunto pouco explorado no campo dos estudos da expressão da magia. Nesse campo de línguas se encontram métodos de comunicação que utilizam o tato como meio comunicativo principal, como: língua de sinais tátil, método Tadoma, entre outros.</p>
+<h2>4º) Cheiro</h2>
+<p>O suporte do cheiro é percebido pelas células olfativas e pode ser expresso de diversas formas que produzem cheiro de alguma forma. O tipo de magia mais comum utilizando o cheiro, com certeza, são as que servem para atrair a pessoa que sente o cheiro ou para afastá-la de algo — o que é muito comum entre algumas criaturas mágicas, como as sereias: elas usam tanto a voz quanto o cheiro para atrair pescadores.</p>
+<p>Comumente associadas ao olfato: <strong>feitiço de ampliação dos sentidos (cheiro)</strong> — utilizada no cheiro para poder localizar alguém ou algo pelo cheiro, por exemplo.</p>
+<h2>5º) Paladar</h2>
+<p>Desde venenos mágicos a vampiros, magia usando o paladar também é consideravelmente comum no dia a dia, apesar de incomum na execução de feitiços. Vampiros utilizam o paladar para poderem sugar, através do sangue de suas vítimas, sua energia mágica, onde esse feitiço de consumo é ativado através dos estímulos das papilas gustativas. A alimentação de seres vivos, mágicos ou não, utiliza o paladar e o processo digestivo do alimento para usufruir de seus nutrientes.</p>
+<p>Comumente associadas ao paladar:</p>
+<ul>
+<li><strong>Magia de consumo</strong> — magia expressada através do consumo de algo, como a usada por vampiros.</li>
+<li><strong>Venenos mágicos.</strong></li>
+<li><strong>Remédios mágicos.</strong></li>
+</ul>`},
+{id:"grimorio",t:"Grimório, feitiços, poções e rituais",c:"mundo",h:`
+<p class="muted">Capítulo 1 — Magia, parte IV: o grimório e seus conteúdos.</p>
+<h2>Grimório</h2>
+<p>Grimórios (do francês <em>grimoire</em>) são coleções medievais de feitiços, rituais e encantamentos mágicos invariavelmente atribuídos a fontes clássicas hebraicas ou egípcias. Um livro de magia, normalmente incluindo instruções sobre como criar objetos mágicos como talismãs e amuletos, como realizar feitiços mágicos, encantamentos e adivinhações, e como convocar ou invocar entidades sobrenaturais como anjos, espíritos, divindades e demônios.</p>
+<p>Em muitos casos, acredita-se que os próprios livros sejam imbuídos de poderes mágicos, embora em muitas culturas outros textos sagrados que não são grimórios (como a Bíblia) tenham propriedades sobrenaturais intrinsecamente. O único conteúdo encontrado em um grimório seria informações sobre feitiços, rituais, preparação de ferramentas mágicas e listas de ingredientes e suas correspondências mágicas. Dessa maneira, embora todos os livros de magia possam ser considerados grimórios, nem todos os livros mágicos devem ser considerados grimórios.</p>
+<h2>Feitiços</h2>
+<p>A visualização, elemento chave na execução da magia, permite que você transforme a sua visualização em realidade da maneira que você quer. A “visualização” é usar a imaginação, que pode englobar qualquer um dos 6 suportes da magia. E ela é também a base da execução de feitiços.</p>
+<ul>
+<li>Apesar da crença popular, pessoas com algum tipo de limitação ou a falta total da visão podem usufrutar desse sentido, pois ele não se limita a de fato enxergar algo, mas sim de visualizar o espaço ou a própria magia para criá-la. A visualização da magia permite que você transforme a sua idealização em realidade, da maneira que você quer.</li>
+</ul>
+<h2>Poções</h2>
+<p class="todo">A escrever — esta seção estava apenas esboçada no documento original (“Bbb”). Clique em Editar para desenvolvê-la.</p>
+<h2>Rituais</h2>
+<p class="todo">A escrever — esta seção estava apenas esboçada no documento original (“Ccc”). As regras de jogo para rituais estão na página <a href="#p/rituais">Rituais</a>.</p>`},
+{id:"biologia",t:"Biologia mágica",c:"mundo",h:`
+<p class="muted">Capítulo 2 — Biologia mágica.</p>
+<h2>Magia em tudo</h2>
+<p class="todo">A escrever — “Aaaa (seres animados e inanimados)” no original. Clique em Editar para desenvolvê-la.</p>
+<h2>{Bruxos}</h2>
+<p class="todo">A escrever — “Ccc” no original. Clique em Editar para desenvolvê-la. Um resumo histórico já está na página <a href="#p/historia-bruxa">História bruxa</a>.</p>
+<h2>Lumière</h2>
+<p>A magia pode ser visualizada através do uso de um reagente químico em forma de pó chamado <strong>Lumière</strong>, que foi criado por Pierre Martin, um bruxo e cientista francês, em 1928. Ele funciona e é utilizado que nem o Luminol em contato com o sangue, sendo muito útil em investigações criminais: os investigadores jogam esse reagente em um determinado local e expõem a magia ali presente, permitindo que a equipe de perícia possa determinar o possível <em>[a frase termina inacabada no original]</em>.</p>
+<h2>[Bestiário]</h2>
+<p>O bestiário de jogo — demônios e criaturas da campanha — está na página <a href="#p/bestiario">Bestiário</a>, e ganha novos monstros criados na <a href="#t/oficina">Oficina de homebrew</a>.</p>`},
+{id:"historia-bruxa",t:"História bruxa e caça às bruxas",c:"mundo",h:`
+<p class="muted">A história dos bruxos, a caça às bruxas e a homenagem às vítimas.</p>
+<h2>História bruxa</h2>
+<p>Por terem surgido de alguma espécie de anomalia genética, os bruxos sempre estiveram presentes nas comunidades humanas desde os primórdios delas, como uma minoria, e as percepções sobre eles mudaram de acordo com o contexto histórico e cultural das sociedades em que esses bruxos estiveram ou estão inseridos: desde aceitação, só estranhamento, à marginalização. Semelhante a como, em uma comunidade humana sem histórico de albinos, viessem a ter alguém albino nela — já que, como citado em “Biologia Mágica — Bruxos”, bruxos podem nascer em famílias mundanas e bruxos podem ter filhos mundanos.</p>
+<p>Por conta da sua raridade, na Pré-História (2000 a.C.–4000 a.C) os bruxos eram aceitos pelos outros humanos, mas pelas diferenças surgia estranhamento dos mundanos sobre a natureza desses seres humanos “diferenciados”.</p>
+<p>Já na Idade Antiga (4000 a.C.–476 d.C.), era de costume que muitos bruxos fossem os únicos de seus semelhantes em suas comunidades mundanas. Crescendo individualmente, os bruxos já eram segregados desde a antiguidade por suas diferenças, onde só posteriormente, com o crescimento da população na Terra e, juntamente, do tardio de sua população, se tornava mais comum bruxos se encontrarem e manterem contato, onde formariam posteriormente as suas minúsculas e primeiras comunidades mágicas.</p>
+<h2>Caça às bruxas</h2>
+<p class="todo">A escrever — seção apenas encabeçada no original; a homenagem abaixo já dá o tom. Clique em Editar para desenvolver.</p>
+<h2>Estereótipos — “Qual a face de uma bruxa?”</h2>
+<p class="todo">A escrever — seção apenas encabeçada no original. Clique em Editar para desenvolver.</p>
+<h2>Sociedade mágica</h2>
+<p class="todo">A escrever — seção apenas encabeçada no original. Clique em Editar para desenvolver.</p>
+<h2>Homenagem às vítimas das caças às bruxas no ocidente</h2>
+<p>Apesar da associação de que crime de ódio contra bruxos é algo do passado, é notável que a caça às bruxas não parou, apenas se transformou.</p>
+<p><strong>Olivia Winchester</strong> foi uma bruxa estadunidense nascida em uma família de mestiços no ano de 1938, na capital do estado da Geórgia, Atlanta, nos EUA. Dita pela sua família como uma pessoa doce e sorridente, ela fazia curso de teatro e possuía diversos amigos mundanos muito próximos, dos quais sabiam de sua identidade como bruxa, e de sua família como parte da comunidade mágica.</p>
+<p>Próximo do seu aniversário de 16 anos, no dia 27 de março de 1954, Olivia tinha ido para o baile de formatura de sua amiga Natalie, mas, quando seus pais chegaram para buscá-la, ela não se encontrava em lugar algum. Após ser tida como desaparecida, uma busca de 2 meses foi realizada, da qual o corpo de Olivia foi encontrado em um terreno abandonado próximo da rua “Jackson Street Bridge”.</p>
+<p>A causa da morte foi por perda de sangue devido às diversas incisões no torso, além de haver marcas no pescoço que indicavam que ela havia sido também estrangulada. Na época, ela morava em uma comunidade mágica no complexo de apartamentos “Peachtree”, que foi extremamente afetada pelo seu caso.</p>
+<p>Os responsáveis pelo seu crime nunca foram encontrados. A polícia mundana, que foi a primeira a pegar o caso, não soube também dizer um motivo para o crime, do qual a polícia mágica acreditava ser resultado de um crime de ódio. O caso assolou a comunidade mágica da região de tal maneira que é dito que, na época, bruxos da área evitavam interagir com mundanos para não se apegar e acabar revelando suas identidades.</p>`},
+{id:"cultura",t:"Cultura do mundo mágico",c:"mundo",h:`
+<p class="muted">Roupas, acessórios, talismãs, medalhões, costumes e mais.</p>
+<h2>Roupas</h2>
+<p class="todo">A escrever — seção apenas encabeçada no original.</p>
+<h2>Acessórios</h2>
+<h3>Talismãs e amuletos</h3>
+<p>Os talismãs são exclusivamente defensivos, sendo confeccionados para criar uma aura protetora em torno do seu portador. Já os amuletos têm a função de absorver as energias negativas contra seu dono.</p>
+<h3>Medalhões</h3>
+<p>Um medalhão é um pingente que se abre para revelar um espaço usado para armazenar uma fotografia ou outro item pequeno, como uma mecha de cabelo. Os medalhões geralmente são dados aos entes queridos em feriados como o Dia dos Namorados e ocasiões como batizados, casamentos e, principalmente durante a Era Vitoriana, funerais.</p>
+<p>Historicamente, eles frequentemente se abriam para revelar uma miniatura de retrato. Os medalhões geralmente são usados em correntes ao redor do pescoço e geralmente contêm uma foto da pessoa que deu o medalhão, ou podem fazer parte de uma pulseira de charme. Vêm em várias formas — ovais, corações, prismas e círculos — e geralmente são feitos de metais preciosos, como ouro ou prata, condizentes com seu status de jóias decorativas.</p>
+<p>Geralmente contêm apenas uma ou duas fotografias, mas alguns medalhões feitos especialmente podem conter até oito. Alguns medalhões foram modelados com a fiança com que a corrente do colar se prende, presa, mas não fixada ao próprio medalhão, que é livre para girar — este era um estilo comum na era vitoriana. Por volta de 1860, os medalhões de lembrança começaram a substituir os anéis de luto como o estilo preferido de jóias de luto, uma cultura que foi passada para os bruxos e se mantém até hoje em muitas comunidades bruxas ocidentais.</p>
+<h2>Chapéus</h2>
+<p class="todo">A escrever — seção apenas encabeçada no original.</p>
+<h2>Costumes</h2>
+<p class="todo">A escrever — seção apenas encabeçada no original.</p>
+<h2>Religião</h2>
+<p class="todo">A escrever — seção apenas encabeçada no original.</p>
+<h2>Filosofia</h2>
+<p class="todo">A escrever — seção apenas encabeçada no original.</p>
+<h2>Arquitetura</h2>
+<p class="todo">A escrever — seção apenas encabeçada no original.</p>`},
+{id:"geografia",t:"Geografia do mundo mágico",c:"mundo",h:`
+<p class="muted">O espaço geográfico e os recursos naturais mágicos.</p>
+<p>A Geografia estuda o espaço geográfico, ou seja, todo o espaço terrestre produzido pelo homem ou que possui direta ou indireta relação com este. Sendo assim, o estudo das sociedades urbana e rural, o uso e apropriação dos recursos naturais e as dinâmicas naturais fazem parte dos estudos geográficos.</p>
+<h2>Recursos naturais mágicos</h2>
+<p class="todo">A escrever — “Aaa” no original. Clique em Editar para desenvolvê-la.</p>
+<h2>Divisão do mundo mágico</h2>
+<p class="todo">A escrever — “Bbb” no original. Regiões já citadas no documento: Lírio Negro, Vila Paz, Valhacouto e as comunidades de região verde. Clique em Editar para desenvolvê-la.</p>`},
+{id:"regras",t:"Regras gerais",c:"regras",h:`
+<p><em>Proposta de regras caseiras, para testar em mesa. Nível inicial sugerido: 3.</em></p>
+<p>A primeira versão usava o SRD de Fate, então os números foram reescalados para o d20.</p>
+<table>
+<thead><tr><th>No original (Fate)</th><th>Em D&amp;D / A5E</th></tr></thead>
+<tbody>
+<tr><td>Lutar</td><td>Jogada de ataque</td></tr>
+<tr><td>Vigor</td><td>Constituição</td></tr>
+<tr><td>Investigar / Escutar</td><td>Investigação / Percepção</td></tr>
+<tr><td>Bônus de +1</td><td>+2</td></tr>
+<tr><td>Bônus de +2</td><td>Vantagem</td></tr>
+<tr><td>1 ponto de dano ou estresse</td><td>1d6</td></tr>
+<tr><td>Dano mental</td><td>Dano psíquico</td></tr>
+<tr><td>Aspecto “amedrontado”</td><td>Condição amedrontado</td></tr>
+</tbody></table>
+<p><strong>Estresse mental:</strong> quando o dano psíquico deixar alguém com metade dos pontos de vida ou menos, a pessoa faz um teste de resistência de Sabedoria (CD 12). Se falhar, sofre um efeito de estresse mental de curto prazo do A5E.</p>
+<p>As quatro heranças seguem o formato do A5E: traços fixos, <strong>uma dádiva</strong> escolhida na criação e <strong>um paradigma</strong> escolhido no nível 10. Cultura, antecedente e destino são escolhidos normalmente pelo A5E.</p>
+<h3>Equilíbrio das heranças</h3>
+<p>Cada uma tem o mesmo pacote: perícia, um traço principal, um secundário, uma dádiva, um paradigma e uma cultura.</p>
+<table>
+<thead><tr><th>Herança</th><th>Perícia</th><th>Traço principal</th><th>Traço secundário</th></tr></thead>
+<tbody>
+<tr><td>Bruxo pleno</td><td>Arcanismo</td><td>+1 de mana</td><td>Suporte</td></tr>
+<tr><td>Meio-Bruxo</td><td>Arcanismo</td><td>Perícia e ferramenta</td><td>Suporte</td></tr>
+<tr><td>Dúplico pleno</td><td>Enganação</td><td>Rosto Emprestado longo</td><td>Visão no escuro</td></tr>
+<tr><td>Meio-Dúplico</td><td>Enganação</td><td>Rosto Emprestado curto</td><td>Visão no escuro e Mente Espelhada</td></tr>
+<tr><td>Humano</td><td>Uma à escolha</td><td>Intrépido</td><td>Contatos</td></tr>
+</tbody></table>
+<p><small>Fonte: seção “D12: o Carmesim” da consulta A5E em português.</small></p>`},
+{id:"sangue-bruxo",t:"Herança: Sangue-Bruxo",c:"herancas",h:`
+<ul>
+<li><strong>Tamanho e deslocamento:</strong> Médio ou Pequeno, 9 m.</li>
+<li><strong>Sentir o Oculto:</strong> proficiência em Arcanismo.</li>
+<li><strong>Foco Natural:</strong> uma varinha serve de foco para qualquer magia, feitiço ou ritual.</li>
+</ul>
+<p>Escolha a <strong>origem de sangue</strong>:</p>
+<table>
+<thead><tr><th>Traço</th><th>Bruxo pleno</th><th>Meio-Bruxo</th></tr></thead>
+<tbody>
+<tr><td>Traço principal</td><td>Mana no Sangue: +1 de mana máxima</td><td>Entre Dois Mundos: uma perícia e uma ferramenta extras</td></tr>
+<tr><td>Feitiços</td><td>Sim</td><td>Sim</td></tr>
+</tbody></table>
+<p>Escolha também um <strong>suporte</strong>, o sentido por onde a magia flui:</p>
+<table>
+<thead><tr><th>Suporte</th><th>Benefício</th></tr></thead>
+<tbody>
+<tr><td>Paladar</td><td>Dado de especialização em resistências contra veneno</td></tr>
+<tr><td>Olfato</td><td>Dado de especialização para rastrear ou identificar pelo cheiro</td></tr>
+<tr><td>Tato</td><td>Truque <em>Empurrão</em></td></tr>
+<tr><td>Audição</td><td>Truque <em>Recado</em></td></tr>
+<tr><td>Visão</td><td>Visão no escuro de 18 m</td></tr>
+</tbody></table>
+<p><strong>Dádivas</strong> (escolha uma):</p>
+<ul>
+<li><strong>Feitiço Extra:</strong> você conhece um feitiço de 1º círculo a mais, sem gastar recarga.</li>
+<li><strong>Foco Afinado:</strong> uma vez entre descansos, ganha um dado de especialização em um ataque de magia ou teste de Rituais.</li>
+<li><strong>Sangue Resistente:</strong> dado de especialização em resistências contra magia; recupera 1 de mana 1 vez por descanso longo, como ação bônus.</li>
+</ul>
+<p><strong>Paradigmas</strong> (nível 10, escolha um):</p>
+<ul>
+<li><strong>Ritualista Nato:</strong> 1 vez por descanso longo, realiza um ritual conhecido como ação, sem pagar o custo.</li>
+<li><strong>Reserva Profunda:</strong> seu máximo de mana aumenta em 2.</li>
+<li><strong>Sentido Desperto:</strong> conjura <em>detectar magia</em> à vontade.</li>
+</ul>
+<h2>Origem</h2>
+<p>Surgiram de uma espécie de anomalia genética e sempre viveram entre os humanos, como minoria. A caça às bruxas os levou a se isolar por séculos, e muitos ainda temem o mundo exterior.</p>
+<ul>
+<li><strong>Idade:</strong> maturidade aos 18 anos; vivem cerca de 100.</li>
+<li><strong>Nomes:</strong> os do país onde nasceram, como William, Núbia ou Heloíse.</li>
+<li><strong>Cultura da campanha:</strong> <strong>Comunidade Mágica</strong>. Proficiência com um instrumento ou kit de herbalismo. Dado de especialização em testes de História sobre o mundo mágico.</li>
+<li><strong>Idiomas:</strong> Comum e mais um idioma, falado ou de sinais.</li>
+</ul>`},
+{id:"duplico",t:"Herança: Dúplico",c:"herancas",h:`
+<ul>
+<li><strong>Tamanho e deslocamento:</strong> Médio ou Pequeno, 9 m. Visão no escuro de 18 m.</li>
+<li><strong>Imitador:</strong> proficiência em Enganação.</li>
+<li><strong>Rosto Emprestado:</strong> como ação, copia a aparência e a voz de alguém que já viu. Usos iguais à proficiência por descanso longo.</li>
+</ul>
+<p>Escolha a <strong>origem de sangue</strong>:</p>
+<table>
+<thead><tr><th>Traço</th><th>Dúplico pleno</th><th>Meio-Dúplico</th></tr></thead>
+<tbody>
+<tr><td>Duração da cópia</td><td>8 horas</td><td>1 hora</td></tr>
+<tr><td>Forma</td><td>Humanoide ou animal pequeno</td><td>Humanoide de tamanho parecido</td></tr>
+<tr><td>Extra</td><td>Nenhum</td><td>Vantagem contra ser enfeitiçado (Mente Espelhada)</td></tr>
+<tr><td>Fraqueza</td><td>Desvantagem contra magia que revela a forma verdadeira</td><td>Nenhuma</td></tr>
+</tbody></table>
+<p><strong>Dádivas</strong> (escolha uma):</p>
+<ul>
+<li><strong>Eco de Pensamento:</strong> 1 vez por descanso longo, conjura <em>detectar pensamentos</em> (Carisma).</li>
+<li><strong>Corpo Fluido:</strong> Rosto Emprestado também muda altura (até 30 cm) e compleição.</li>
+<li><strong>Trejeitos Roubados:</strong> após observar alguém por 1 minuto, ganha um dado de especialização em testes para se passar por essa pessoa.</li>
+</ul>
+<p><strong>Paradigmas</strong> (nível 10, escolha um):</p>
+<ul>
+<li><strong>Troca Veloz:</strong> Rosto Emprestado vira ação bônus.</li>
+<li><strong>Cópia Duradoura:</strong> o Meio-Dúplico mantém a cópia por 8 horas; o pleno a mantém mesmo inconsciente.</li>
+<li><strong>Reflexo Vivo:</strong> 1 vez por descanso longo, quando erram um ataque contra você, o atacante repete o ataque contra uma criatura adjacente.</li>
+</ul>
+<h2>Origem</h2>
+<p>Copiam a aparência de outros. Aparecem em epopeias, mitos e poemas de trovadores medievais; o mito mais antigo é do século XIV. “Dúplico” é o termo em português para doppelganger.</p>
+<ul>
+<li><strong>Idade:</strong> o pleno amadurece aos 5 anos e raramente passa dos 30; o meio-Dúplico envelhece como um humano.</li>
+<li><strong>Nomes:</strong> costumam usar o nome que adotaram, como Yoru.</li>
+<li><strong>Cultura da campanha:</strong> <strong>Entre Rostos</strong>. Proficiência em Intuição. Dado de especialização para perceber disfarces.</li>
+<li><strong>Idiomas:</strong> Comum e um idioma à escolha.</li>
+</ul>`},
+{id:"humano",t:"Herança: Humano (mundano)",c:"herancas",h:`
+<p>É o Humano do A5E, com as regras de magia da campanha.</p>
+<ul>
+<li><strong>Tamanho e deslocamento:</strong> Médio ou Pequeno, 9 m.</li>
+<li><strong>Aprendiz Rápido:</strong> proficiência em uma perícia adicional; treina armadura, ferramenta ou arma em metade do tempo.</li>
+<li><strong>Intrépido:</strong> uma vez entre descansos, ganha um dado de especialização em um teste, ataque ou resistência.</li>
+<li><strong>Rede Mundana:</strong> proficiência em Contatos.</li>
+<li><strong>Sem feitiços:</strong> não tem mana nem classe conjuradora, mas pode aprender rituais. No lugar dos 2 feitiços, ganha 2 façanhas.</li>
+</ul>
+<p><strong>Dádivas</strong> (escolha uma, descritas no capítulo Origens do A5E):</p>
+<ul>
+<li><strong>Foco Engenhoso:</strong> Concentração Inexorável e Especialista Residente.</li>
+<li><strong>Sobrevivente Obstinado:</strong> Banquete e Fome e Perseverança Radical.</li>
+<li><strong>Viajante Vigoroso:</strong> Corrida Desesperada, Maratonista e Fortitude do Peregrino.</li>
+</ul>
+<p><strong>Paradigmas</strong> (nível 10, escolha um):</p>
+<ul>
+<li><strong>Aprendiz Voraz:</strong> dado de especialização em três perícias ou ferramentas.</li>
+<li><strong>Determinado:</strong> uma vez entre descansos, sangrando, trata um ataque ou resistência como 20 natural.</li>
+<li><strong>Vento às Costas:</strong> +3 m de deslocamento; ignora terreno difícil ao Disparar.</li>
+</ul>
+<h2>Origem</h2>
+<p>São os não mágicos, os “mundanos”. Lidam com a magia de forma indireta. Bruxos podem nascer em famílias mundanas, e o contrário também.</p>
+<ul>
+<li><strong>Idade:</strong> maturidade aos 18 anos; raramente passam dos 100.</li>
+<li><strong>Nomes:</strong> os do país onde nasceram, como Clarice ou Janaina.</li>
+<li><strong>Cultura da campanha:</strong> <strong>Sociedade Mundana</strong>. Proficiência com um tipo de veículo ou ferramenta. Dado de especialização em testes para lidar com autoridades e burocracia.</li>
+<li><strong>Idiomas:</strong> Comum e um idioma à escolha.</li>
+</ul>`},
+{id:"ficha-d12",t:"A ficha D12 no D&D",c:"regras",h:`
+<p><strong>Aspectos:</strong> Conceito, Dificuldade, Relacionamento e os dois outros continuam escritos como estão. Quando um deles complica a vida do personagem, ele ganha 1 Ponto de Destino.</p>
+<p><strong>Recarga e Destino:</strong> Ponto de Destino funciona como inspiração, mas acumula. No começo da sessão você tem pontos iguais à sua recarga (base 3). Cada façanha ou feitiço extra reduz a recarga em 1, com mínimo de 1.</p>
+<p><strong>Façanhas:</strong> viram pequenos talentos criados com o Narrador. São 3 de graça; cada uma dá vantagem em um uso específico de uma perícia.</p>
+<p><strong>Feitiços:</strong> são 2 de graça, da lista D12. Os espaços de magia da classe continuam à parte.</p>
+<p><strong>Mana:</strong> máximo igual à proficiência + 1, mais o extra da classe. Recupera em descanso curto.</p>
+<p><strong>Estresse:</strong> o físico vira pontos de vida. O mental vira a regra de estresse mental da página <a href="#p/regras">Regras gerais</a>.</p>
+<p><strong>Consequências:</strong> ao sofrer dano, você pode marcar uma para reduzir o dano. Ela vira um ferimento ou trauma que dá desvantagem quando fizer sentido.</p>
+<table>
+<thead><tr><th>Consequência</th><th>Reduz</th><th>Some depois de</th></tr></thead>
+<tbody>
+<tr><td>Suave</td><td>2d6</td><td>Um descanso longo</td></tr>
+<tr><td>Moderada</td><td>4d6</td><td>Uma semana</td></tr>
+<tr><td>Severa</td><td>6d6</td><td>Fim do arco</td></tr>
+</tbody></table>
+<h2>Perícias</h2>
+<table>
+<thead><tr><th>Na ficha</th><th>No D&amp;D</th></tr></thead>
+<tbody>
+<tr><td>Artes</td><td>Atuação</td></tr>
+<tr><td>Artifícios</td><td>Ferramentas</td></tr>
+<tr><td>Atirar</td><td>Ataque à distância</td></tr>
+<tr><td>Atletismo</td><td>Atletismo ou Acrobacia</td></tr>
+<tr><td>Comun.</td><td>Persuasão</td></tr>
+<tr><td>Conhec.</td><td>História, Natureza ou Religião</td></tr>
+<tr><td>Contatos</td><td>Perícia nova (Carisma)</td></tr>
+<tr><td>Empatia</td><td>Intuição</td></tr>
+<tr><td>Enganar</td><td>Enganação</td></tr>
+<tr><td>Escutar e Percepção</td><td>Percepção</td></tr>
+<tr><td>Furtividade</td><td>Furtividade</td></tr>
+<tr><td>Investigar</td><td>Investigação</td></tr>
+<tr><td>Luta</td><td>Ataque corpo a corpo</td></tr>
+<tr><td>Magia</td><td>Arcanismo</td></tr>
+<tr><td>Medicina</td><td>Medicina</td></tr>
+<tr><td>Preparar</td><td>Perícia nova (Inteligência)</td></tr>
+<tr><td>Provocar</td><td>Intimidação</td></tr>
+<tr><td>Rituais</td><td>Perícia nova (Inteligência)</td></tr>
+<tr><td>Roubo</td><td>Prestidigitação</td></tr>
+<tr><td>Sorte</td><td>1d20 + proficiência, sem atributo</td></tr>
+<tr><td>Vigor</td><td>Constituição</td></tr>
+<tr><td>Vontade</td><td>Resistência de Sabedoria</td></tr>
+</tbody></table>
+<p>Para converter uma ficha pronta: perícias em +4 ou +3 ganham proficiência, e a de +4 ganha também um dado de especialização. As demais ajudam a decidir onde pôr os atributos.</p>
+<h2>Inventário</h2>
+<p>A capacidade de carga segue a ficha, usando o modificador de Constituição. Acima dela, há desvantagem em testes físicos e −3 m de deslocamento. Os itens de saque rápido (4 espaços) são sacados sem gastar ação.</p>
+<table>
+<thead><tr><th>Constituição</th><th>+0 ou menos</th><th>+1</th><th>+2</th><th>+3</th><th>+4</th><th>+5</th></tr></thead>
+<tbody><tr><td>Capacidade</td><td>10</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr></tbody></table>`},
+{id:"classes-a5e",t:"Classes do A5E na campanha",c:"regras",h:`
+<p>Cada classe mantém tudo do A5E e ganha um traço D12. Quem conjura menos tem mais mana.</p>
+<table>
+<thead><tr><th>Classe</th><th>Mana extra</th><th>Atributo do feitiço</th><th>Traço D12</th></tr></thead>
+<tbody>
+<tr><td>Adepto</td><td>+2</td><td>O maior entre Int, Sab e Car</td><td>Gaste 1 de mana para dar +1d6 de dano num ataque desarmado, pelo Tato</td></tr>
+<tr><td>Arauto</td><td>+1</td><td>Carisma</td><td>Gaste 1 de mana para dar a um aliado um dado de especialização numa resistência</td></tr>
+<tr><td>Bardo</td><td>+0</td><td>Carisma</td><td>Feitiços de Audição expressos com música ganham +1 na CD</td></tr>
+<tr><td>Bruxo</td><td>+0</td><td>O maior entre Int, Sab e Car</td><td>Um descanso curto devolve também 1 ponto de Destino, 1 vez por dia</td></tr>
+<tr><td>Clérigo</td><td>+0</td><td>Sabedoria</td><td>Seus feitiços de cura rolam 1 dado a mais</td></tr>
+<tr><td>Druida</td><td>+0</td><td>Sabedoria</td><td>Aprende rituais de Olfato e Paladar com vantagem</td></tr>
+<tr><td>Feiticeiro</td><td>+0</td><td>Carisma</td><td>1 vez por descanso, conjura um feitiço fora do suporte sem custo extra</td></tr>
+<tr><td>Furioso</td><td>+2</td><td>O maior entre Int, Sab e Car</td><td>Em fúria, pode conjurar feitiços de Tato</td></tr>
+<tr><td>Guerreiro</td><td>+2</td><td>O maior entre Int, Sab e Car</td><td>Ao acertar um ataque, pode conjurar um truque como ação bônus, 1 vez por turno</td></tr>
+<tr><td>Ladino</td><td>+2</td><td>O maior entre Int, Sab e Car</td><td>Conjura sem gestos nem voz aparentes usando Furtividade contra Percepção</td></tr>
+<tr><td>Mago</td><td>+0</td><td>Inteligência</td><td>Aprende rituais com um dado de especialização</td></tr>
+<tr><td>Marechal</td><td>+2</td><td>O maior entre Int, Sab e Car</td><td>Aliados que ajudam num ritual seu reduzem mais 1d6 do custo</td></tr>
+<tr><td>Patrulheiro</td><td>+1</td><td>Sabedoria</td><td>Dado de especialização para seguir rastros de magia</td></tr>
+</tbody></table>`},
+{id:"ameacas",t:"Ameaças: Escala Ganzer",c:"regras",h:`
+<table>
+<thead><tr><th>Grau</th><th>Nível de desafio</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Ocasional (O1)</td><td>1/4 a 2</td><td>Cultista, Fanático do Culto</td></tr>
+<tr><td>Incomum (I3)</td><td>3 a 4</td><td>Doppelganger</td></tr>
+<tr><td>Desastrosa (D4)</td><td>5 a 10</td><td>Líder do culto</td></tr>
+<tr><td>Calamitosa (C5)</td><td>11 a 16</td><td>Entidade parcialmente desperta</td></tr>
+<tr><td>Cataclísmica (C6)</td><td>17 ou mais</td><td>A entidade “desconhecida”</td></tr>
+</tbody></table>
+<p>O grau diz o tamanho do perigo para a cidade. Antes de cada combate, ajuste a quantidade de inimigos ao nível e ao tamanho do grupo.</p>`},
+{id:"feiticos",t:"Feitiços e suportes",c:"magia",h:`
+<p>Todo conjurador de feitiços (Bruxo ou Dúplico) tem um <strong>suporte</strong>: o sentido por onde expressa a magia.</p>
+<ul>
+<li><strong>Custo:</strong> mana igual ao círculo; truques são grátis.</li>
+<li><strong>Círculo máximo:</strong> 1º no nível 1, 2º no nível 5 e 3º no nível 11.</li>
+<li><strong>Quantidade:</strong> 2 de graça, mais 1 nos níveis 5, 11 e 17. Além disso, cada um custa 1 de recarga.</li>
+<li><strong>Fora do suporte:</strong> +1 de mana.</li>
+<li><strong>CD e ataque:</strong> 8 + proficiência + atributo; ataque é proficiência + atributo.</li>
+<li><strong>Expressão elaborada:</strong> gastando também a ação bônus (música, dança), +2 na CD ou no ataque.</li>
+<li><strong>Casa da Magia:</strong> num lugar familiar, ganha um dado de especialização no ataque de feitiço.</li>
+</ul>
+<h2>Visão</h2>
+<table>
+<thead><tr><th>Feitiço</th><th>Círculo</th><th>Efeito</th></tr></thead>
+<tbody>
+<tr><td>Faísca</td><td>Truque</td><td>Cria luz do tamanho de uma vela numa superfície vista</td></tr>
+<tr><td>Rabisco Vivo</td><td>Truque</td><td>Um desenho se move por 1 minuto</td></tr>
+<tr><td>Ofuscar</td><td>1</td><td>Des resiste ou fica cego até o fim do próximo turno</td></tr>
+<tr><td>Sinal Oculto</td><td>1</td><td>Escrita que só o destinatário lê, por 1 dia</td></tr>
+<tr><td>Duplo de Luz</td><td>2</td><td>Imagem sua por 1 minuto; ataques contra você com desvantagem até ela ser atingida</td></tr>
+<tr><td>Janela</td><td>3</td><td>Vê e ouve um lugar conhecido por 1 minuto, com concentração</td></tr>
+</tbody></table>
+<h2>Audição</h2>
+<table>
+<thead><tr><th>Feitiço</th><th>Círculo</th><th>Efeito</th></tr></thead>
+<tbody>
+<tr><td>Estalo</td><td>Truque</td><td>Barulho num ponto a até 18 m</td></tr>
+<tr><td>Recado</td><td>Truque</td><td>Sussurro ouvido por uma pessoa a até 36 m</td></tr>
+<tr><td>Grito Cortante</td><td>1</td><td>Con resiste; 2d8 trovejante, metade no sucesso</td></tr>
+<tr><td>Acalanto</td><td>1</td><td>Sab resiste ou fica enfeitiçado por 1 minuto; dano encerra</td></tr>
+<tr><td>Bolha de Silêncio</td><td>2</td><td>Nenhum som entra ou sai de um raio de 3 m por 10 minutos</td></tr>
+<tr><td>Coro de Guerra</td><td>3</td><td>Até 3 aliados somam 1d4 a ataques e resistências, com concentração</td></tr>
+</tbody></table>
+<h2>Tato</h2>
+<table>
+<thead><tr><th>Feitiço</th><th>Círculo</th><th>Efeito</th></tr></thead>
+<tbody>
+<tr><td>Empurrão</td><td>Truque</td><td>Move um objeto de até 5 kg a até 9 m</td></tr>
+<tr><td>Morno ou Frio</td><td>Truque</td><td>Aquece ou gela um copo de líquido</td></tr>
+<tr><td>Punho Reforçado</td><td>1</td><td>Seu próximo ataque corpo a corpo causa +2d6</td></tr>
+<tr><td>Apoio Físico</td><td>1</td><td>Triplica a distância de salto e anula 6 m de queda</td></tr>
+<tr><td>Congelar</td><td>2</td><td>Con resiste ou fica contido até o fim do próximo turno; 3d6 de frio</td></tr>
+<tr><td>Onda de Calor</td><td>3</td><td>Cone de 9 m; Des resiste; 6d6 de fogo, metade no sucesso</td></tr>
+</tbody></table>
+<h2>Olfato</h2>
+<table>
+<thead><tr><th>Feitiço</th><th>Círculo</th><th>Efeito</th></tr></thead>
+<tbody>
+<tr><td>Perfume</td><td>Truque</td><td>Cria ou remove um cheiro</td></tr>
+<tr><td>Nariz Atento</td><td>Truque</td><td>Identifica o último cheiro forte do local</td></tr>
+<tr><td>Faro</td><td>1</td><td>Dado de especialização para rastrear por 1 hora</td></tr>
+<tr><td>Aroma Atraente</td><td>1</td><td>Sab resiste ou caminha até você no próximo turno</td></tr>
+<tr><td>Repelir</td><td>2</td><td>Raio de 3 m; Con resiste ou não consegue se aproximar por 1 minuto</td></tr>
+<tr><td>Miasma</td><td>3</td><td>Raio de 6 m; Con resiste ou fica envenenado; 4d6 venenoso</td></tr>
+</tbody></table>
+<h2>Paladar</h2>
+<table>
+<thead><tr><th>Feitiço</th><th>Círculo</th><th>Efeito</th></tr></thead>
+<tbody>
+<tr><td>Temperar</td><td>Truque</td><td>Muda o gosto de um alimento</td></tr>
+<tr><td>Provar</td><td>Truque</td><td>Descobre se algo está envenenado ou estragado</td></tr>
+<tr><td>Remédio</td><td>1</td><td>Uma bebida cura 1d8 + atributo</td></tr>
+<tr><td>Veneno</td><td>1</td><td>Uma dose causa 2d8; Con resiste para metade</td></tr>
+<tr><td>Antídoto</td><td>2</td><td>Encerra veneno ou doença comum</td></tr>
+<tr><td>Banquete</td><td>3</td><td>Até 6 pessoas recuperam 2d8 e ganham +1 em resistências por 1 hora</td></tr>
+</tbody></table>
+<div class="hbmark" data-hb="fei" contenteditable="false"></div>`},
+{id:"rituais",t:"Rituais",c:"magia",h:`
+<ul>
+<li><strong>Aprender:</strong> teste de Rituais, CD 10 + 2 × dificuldade. Na falha, 1d6 psíquico por ponto de dificuldade; tente de novo após um descanso longo.</li>
+<li><strong>Usar:</strong> 1 vez por descanso curto cada, sem mana. Dança leva 2 turnos; as demais expressões, 1 ação.</li>
+<li><strong>CD:</strong> 8 + proficiência + atributo.</li>
+<li><strong>Ajudantes:</strong> até 2, cada um reduz 1d6 do custo.</li>
+</ul>
+<table>
+<thead><tr><th>Ritual (dif.)</th><th>Suporte e expressão</th><th>Efeito</th><th>Custo</th><th>Componentes</th></tr></thead>
+<tbody>
+<tr><td>Invisibilidade (2)</td><td>Visão, dança</td><td>Como invisibilidade, por 2 turnos; termina ao atacar</td><td>Nenhum</td><td>—</td></tr>
+<tr><td>Força (2)</td><td>Tato, escrita</td><td>+2 em ataques corpo a corpo na cena</td><td>1d6 de dano</td><td>Sangue humano</td></tr>
+<tr><td>Neblina (2)</td><td>Visão, dança</td><td>Névoa de raio 4,5 m que também atrapalha aliados</td><td>Nenhum</td><td>Água</td></tr>
+<tr><td>Visão (3)</td><td>Visão, visualização</td><td>+2 em Investigação; −2 em Constituição e ataques</td><td>3d6 psíquico a partir do 3º uso</td><td>Ouro</td></tr>
+<tr><td>Audição (3)</td><td>Audição, visualização</td><td>Vantagem para ouvir por 1 hora</td><td>2d6 psíquico se estender</td><td>—</td></tr>
+<tr><td>Degeneração (3)</td><td>Paladar, vocalização</td><td>Sab resiste; alvo sofre +1d6 por fonte de dano por 1 rodada</td><td>2d6 de dano</td><td>Ervas venenosas</td></tr>
+<tr><td>Disfarçar (3)</td><td>Visão, escrita</td><td>Muda a aparência de um objeto na cena</td><td>Nenhum</td><td>Tinta prateada</td></tr>
+<tr><td>Tradução (3)</td><td>Visão, escrita</td><td>Compreende textos na cena (efeito a confirmar)</td><td>Nenhum</td><td>Tinta prateada</td></tr>
+<tr><td>Medo (3)</td><td>Audição, música</td><td>Cone de 6 m; Sab resiste ou 3d6 psíquico e amedrontado</td><td>Falha crítica atinge aliados</td><td>Instrumento musical</td></tr>
+<tr><td>Marionete (4)</td><td>Tato, dança</td><td>Sab resiste ou 2d6 psíquico e você controla o próximo turno</td><td>1d6 psíquico</td><td>—</td></tr>
+<tr><td>Silêncio (4)</td><td>Audição, música</td><td>Raio 6 m; Con resiste; 4d6 trovejante e surdez por 2 rodadas</td><td>Atinge aliados</td><td>Instrumento de cordas</td></tr>
+<tr><td>Conexão (4)</td><td>Tato, escrita</td><td>Sab resiste; dano em um fere os dois por 10 minutos</td><td>Marca de sangue</td><td>Sangue dos dois</td></tr>
+<tr><td>Círculo de Proteção (2)</td><td>Visão, escrita</td><td>Quem está no círculo de 3 m soma +2 em resistências por 1 hora</td><td>Nenhum</td><td>Sal</td></tr>
+<tr><td>Rastro (2)</td><td>Olfato, visualização</td><td>Sabe a direção do dono de um objeto por 1 hora</td><td>1d6 psíquico</td><td>Objeto pessoal</td></tr>
+<tr><td>Purificar (2)</td><td>Paladar, vocalização</td><td>Limpa veneno de comida e água para 10 pessoas</td><td>Nenhum</td><td>Ervas frescas</td></tr>
+<tr><td>Eco do Passado (3)</td><td>Audição, vocalização</td><td>Ouve o último minuto de conversa no local</td><td>2d6 psíquico</td><td>Sino</td></tr>
+<tr><td>Revelar Face (3)</td><td>Visão, visualização</td><td>Mostra a forma verdadeira de Dúplicos no cômodo</td><td>1d6 psíquico</td><td>Espelho</td></tr>
+<tr><td>Vigília (3)</td><td>Olfato, dança</td><td>Alarme numa casa por 8 horas</td><td>Nenhum</td><td>Incenso</td></tr>
+<tr><td>Cura Partilhada (4)</td><td>Tato, dança</td><td>Divide os pontos de vida de até 4 participantes como quiserem</td><td>1d6 por participante</td><td>Fita vermelha</td></tr>
+<tr><td>Selar (4)</td><td>Paladar, escrita</td><td>Prende uma criatura num círculo por 1 hora; Car resiste</td><td>3d6 psíquico</td><td>Sangue e sal</td></tr>
+</tbody></table>
+<div class="hbmark" data-hb="rit" contenteditable="false"></div>`},
+{id:"licantropo",t:"Licantropo",c:"malditas",h:`
+<p>Licantropia e vampirismo são maldições, não raças. Podem ser classe <strong>Humanos, Bruxos, Meio-Bruxos e Meio-Dúplicos</strong>. Dúplicos plenos são imunes. O personagem pode começar amaldiçoado ou fazer multiclasse depois de ser infectado. Nos níveis 4, 8, 12, 16 e 19 há o aumento de atributo normal. Ambas as classes têm +2 de mana, e a CD das habilidades é 8 + proficiência + atributo.</p>
+<p>Dado de Vida d10; salvaguardas de Força e Constituição; armaduras leves e médias; armas simples e marciais.</p>
+<table>
+<thead><tr><th>Nível</th><th>Característica</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Forma de Fera:</strong> veja abaixo. Armas naturais 1d8 + For. Você escolhe a <strong>Espécie</strong> e recebe a passiva e a ativa dela.</td></tr>
+<tr><td>2</td><td><strong>Sentidos da Fera:</strong> dado de especialização em Percepção e Sobrevivência.</td></tr>
+<tr><td>3</td><td><strong>Freio:</strong> com controle, pode encerrar a transformação com uma ação bônus.</td></tr>
+<tr><td>5</td><td><strong>Ataque extra.</strong></td></tr>
+<tr><td>7</td><td><strong>Regeneração:</strong> sangrando na forma de fera, recupera PV iguais à proficiência no início do turno, exceto após dano de prata.</td></tr>
+<tr><td>9</td><td><strong>Traço da espécie.</strong></td></tr>
+<tr><td>11</td><td><strong>Garras amaldiçoadas:</strong> armas naturais passam a 1d10 e contam como mágicas.</td></tr>
+<tr><td>14</td><td><strong>Traço da espécie.</strong></td></tr>
+<tr><td>17</td><td><strong>Domínio da Lua:</strong> transforma sem gastar ação e pode conjurar transformado.</td></tr>
+<tr><td>20</td><td><strong>Alfa:</strong> For e Con +2 (máximo 22); transformações sem limite.</td></tr>
+</tbody></table>
+<h2>Duas formas</h2>
+<p>Na forma humana você usa a passiva e a ativa da sua espécie (ativa: usos iguais à proficiência por descanso curto). Na forma de fera, antropomórfica, as duas são ampliadas e a ativa não gasta usos.</p>
+<h2>Transformação</h2>
+<p>Ação bônus, duração pela tabela de controle, usos iguais à proficiência por descanso longo. Você ganha PV temporários iguais ao dobro do nível, CA mínima 13 + Con, +2 nas jogadas de dano e vantagem em testes e salvaguardas de Força. Não conjura e sofre +1d6 de dano de prata. A segunda transformação em diante, antes de um descanso longo, causa 1 nível de fadiga ao terminar.</p>
+<h2>Controle</h2>
+<p>Ao se transformar, e nos outros momentos indicados, faça um teste de resistência de Sabedoria. Na falha, a fera assume: você ataca a criatura mais próxima (aliada ou não) e não encerra a forma. Repita o teste no fim de cada turno seu. Um aliado pode usar a ação para acalmar você (Intuição CD 15).</p>
+<table>
+<thead><tr><th>Nível</th><th>Duração</th><th>CD</th><th>Quando testar</th></tr></thead>
+<tbody>
+<tr><td>1–4</td><td>3 rodadas</td><td>13</td><td>Ao transformar, ao sofrer dano e ao derrubar um inimigo</td></tr>
+<tr><td>5–8</td><td>1 minuto</td><td>12</td><td>Ao transformar e ao ficar sangrando</td></tr>
+<tr><td>9–12</td><td>10 minutos</td><td>11</td><td>Ao ficar sangrando</td></tr>
+<tr><td>13–16</td><td>1 hora</td><td>10</td><td>Ao ficar sangrando, com vantagem</td></tr>
+<tr><td>17–20</td><td>1 hora</td><td>—</td><td>Controle total</td></tr>
+</tbody></table>
+<h2>Marca da Fera</h2>
+<p>Sempre que a transformação terminar, role 1d20 sem modificadores. Com 1 a 3, o corpo humano fica para sempre com uma marca (role 1d4 na tabela). Cada transformação anterior desde o último descanso longo aumenta o risco em 3 (1 a 6, depois 1 a 9 e assim por diante). Marca repetida: role de novo. Com as quatro marcas, uma nova falha prende você na forma de fera por 1 hora. Uma marca visível pode exigir disfarce e denunciar a maldição.</p>
+<p><strong>Lua cheia:</strong> até o nível 17, ao anoitecer faça Sab CD 13. Na falha, você se transforma e o Narrador define o alvo da fera até o amanhecer ou até um aliado acalmá-lo (Intuição CD 15). A transformação da lua cheia não gasta usos, mas também exige a rolagem de Marca da Fera.</p>
+<h2>Espécies</h2>
+<p>Passiva e ativa são recebidas no 1º nível; os traços de 9º e 14º funcionam só na forma de fera.</p>
+<table>
+<thead><tr><th>Espécie</th><th>Passiva humana</th><th>Passiva fera</th><th>Ativa humana</th><th>Ativa fera</th></tr></thead>
+<tbody>
+<tr><td>Lobo</td><td>+2 (+1d4 se especialista) para rastrear pelo faro</td><td>Vantagem em ataques com aliado adjacente ao alvo</td><td>Investida: ação bônus, move 3 m até um inimigo</td><td>Move o deslocamento inteiro e derruba se acertar (For resiste)</td></tr>
+<tr><td>Gato</td><td>Visão no escuro 9 m; queda conta 3 m a menos</td><td>Visão no escuro 18 m e escalada</td><td>Bote: +1d6 contra quem não vê você, 1 vez por turno</td><td>+3d6 e pode se esconder em seguida</td></tr>
+<tr><td>Corvo</td><td>Memória perfeita para rostos e vozes</td><td>Voo 9 m</td><td>Mau agouro: reação, um inimigo a 9 m subtrai 1d4 de uma rolagem</td><td>Subtrai 1d8</td></tr>
+<tr><td>Lebre</td><td>+1,5 m de deslocamento</td><td>+6 m e salto em dobro</td><td>Disparar como ação bônus</td><td>Dispara sem provocar ataques de oportunidade</td></tr>
+<tr><td>Urso</td><td>Carga em dobro</td><td>PV temporários extras iguais ao nível</td><td>Abraço: agarra com ação bônus</td><td>Agarra ao acertar; o alvo fica contido</td></tr>
+<tr><td>Lagarto</td><td>Sente calor de criaturas a 3 m</td><td>Couraça: +2 CA e escalada</td><td>Endurecer: reação, reduz o dano em 1d6</td><td>Reduz em 2d6 + Con</td></tr>
+<tr><td>Roedor</td><td>Passa por frestas como criatura Pequena</td><td>Passa por frestas como criatura Miúda</td><td>Escapar: desengajar como ação bônus</td><td>Desengaja e se esconde com a mesma ação bônus</td></tr>
+<tr><td>Réptil (serpente)</td><td>Vantagem contra veneno</td><td>Imune a veneno e percepção às cegas 3 m</td><td>Presas: ação bônus, o próximo acerto causa +1d6 venenoso</td><td>+3d6 venenoso; Con ou envenenado</td></tr>
+<tr><td>Anfíbio</td><td>Prende o fôlego por 10 minutos</td><td>Respira na água; natação 9 m</td><td>Língua: ação bônus, puxa objeto solto a 4,5 m</td><td>Puxa criatura a 9 m (For resiste)</td></tr>
+</tbody></table>
+<table>
+<thead><tr><th>Espécie</th><th>Nível 9</th><th>Nível 14</th></tr></thead>
+<tbody>
+<tr><td>Lobo</td><td>Uivo: inimigos a 9 m, Sab ou amedrontados</td><td>Aliados a 9 m somam 1d4 aos ataques</td></tr>
+<tr><td>Gato</td><td>Sem dano de queda até 18 m; não pode ser derrubado</td><td>Sete vidas: 1 vez por descanso longo, ao cair a 0 PV fica com PV iguais ao nível</td></tr>
+<tr><td>Corvo</td><td>Vê pelos olhos de corvos próximos</td><td>1 vez por descanso, impõe nova rolagem a um inimigo</td></tr>
+<tr><td>Lebre</td><td>Esquiva: reação, desvantagem a um ataque contra você</td><td>Após mover 6 m, ataque extra como ação bônus; vantagem em salvaguardas de Des</td></tr>
+<tr><td>Urso</td><td>Patada: acerta até 2 alvos adjacentes com uma ação</td><td>Resiste a todo dano, exceto psíquico e prata</td></tr>
+<tr><td>Lagarto</td><td>Cauda solta: 1 vez por descanso curto, reação, metade do dano e move 3 m</td><td>Dano físico sem prata reduzido em valor igual à proficiência</td></tr>
+<tr><td>Roedor</td><td>Roer: dano dobrado em objetos; mordida reduz a CA de armadura em 1 (máx. 2)</td><td>Ninhada: 1 vez por descanso longo, enxame em 3 m por 1 minuto, 3d6 no início do turno dos inimigos</td></tr>
+<tr><td>Réptil (serpente)</td><td>Troca de pele: 1 vez por descanso curto, encerra envenenado, agarrado ou contido</td><td>Olhar hipnótico: 1 vez por descanso curto, Sab ou incapacitado por 1 turno</td></tr>
+<tr><td>Anfíbio</td><td>Pele tóxica: quem acerta você de perto sofre 1d6 venenoso</td><td>Metamorfose: 1 vez por descanso longo, ação bônus, recupera 4d10 + Con PV</td></tr>
+</tbody></table>
+<table>
+<thead><tr><th>Marcas (1d4)</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+<tbody>
+<tr><td>Lobo</td><td>Olhos amarelos</td><td>presas</td><td>orelhas pontudas</td><td>pelagem nos braços</td></tr>
+<tr><td>Gato</td><td>Pupilas em fenda</td><td>bigodes</td><td>orelhas</td><td>cauda</td></tr>
+<tr><td>Corvo</td><td>Penas no cabelo</td><td>olhos negros</td><td>unhas escuras</td><td>voz rouca</td></tr>
+<tr><td>Lebre</td><td>Orelhas longas</td><td>nariz inquieto</td><td>pés alongados</td><td>pelo macio no pescoço</td></tr>
+<tr><td>Urso</td><td>Garras grossas</td><td>orelhas redondas</td><td>pelos densos</td><td>voz grave</td></tr>
+<tr><td>Lagarto</td><td>Escamas</td><td>língua bífida</td><td>pálpebra lateral</td><td>cauda curta</td></tr>
+<tr><td>Roedor</td><td>Incisivos longos</td><td>cauda pelada</td><td>orelhas grandes</td><td>olhos vermelhos</td></tr>
+<tr><td>Réptil (serpente)</td><td>Olhos de serpente</td><td>presas</td><td>escamas no rosto</td><td>língua bífida</td></tr>
+<tr><td>Anfíbio</td><td>Membranas nos dedos</td><td>pele úmida</td><td>olhos saltados</td><td>manchas coloridas</td></tr>
+</tbody></table>`},
+{id:"vampiro",t:"Vampiro",c:"malditas",h:`
+<p>Licantropia e vampirismo são maldições, não raças. Podem ser classe <strong>Humanos, Bruxos, Meio-Bruxos e Meio-Dúplicos</strong>. Dúplicos plenos são imunes. O personagem pode começar amaldiçoado ou fazer multiclasse depois de ser infectado. Nos níveis 4, 8, 12, 16 e 19 há o aumento de atributo normal. Ambas as classes têm +2 de mana, e a CD das habilidades é 8 + proficiência + atributo.</p>
+<p>Dado de Vida d8; salvaguardas de Destreza e Carisma; armaduras leves; armas simples. <strong>Pontos de Sangue:</strong> máximo igual a proficiência + metade do nível. Recupera só se alimentando: mordida num alvo agarrado ou voluntário (1d6 necrótico, recupera 2 pontos).</p>
+<table>
+<thead><tr><th>Nível</th><th>Característica</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Mordida</strong> (1d6 + Des ou For) e visão no escuro 18 m. <strong>Sol:</strong> desvantagem em ataques e 1d6 radiante por turno sob sol direto sem cobertura.</td></tr>
+<tr><td>2</td><td><strong>Poderes do Sangue:</strong> gaste 1 ponto para curar 1d8 + Car, ganhar +3 m ou somar 1d6 a um ataque.</td></tr>
+<tr><td>3</td><td><strong>Linhagem</strong> (subclasse).</td></tr>
+<tr><td>5</td><td><strong>Ataque extra.</strong></td></tr>
+<tr><td>7</td><td><strong>Andar nas paredes.</strong></td></tr>
+<tr><td>9</td><td><strong>Traço da linhagem.</strong></td></tr>
+<tr><td>11</td><td><strong>Predador:</strong> o dado dos Poderes do Sangue dobra.</td></tr>
+<tr><td>14</td><td><strong>Traço da linhagem.</strong></td></tr>
+<tr><td>17</td><td><strong>Névoa:</strong> 2 pontos para virar névoa por 1 minuto.</td></tr>
+<tr><td>20</td><td><strong>Ancião:</strong> o sol causa só desvantagem; recupera 2 pontos ao rolar iniciativa.</td></tr>
+</tbody></table>
+<h2>Linhagens</h2>
+<table>
+<thead><tr><th>Linhagem</th><th>Nível 3</th><th>Nível 9</th><th>Nível 14</th></tr></thead>
+<tbody>
+<tr><td>Sedutor</td><td>1 ponto: Sab ou enfeitiçado</td><td>Lê emoções e pensamentos superficiais</td><td>Comanda um alvo enfeitiçado por 1 turno</td></tr>
+<tr><td>Caçador</td><td>+1d6 contra quem está sangrando</td><td>Passos silenciosos: dado de especialização em Furtividade</td><td>Ação bônus para atacar um alvo sangrando</td></tr>
+<tr><td>Hemomante</td><td>Raio de sangue 2d6, 18 m, 1 ponto</td><td>Raio passa a 4d6</td><td>3 pontos: cone de 9 m, 8d6, Con metade</td></tr>
+</tbody></table>`},
+{id:"bestiario",t:"Bestiário",c:"best",h:`
+<p>Criaturas inspiradas na saga Caçadores de Sombras. Estatísticas e poderes de jogo são criação caseira, ainda sem teste. Atributos na ordem For, Des, Con, Int, Sab, Car. “Sangrando” é metade dos PV ou menos. A Mão Carmesim usa o Cultista e o Fanático do Culto do A5E.</p>
+<h2>Demônios menores</h2>
+<table>
+<thead><tr><th>Criatura</th><th>ND (grau)</th><th>CA, PV, desl.</th><th>Atributos</th><th>Traço</th><th>Ações</th><th>Reação</th></tr></thead>
+<tbody>
+<tr><td>Imp</td><td>1/4 (O1)</td><td>13, 10, voo 9 m</td><td>6 16 12 11 12 14</td><td>Fica invisível até atacar</td><td>Ferrão +5, 1d4+3</td><td>Voa 3 m ao ser errado</td></tr>
+<tr><td>Drevak</td><td>1/2 (O1)</td><td>12, 16, 12 m</td><td>12 15 12 6 12 5</td><td>Cego, rastreia pelo cheiro</td><td>Espinhos +4, 1d6+2; Con CD 11 ou envenenado</td><td>Recua 3 m ao sofrer dano</td></tr>
+<tr><td>Kuri</td><td>1 (O1)</td><td>13, 27, 12 m</td><td>13 16 12 6 11 6</td><td>Vantagem em Furtividade na penumbra</td><td>Garras +5, 1d8+3</td><td>Metade do dano de um ataque visto</td></tr>
+<tr><td>Iblis</td><td>1 (O1)</td><td>13, 22, 9 m</td><td>13 14 12 7 10 6</td><td>Corpo de fumaça; vantagem com aliado adjacente</td><td>Garra +4, 1d8+2</td><td>Some em fumaça: +2 CA</td></tr>
+<tr><td>Du’sien</td><td>2 (O1)</td><td>12, 33, 9 m</td><td>14 14 14 9 10 12</td><td>Disfarce com fala falha (CD 12)</td><td>Pancada dupla +4, 1d8+2</td><td>Muda de forma: o atacante tem desvantagem</td></tr>
+<tr><td>Shax</td><td>2 (O1)</td><td>14, 33, 9 m</td><td>15 12 14 5 13 6</td><td>Sempre sabe a direção do alvo marcado</td><td>Pinças +4, 2d6+2; agarra (CD 12)</td><td>Fecha a carapaça: +2 CA</td></tr>
+<tr><td>Harpyia</td><td>2 (O1)</td><td>13, 36, voo 12 m</td><td>12 16 13 8 11 13</td><td>Ataca e voa sem provocar reação</td><td>Garras duplas +5, 1d6+3</td><td>Grito: atacante faz Sab CD 11 ou desiste</td></tr>
+<tr><td>Scorpios</td><td>3 (I3)</td><td>15, 45, 9 m</td><td>16 12 15 4 11 5</td><td>Sobe paredes</td><td>Pinça +5, 1d10+3, e ferrão +5, 1d6+3 (Con CD 12, 2d6 venenoso)</td><td>Ferroa quem erra um ataque corpo a corpo</td></tr>
+<tr><td>Ravener</td><td>3 (I3)</td><td>15, 45, 12 m</td><td>16 15 14 6 12 7</td><td>Vários olhos: não é surpreendido</td><td>Mordida +5, 2d8+3; Con CD 13 ou envenenado</td><td>Cauda: empurra 3 m</td></tr>
+<tr><td>Raum</td><td>3 (I3)</td><td>14, 52, 12 m</td><td>16 15 15 7 11 7</td><td>Sangue venenoso: 1d4 em quem o fere de perto</td><td>Dois tentáculos +5, 1d8+3; agarra (CD 13)</td><td>Usa um agarrado como escudo, +2 CA</td></tr>
+<tr><td>Eidolon</td><td>4 (I3)</td><td>14, 60, 9 m</td><td>14 16 15 12 12 16</td><td>Copia aparência; desvantagem sob sol direto</td><td>Dois golpes +5, 2d8+3; muda de forma (ação bônus)</td><td>Imita a vítima: aliados dela hesitam (Sab CD 13)</td></tr>
+<tr><td>Demônio Aranha</td><td>4 (I3)</td><td>14, 65, 12 m</td><td>17 15 15 4 12 4</td><td>Anda em teias e paredes</td><td>Mordida +5, 2d8+3; teia (Des CD 13, contido)</td><td>Sobe 6 m num fio</td></tr>
+</tbody></table>
+<h2>Demônios de elite</h2>
+<table>
+<thead><tr><th>Criatura</th><th>ND (grau)</th><th>CA, PV, desl.</th><th>Atributos</th><th>Traço</th><th>Ações</th><th>Reação</th></tr></thead>
+<tbody>
+<tr><td>Hydra</td><td>6 (D4)</td><td>14, 126, 9 m</td><td>19 12 17 3 11 6</td><td>3 cabeças; recupera 10 PV por turno, salvo se queimada</td><td>Três mordidas +7, 1d10+4</td><td>Uma reação por cabeça: ataque de oportunidade</td></tr>
+<tr><td>Mãe de ninhada Raum</td><td>6 (D4)</td><td>15, 110, 9 m</td><td>19 13 18 9 12 9</td><td>Sangrando: solta 1 Raum com 26 PV</td><td>Três tentáculos +7, 2d6+4; Con CD 14 ou envenenado</td><td>Arremessa um agarrado 6 m</td></tr>
+<tr><td>Dahak</td><td>7 (D4)</td><td>16, 114, voo 12 m</td><td>18 14 17 12 13 15</td><td>Imune a fogo</td><td>Sopro, cone 9 m, 8d6, Des CD 15 (recarga 5-6); mordida +7, 2d10+4</td><td>Asas: derruba quem está perto</td></tr>
+<tr><td>Shinigami</td><td>7 (D4)</td><td>15, 105, 12 m</td><td>14 18 16 13 16 17</td><td>Vê quem está sangrando através de paredes</td><td>Foice dupla +7, 2d8+4 necrótico</td><td>Teleporta 9 m ao ser atingido</td></tr>
+<tr><td>Rahab</td><td>8 (D4)</td><td>15, 136, nado 12 m</td><td>20 14 18 11 14 14</td><td>Anfíbio</td><td>Dois golpes +8, 2d10+5; arrasta 6 m</td><td>Onda: Força CD 15 ou cai</td></tr>
+<tr><td>Cherufe</td><td>8 (D4)</td><td>16, 136, 9 m</td><td>21 10 19 8 12 10</td><td>Quem o toca sofre 1d10 de fogo</td><td>Dois punhos +8, 2d8+5 de fogo</td><td>Explosão de brasas, 2d6, ao ficar sangrando</td></tr>
+<tr><td>Behemoth</td><td>9 (D4)</td><td>14, 168, 9 m</td><td>22 8 21 3 10 4</td><td>Sem forma: imune a agarrar e derrubar</td><td>Mordida +10, 3d10+6; engole agarrado (3d6 ácido por turno)</td><td>Absorve metade do dano de um golpe</td></tr>
+</tbody></table>
+<h2>Chefes</h2>
+<table>
+<thead><tr><th>Criatura</th><th>ND (grau)</th><th>CA, PV, desl.</th><th>Atributos</th><th>Traço</th><th>Ações</th><th>Reação</th></tr></thead>
+<tbody>
+<tr><td>Líder da seita</td><td>7 (D4)</td><td>15, 90, 9 m</td><td>10 14 14 14 16 18</td><td>Usa feitiços D12, CD 15</td><td>Dois raios +7, 2d8+4 psíquico</td><td>Escudo: +4 CA</td></tr>
+<tr><td>Shinyun ascendida</td><td>13 (C5)</td><td>17, 199, voo 12 m</td><td>18 18 18 16 16 20</td><td>Resistência lendária, 2 por dia</td><td>Três garras +10, 2d10+5; raio 6 m, Con CD 18, 8d8 necrótico (recarga 5-6)</td><td>Reflete um feitiço que a erra</td></tr>
+<tr><td>Lilith</td><td>19 (C6)</td><td>19, 300, voo 18 m</td><td>18 20 22 21 20 26</td><td>Resistência lendária, 3 por dia</td><td>Três ataques +14, 3d10+8; encantar, Sab CD 22</td><td>Troca de lugar com um lacaio</td></tr>
+<tr><td>Asmodeus</td><td>21 (C6)</td><td>20, 350, 12 m</td><td>26 16 24 22 22 26</td><td>Resistência lendária, 3 por dia; imune a fogo e veneno</td><td>Três golpes +15, 3d10+8; chamas, raio 9 m, 12d6, Des CD 22</td><td>Anula um feitiço de até 3º círculo</td></tr>
+<tr><td>Sammael</td><td>23 (C6)</td><td>21, 400, voo 18 m</td><td>24 20 26 24 22 28</td><td>Resistência lendária, 4 por dia; sem seu reino, ND cai para 17</td><td>Três ataques +17, 4d10+9; abre portal</td><td>Redireciona um ataque para outro alvo</td></tr>
+</tbody></table>
+<p>Os chefes C5 e C6 têm <strong>3 ações lendárias</strong> por rodada: mover-se, atacar uma vez ou (2 ações) usar o traço ofensivo. Lilith, Asmodeus e Sammael são para interromper ou banir, não para vencer em combate direto.</p>
+<div class="hbmark" data-hb="mon" contenteditable="false"></div>`},
+{id:"itens",t:"Itens mágicos",c:"best",h:`
+<p>Itens mágicos da campanha — talismãs, amuletos, medalhões, poções e relíquias do mundo bruxo. O que você criar na <a href="#t/oficina">Oficina de homebrew</a> aparece aqui embaixo automaticamente.</p>
+<p class="muted">Para os itens encantados genéricos do A5E, veja a consulta original — “Provas e tesouros: equipamento encantado”.</p>
+<div class="hbmark" data-hb="item" contenteditable="false"></div>`}
+];
+// ---------- estado ----------
+let S=null,route={v:"p",id:"inicio"},TXT={},editMode=false,snap="",hbTab="fei",hbEdit=null,pendingEdit=null,tmr=0,confWipe=0;
+function fresh(){return{v:1,theme:"auto",pages:SEED.map(p=>({id:p.id,t:p.t,c:p.c,h:p.h,u:0})),hb:{fei:[],rit:[],item:[],mon:[]}}}
+function load(){
+ try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+ if(!S||!Array.isArray(S.pages)||!S.hb){S=fresh();save();return}
+ ["fei","rit","item","mon"].forEach(k=>{S.hb[k]=(S.hb[k]||[]).filter(x=>x&&x.nome)});
+ S.pages=S.pages.filter(p=>p&&p.id&&p.h!==undefined).map(p=>({id:p.id,t:p.t||p.id,c:p.c in CATS?p.c:"meus",h:p.h,u:p.u||0}));
+ if(!S.theme)S.theme="auto";
+ SEED.forEach(sp=>{if(!S.pages.some(p=>p.id===sp.id))S.pages.push({id:sp.id,t:sp.t,c:sp.c,h:sp.h,u:0})});
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("⚠ Não deu para salvar — armazenamento cheio? Exporte um backup em Ajustes e evite imagens grandes.",1)}}
+const cur=()=>S.pages.find(p=>p.id===route.id)||S.pages[0];
+function textOf(p){if(TXT[p.id]!==undefined)return TXT[p.id];const t=document.createElement("template");t.innerHTML=p.h;return TXT[p.id]=norm(p.t+" "+t.content.textContent).replace(/\s+/g," ")}
+function applyTheme(){const r=document.documentElement;if(S.theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",S.theme)}
+function toast(msg,long){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove("show"),long?6000:2400)}
+// ---------- rota ----------
+function parseHash(){const h=location.hash.slice(1);if(!h)return{v:"p",id:"inicio"};const a=h.split("/");if(a[0]==="t")return{v:"t",id:a[1]||"ficha"};if(a[0]==="s")return{v:"s",id:"s"};return{v:"p",id:a[1]||"inicio"}}
+function go(v,id){location.hash=v==="p"?"#p/"+id:v==="t"?"#t/"+id:"#s"}
+addEventListener("hashchange",()=>{flushEdit();route=parseHash();draw()});
+addEventListener("beforeunload",flushEdit);
+// ---------- desenho ----------
+function drawNav(){
+ const q=norm($("#q").value.trim());
+ let html="";
+ for(const[cat,label]of Object.entries(CATS)){
+  const ps=S.pages.filter(p=>p.c===cat&&(!q||norm(p.t).includes(q)||textOf(p).includes(q)));
+  if(q&&!ps.length)continue;
+  html+="<h3>"+label+"</h3>";
+  html+=ps.map(p=>'<a class="nl'+(route.v==="p"&&route.id===p.id?" on":"")+'" href="#p/'+p.id+'">'+esc(p.t)+"</a>").join("");
+  if(cat==="meus")html+='<button class="mini newp" data-act="newp">+ Nova página</button>';
+ }
+ html+="<h3>Ferramentas</h3>"+TOOLS.map(([k,l])=>'<a class="nl'+(route.v==="t"&&route.id===k?" on":"")+'" href="#t/'+k+'">'+l+"</a>").join("");
+ html+='<a class="nl'+(route.v==="s"?" on":"")+'" href="#s">Ajustes e backup</a>';
+ $("#list").innerHTML=html;
+}
+function draw(){
+ editMode=false;
+ const m=$("#main");
+ if(route.v==="t"){m.innerHTML=route.id==="oficina"?viewOficina():viewTool(route.id);if(route.id!=="oficina"){const ifr=$("#ifr");if(ifr)ifr.srcdoc=SRC(route.id)}}
+ else if(route.v==="s")m.innerHTML=viewSettings();
+ else{const p=cur();m.innerHTML=viewPage(p);pretty(p);if(pendingEdit===p.id){pendingEdit=null;startEdit()}}
+ drawNav();
+ scrollTo(0,0);
+}
+function viewPage(p){
+ return '<div class="thead"><span class="kicker">'+esc(CATS[p.c]||"")+'</span><h1 class="pageT">'+esc(p.t)+'</h1>'+
+ '<div class="actions">'+
+ '<button class="btn solid" data-act="edit">✎ Editar</button>'+
+ '<button class="btn ghost" data-act="print">Imprimir</button>'+
+ '<button class="btn ghost" data-act="rename">Renomear</button>'+
+ '<button class="btn ghost" data-act="move">Mover</button>'+
+ '<button class="btn ghost" data-act="exp">Exportar</button>'+
+ '<button class="btn danger" data-act="del">Excluir</button></div>'+
+ (p.u?'<p class="muted">Última edição: '+new Date(p.u).toLocaleString("pt-BR")+"</p>":"")+
+ '</div><div id="toolbar" hidden>'+toolbarHTML()+'</div><article><div class="content" id="ed">'+p.h+"</div></article>";
+}
+function toolbarHTML(){
+ const b=(cmd,val,ht,title)=>'<button class="tb" data-cmd="'+cmd+'"'+(val?' data-val="'+val+'"':"")+' title="'+title+'">'+ht+"</button>";
+ return b("bold","","<b>B</b>","Negrito")+b("italic","","<i>I</i>","Itálico")+b("underline","","<u>U</u>","Sublinhado")+b("strikeThrough","","<s>S</s>","Riscado")
+ +'<span class="sep"></span>'
+ +b("formatBlock","P","¶","Parágrafo")+b("formatBlock","H2","H2","Título")+b("formatBlock","H3","H3","Subtítulo")+b("formatBlock","BLOCKQUOTE","❝","Citação")
+ +'<span class="sep"></span>'
+ +b("insertUnorderedList","","•","Lista")+b("insertOrderedList","","1.","Lista numerada")
+ +'<span class="sep"></span>'
+ +b("link","","🔗","Inserir link")+b("unlink","","⨯","Remover link")+b("img","","🖼","Imagem")+b("table","","▦","Tabela")+b("hr","","—","Separador")+b("dice","","⚄","Dado")
+ +'<span class="sep"></span>'
+ +b("undo","","↶","Desfazer")+b("redo","","↷","Refazer")+b("removeFormat","","⌫","Limpar formatação")
+ +'<span class="end"><button class="btn solid mini" data-act="done">✓ Concluir</button><button class="btn ghost mini" data-act="revert">Descartar</button></span>';
+}
+function pretty(){
+ const ed=$("#ed");if(!ed)return;
+ ed.querySelectorAll("table").forEach(t=>{if(t.parentElement.classList.contains("tw"))return;const w=document.createElement("div");w.className="tw";t.replaceWith(w);w.append(t)});
+ $$("[data-hb]").forEach(d=>{d.innerHTML=renderHB(d.dataset.hb)});
+ chipify(ed);
+}
+function renderHB(k){
+ const L=S.hb[k];
+ if(!L.length)return '<p class="muted">Nada aqui ainda — o que você criar na <a href="#t/oficina">Oficina de homebrew</a> aparece nesta página.</p>';
+ if(k==="fei")return '<div class="hbbox"><h3>Feitiços homebrew</h3><table><thead><tr><th>Feitiço</th><th>Suporte</th><th>Círculo</th><th>Efeito</th></tr></thead><tbody>'+L.map(e=>"<tr><td><b>"+esc(e.nome)+"</b></td><td>"+esc(e.sup)+"</td><td>"+esc(e.cir)+"</td><td>"+esc(e.efeito)+"</td></tr>").join("")+"</tbody></table></div>";
+ if(k==="rit")return '<div class="hbbox"><h3>Rituais homebrew</h3><table><thead><tr><th>Ritual (dif.)</th><th>Suporte e expressão</th><th>Efeito</th><th>Custo</th><th>Componentes</th></tr></thead><tbody>'+L.map(e=>"<tr><td><b>"+esc(e.nome)+"</b> ("+esc(e.dif)+")</td><td>"+esc(e.sup)+", "+esc(e.exp)+"</td><td>"+esc(e.efeito)+"</td><td>"+esc(e.custo||"—")+"</td><td>"+esc(e.comp||"—")+"</td></tr>").join("")+"</tbody></table></div>";
+ if(k==="mon")return '<div class="hbbox"><h3>Monstros homebrew</h3>'+L.map(e=>'<div class="card"><div class="chead"><b>'+esc(e.nome)+"</b><span>"+esc([e.grau&&"grau "+e.grau,e.nd&&"ND "+e.nd,e.tipo].filter(Boolean).join(" · "))+'</span></div><p>'+esc(e.desc)+"</p></div>").join("")+"</div>";
+ return '<div class="hbbox"><h3>Itens mágicos homebrew</h3>'+L.map(e=>'<div class="card"><div class="chead"><b>'+esc(e.nome)+"</b><span>"+esc([e.tipo,e.rar].filter(Boolean).join(" · "))+'</span></div><p>'+esc(e.desc)+"</p></div>").join("")+"</div>";
+}
+// ---------- editor ----------
+function startEdit(){
+ const p=cur();if(!p)return;
+ editMode=true;snap=p.h;$("#toolbar").hidden=false;
+ const acts=$(".thead .actions");if(acts)acts.hidden=true;
+ const ed=$("#ed");ed.contentEditable="true";ed.classList.add("editing");ed.focus();
+}
+function endEdit(){flushEdit();draw();toast("Página salva ✓")}
+function revertEdit(){
+ if(!editMode)return;
+ if(!confirm("Descartar TODAS as alterações desta edição?"))return;
+ const p=cur();p.h=snap;p.u=Date.now();save();TXT[p.id]=undefined;draw();
+}
+function snapshotHTML(){
+ const c=$("#ed");if(!c)return"";
+ const cl=c.cloneNode(true);
+ cl.querySelectorAll(".tw").forEach(w=>w.replaceWith(...w.childNodes));
+ cl.querySelectorAll(".dice").forEach(d=>d.replaceWith(document.createTextNode(d.dataset.x||d.textContent)));
+ cl.querySelectorAll("[data-hb]").forEach(d=>{d.innerHTML=""});
+ return cl.innerHTML;
+}
+function flushEdit(){
+ if(!editMode)return;
+ const p=cur();if(p){p.h=snapshotHTML();p.u=Date.now();save();TXT[p.id]=undefined;editMode=false}
+}
+document.addEventListener("input",e=>{
+ if(e.target.id!=="ed")return;
+ clearTimeout(tmr);tmr=setTimeout(()=>{const p=cur();if(!p)return;p.h=snapshotHTML();p.u=Date.now();save();TXT[p.id]=undefined},600);
+});
+function exec(a,v){const ed=$("#ed");ed.focus();document.execCommand(a,false,v)}
+function insertHTML(h){exec("insertHTML",h)}
+function insertImg(src){insertHTML('<img src="'+src+'" alt="">')}
+function makeTable(c,r){
+ c=Math.max(1,Math.min(10,c));r=Math.max(1,Math.min(15,r));
+ let h="<table><tbody>";
+ for(let j=0;j<r;j++){h+="<tr>";for(let i=0;i<c;i++)h+="<td>&nbsp;</td>";h+="</tr>"}
+ return h+"</tbody></table><p></p>";
+}
+function handleCmd(c,v){
+ if(!editMode)return;
+ if(c==="link"){const u=prompt("Endereço do link:","https://");if(u&&u!=="https://")exec("createLink",u);return}
+ if(c==="unlink"){exec("unlink");return}
+ if(c==="img"){const u=prompt("URL da imagem — deixe vazio e dê OK para escolher um arquivo:","");if(u===null)return;if(u.trim())insertImg(u.trim());else $("#file").click();return}
+ if(c==="table"){const t=prompt("Tamanho da tabela — colunas×linhas (ex.: 3x3):","3x3");if(!t)return;const m=t.match(/(\d+)\D+(\d+)/);if(!m){toast("Use algo como 3x3");return}insertHTML(makeTable(+m[1],+m[2]));return}
+ if(c==="dice"){const d=prompt("Dado, ex.: 2d6+3:","1d6");if(d){const x=d.replace(/\s/g,"");if(!rollExpr(x)){toast("Expressão de dado inválida");return}insertHTML('<span class="dice" data-x="'+esc(x)+'">'+esc(x)+"</span>")}return}
+ if(c==="hr"){exec("insertHorizontalRule");return}
+ exec(c,v);
+}
+// ---------- dados ----------
+function rollExpr(x){
+ const m=String(x).replace(/\s/g,"").match(/^(\d{1,2})d(\d{1,3})([+-]\d{1,3})?$/i);
+ if(!m)return null;
+ const n=Math.min(60,+m[1]),d=+m[2],mod=m[3]?+m[3]:0;
+ let t=0;const rolls=[];
+ for(let i=0;i<n;i++){const r=1+Math.floor(Math.random()*d);rolls.push(r);t+=r}
+ return{rolls,mod,total:t+mod};
+}
+function rollChip(el){
+ const r=rollExpr(el.dataset.x);if(!r)return;
+ const b=document.createElement("div");b.className="bubble";
+ b.innerHTML="<b>"+r.total+"</b><small>"+esc(el.dataset.x)+": "+r.rolls.join("+")+(r.mod?(r.mod>0?" + "+r.mod:" − "+Math.abs(r.mod)):"")+"</small>";
+ document.body.append(b);
+ const rc=el.getBoundingClientRect();
+ b.style.left=Math.max(8,Math.min(innerWidth-180,rc.left+rc.width/2-80))+"px";
+ b.style.top=Math.max(8,rc.top-64)+"px";
+ setTimeout(()=>b.remove(),2400);
+}
+function chipify(root){
+ const RX=/(\d{1,2})d(\d{1,3})(\s?[+\-]\s?\d{1,2})?/g;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
+  if(!n.nodeValue||!/\dd|d\d/i.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
+  if(n.parentElement.closest(".dice"))return NodeFilter.FILTER_REJECT;
+  return NodeFilter.FILTER_ACCEPT;
+ }});
+ const nodes=[];let cn;
+ while(cn=walker.nextNode())nodes.push(cn);
+ nodes.forEach(n=>{
+  const s=n.nodeValue;RX.lastIndex=0;
+  if(!RX.test(s))return;RX.lastIndex=0;
+  const frag=document.createDocumentFragment();let last=0,m;
+  while(m=RX.exec(s)){
+   const expr=m[1]+"d"+m[2]+(m[3]?m[3].replace(/\s/g,""):"");
+   frag.append(s.slice(last,m.index));
+   const sp=document.createElement("span");sp.className="dice";sp.dataset.x=expr;sp.textContent=m[0];
+   frag.append(sp);last=m.index+m[0].length;
+  }
+  if(!frag.childNodes.length)return;
+  frag.append(s.slice(last));
+  n.replaceWith(frag);
+ });
+}
+// ---------- modais ----------
+function modal(html){const o=$("#overlay");o.innerHTML='<div class="mcard">'+html+"</div>";o.hidden=false}
+function closeModal(){$("#overlay").hidden=true;$("#overlay").innerHTML=""}
+function newpModal(){
+ modal('<h3>Nova página</h3><form id="npf"><label>Título<input name="title" required maxlength="90" placeholder="Ex.: Diário de sessão"></label><label>Seção<select name="cat">'+Object.entries(CATS).map(([k,v])=>'<option value="'+k+'"'+(k==="meus"?" selected":"")+">"+v+"</option>").join("")+'</select></label><div class="actions"><button type="button" class="btn ghost" data-act="close">Cancelar</button><button class="btn solid" type="submit">Criar e editar</button></div></form>');
+}
+function moveModal(){
+ const p=cur();
+ modal('<h3>Mover página</h3><p class="muted">'+esc(p.t)+"</p>"+'<form id="mvf"><label>Seção<select name="cat">'+Object.entries(CATS).map(([k,v])=>'<option value="'+k+'"'+(k===p.c?" selected":"")+">"+v+"</option>").join("")+'</select></label><div class="actions"><button type="button" class="btn ghost" data-act="close">Cancelar</button><button class="btn solid" type="submit">Mover</button></div></form>');
+}
+document.addEventListener("submit",e=>{
+ const f=e.target;e.preventDefault();
+ if(f.id==="npf"){
+  const t=f.title.value.trim()||"Sem título";
+  const p={id:uid(),t,c:f.cat.value,h:STARTER,u:Date.now()};
+  S.pages.push(p);save();closeModal();
+  pendingEdit=p.id;go("p",p.id);draw();
+ }else if(f.id==="mvf"){
+  const p=cur();p.c=f.cat.value;save();closeModal();draw();
+ }else if(f.id==="hbf"){hbSubmit(f)}
+});
+// ---------- exportar ----------
+const slug=s=>norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"pagina";
+function dl(name,type,text){
+ const b=new Blob([text],{type});const a=document.createElement("a");
+ a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+const PAGECSS="body{margin:auto;max-width:860px;padding:40px 20px;font:16px/1.55 Georgia,serif;color:#241f33;background:#faf7f0}h1{font-weight:400}h2{border-bottom:2px solid #9b1230;padding-bottom:.2em}h3{color:#6f6a80}table{border-collapse:collapse;width:100%;font-size:.93em}th{background:#241f33;color:#faf7f0;font-variant:small-caps}th,td{border-bottom:1px solid #ddd5c4;padding:6px 9px;text-align:left;vertical-align:top}tbody tr:nth-child(even){background:#efe9dd}blockquote{border-left:3px solid #9b1230;padding-left:1em;color:#6f6a80;font-style:italic}.dice{background:#9b1230;color:#fff;border-radius:6px;padding:0 7px;font-weight:700}.todo{border:1px dashed #bbb;padding:10px;color:#6f6a80;font-style:italic}img{max-width:100%}";
+function exportPage(p){
+ const doc='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>'+esc(p.t)+"</title><style>"+PAGECSS+'</style></head><body><h1>'+esc(p.t)+"</h1>"+p.h+"</body></html>";
+ dl(slug(p.t)+".html","text/html",doc);
+}
+// ---------- oficina ----------
+const HBF={
+ fei:{lab:"Feitiços",ic:"✦",fields:[{n:"nome",l:"Nome",t:"i"},{n:"sup",l:"Suporte",t:"s",o:SUPOS},{n:"cir",l:"Círculo",t:"s",o:["Truque","1º","2º","3º"]},{n:"efeito",l:"Efeito",t:"a",w:1}]},
+ rit:{lab:"Rituais",ic:"⚗",fields:[{n:"nome",l:"Nome",t:"i"},{n:"dif",l:"Dificuldade",t:"s",o:["2","3","4"]},{n:"sup",l:"Suporte",t:"s",o:SUPOS},{n:"exp",l:"Expressão",t:"s",o:["Dança","Escrita","Música","Vocalização","Visualização"]},{n:"efeito",l:"Efeito",t:"a",w:1},{n:"custo",l:"Custo",t:"i"},{n:"comp",l:"Componentes",t:"i"}]},
+ item:{lab:"Itens mágicos",ic:"◈",fields:[{n:"nome",l:"Nome",t:"i"},{n:"tipo",l:"Tipo",t:"s",o:["Talismã","Amuleto","Medalhão","Poção","Varinha","Livro","Outro"]},{n:"rar",l:"Raridade",t:"s",o:["Comum","Incomum","Rara","Muito rara","Lendária"]},{n:"desc",l:"Descrição",t:"a",w:1}]},
+ mon:{lab:"Monstros",ic:"☠",fields:[{n:"nome",l:"Nome",t:"i"},{n:"nd",l:"ND",t:"i"},{n:"grau",l:"Grau (Escala Ganzer)",t:"s",o:["O1","I3","D4","C5","C6","—"]},{n:"tipo",l:"Tipo",t:"s",o:["Demônio","Besta","Humanoide","Morto-vivo","Espírito","Fada","Outro"]},{n:"desc",l:"Traços e ações",t:"a",w:1}]}
+};
+function fieldHTML(f,v){
+ if(f.t==="s")return "<label>"+f.l+'<select name="'+f.n+'">'+f.o.map(o=>"<option"+(v&&v[f.n]===o?" selected":"")+">"+o+"</option>").join("")+"</select></label>";
+ if(f.t==="a")return '<label class="'+(f.w?"wide":"")+'">'+f.l+'<textarea name="'+f.n+'" rows="2">'+(v?esc(v[f.n]):"")+"</textarea></label>";
+ return "<label>"+f.l+'<input name="'+f.n+'" value="'+(v?esc(v[f.n]):"")+'"></label>';
+}
+function viewOficina(){
+ const F=HBF[hbTab];const editing=S.hb[hbTab].find(x=>x.id===hbEdit)||null;
+ const tabs=Object.entries(HBF).map(([k,v])=>'<button class="tab'+(k===hbTab?" on":"")+'" data-act="hbtab" data-k="'+k+'">'+v.ic+" "+v.lab+"</button>").join("");
+ const form='<form id="hbf" data-eid="'+(editing?editing.id:"")+'">'+F.fields.map(f=>fieldHTML(f,editing)).join("")+'<div class="actions"><button class="btn solid" type="submit">'+(editing?"Salvar alteração":"Adicionar ao compêndio")+"</button>"+(editing?'<button type="button" class="btn ghost" data-act="hbcancel">Cancelar edição</button>':"")+"</div></form>";
+ const list=S.hb[hbTab].map(e=>{
+  const meta=[e.sup,e.cir,e.dif&&("dif. "+e.dif),e.exp,e.tipo,e.rar,e.grau,e.nd&&("ND "+e.nd)].filter(Boolean).join(" · ");
+  const desc=e.efeito||e.desc||"";
+  return '<div class="card"><div class="chead"><b>'+esc(e.nome)+"</b><span>"+esc(meta)+'</span><span class="cbtns"><button class="mini" data-act="hbedit" data-id="'+e.id+'">editar</button><button class="mini" data-act="hbdel" data-id="'+e.id+'">excluir</button></span></div>'+(desc?"<p>"+esc(desc)+"</p>":"")+(e.custo?'<p class="muted">Custo: '+esc(e.custo)+" · Componentes: "+esc(e.comp||"—")+"</p>":"")+"</div>";
+ }).join("")||'<p class="muted">Nada criado ainda neste tipo. O que você criar entra no compêndio automaticamente.</p>';
+ return '<div class="thead"><span class="kicker">Ferramenta</span><h1 class="pageT">Oficina de homebrew</h1><p>Crie coisas do Carmesim: feitiços entram na página <a href="#p/feiticos">Feitiços</a>, rituais em <a href="#p/rituais">Rituais</a>, monstros no <a href="#p/bestiario">Bestiário</a> e itens em <a href="#p/itens">Itens mágicos</a>.</p></div><div class="tabs">'+tabs+'</div><div class="oficina"><h2 style="margin-top:14px">'+F.ic+" "+F.lab+(editing?" — editando":"")+"</h2>"+form+"<h2>"+F.lab+" criados ("+S.hb[hbTab].length+")</h2>"+list+'<h2>Compartilhar</h2><p class="muted">Exporte o homebrew em JSON para levar a outro navegador ou enviar a alguém; importar mescla pelo nome (entradas com o mesmo nome são substituídas).</p><div class="actions"><button class="btn ghost" data-act="exp-hb">Exportar homebrew</button><button class="btn ghost" data-act="imp-hb">Importar homebrew</button></div></div>';
+}
+function hbSubmit(f){
+ const F=HBF[hbTab];const e={id:f.dataset.eid||uid()};
+ F.fields.forEach(fd=>{e[fd.n]=(f.elements[fd.n].value||"").trim()});
+ if(!e.nome){toast("Dê um nome à criação");return}
+ S.hb[hbTab]=S.hb[hbTab].filter(x=>x.id!==e.id);
+ S.hb[hbTab].push(e);hbEdit=null;save();draw();toast("Entrou no compêndio ✓");
+}
+// ---------- ferramentas ----------
+function SRC(k){const el=document.getElementById("src-"+k);return el.textContent.split("<\\/script").join("</scr"+"ipt")}
+function viewTool(k){
+ const cfg={ficha:{title:"Ficha D12: o Carmesim",note:"A ficha calcula modificadores, perícias, vida, mana e carga — e salva sozinha no navegador, mesmo aqui dentro. Para levar a outro lugar, baixe o arquivo."},
+ arvore:{title:"Árvore de habilidades",note:"Escolha a classe amaldiçoada e a espécie ou linhagem, toque num nó para ler a regra e ajuste o nível para ver o que está liberado."}}[k];
+ return '<div class="thead"><span class="kicker">Ferramenta</span><h1 class="pageT">'+cfg.title+'</h1><div class="actions"><button class="btn solid" data-act="dl-'+k+'">⤓ Baixar arquivo</button><button class="btn ghost" data-act="rl-'+k+'">↻ Recarregar</button></div><p class="muted">'+cfg.note+"</p></div><iframe"+' id="ifr" title="'+cfg.title+'"></iframe>';
+}
+// ---------- ajustes ----------
+function viewSettings(){
+ const th=t=>'<button class="btn'+(S.theme===t?" solid":"")+'" data-act="settheme" data-v="'+t+'">'+({auto:"Automático",light:"Claro",dark:"Escuro"})[t]+"</button>";
+ return '<div class="thead"><span class="kicker">Ajustes</span><h1 class="pageT">Ajustes e backup</h1></div><div class="oficina" style="padding-top:0">'
+ +"<h2>Tema</h2><div class=\"actions\">"+th("auto")+th("light")+th("dark")+"</div>"
+ +'<h2>Backup</h2><p class="muted">Tudo — páginas e homebrew — fica salvo neste navegador. Exporte um arquivo JSON para guardar ou levar a outro aparelho; importar substitui o conteúdo atual.</p><div class="actions"><button class="btn solid" data-act="exp-back">Exportar tudo</button><button class="btn ghost" data-act="imp-back">Importar backup</button></div>'
+ +'<h2>Restaurar</h2><p class="muted">Repõe as páginas originais do compêndio (regras, magia, bestiário, mundo). Suas páginas e o homebrew continuam.</p><div class="actions"><button class="btn" data-act="restore">Restaurar páginas originais</button></div>'
+ +'<h2>Perigo</h2><div class="actions"><button class="btn danger" data-act="wipe">Apagar tudo</button></div>'
+ +'<h2>Sobre</h2><p>Feito para organizar a campanha <em>D12: o Carmesim</em>. Conteúdo: seção D12 da consulta A5E em português (A5ESRD de levelup5e.com, CC BY 4.0; tradução Taverna do Velho, CC BY 4.0), o PDF <em>O Acervo Mágico</em> de Liam Calasso, e as ferramentas ficha e árvore embutidas na íntegra.</p><p class="muted">Se algo sumir, use o backup. Se o navegador reclamar de espaço, exporte, limpe imagens grandes e importe de volta.</p></div>';
+}
+// ---------- eventos ----------
+document.addEventListener("click",e=>{
+ const d=e.target.closest(".dice");
+ if(d&&d.dataset.x&&!editMode){rollChip(d);return}
+ const cmd=e.target.closest("[data-cmd]");
+ if(cmd){handleCmd(cmd.dataset.cmd,cmd.dataset.val);return}
+ const el=e.target.closest("[data-act]");
+ if(!el)return;
+ const a=el.dataset.act,id=el.dataset.id;
+ if(a==="edit")startEdit();
+ else if(a==="done")endEdit();
+ else if(a==="revert")revertEdit();
+ else if(a==="print")window.print();
+ else if(a==="rename"){const p=cur();const t=prompt("Novo título da página:",p.t);if(t&&t.trim()){p.t=t.trim();p.u=p.u||Date.now();save();draw()}}
+ else if(a==="move")moveModal();
+ else if(a==="exp")exportPage(cur());
+ else if(a==="del"){const p=cur();if(!confirm('Excluir "'+p.t+'"? Páginas originais podem ser restauradas em Ajustes.'))return;S.pages=S.pages.filter(x=>x.id!==p.id);save();go("p","inicio");draw()}
+ else if(a==="newp")newpModal();
+ else if(a==="close")closeModal();
+ else if(a==="theme"){S.theme=S.theme==="auto"?"light":S.theme==="light"?"dark":"auto";applyTheme();save();draw();toast("Tema: "+(S.theme==="auto"?"automático":S.theme==="light"?"claro":"escuro"))}
+ else if(a==="settheme"){S.theme=el.dataset.v;applyTheme();save();draw()}
+ else if(a==="rollq"){const v=$("#rollq").value.trim();const r=rollExpr(v);r?toast(v+" → "+r.total+" ("+r.rolls.join("+")+(r.mod?(r.mod>0?" +"+r.mod:" −"+Math.abs(r.mod)):"")+")"):toast("Expressão inválida — ex.: 2d6+3")}
+ else if(a==="hbtab"){hbTab=el.dataset.k;hbEdit=null;draw()}
+ else if(a==="hbedit"){hbEdit=id;draw()}
+ else if(a==="hbcancel"){hbEdit=null;draw()}
+ else if(a==="hbdel"){const en=S.hb[hbTab].find(x=>x.id===id);if(en&&confirm('Excluir "'+en.nome+'" do compêndio?')){S.hb[hbTab]=S.hb[hbTab].filter(x=>x.id!==id);save();draw()}}
+ else if(a==="exp-hb")dl("carmesim-homebrew.json","application/json",JSON.stringify(S.hb,null,1));
+ else if(a==="imp-hb")$("#fileh").click();
+ else if(a==="exp-back")dl("carmesim-backup.json","application/json",JSON.stringify(S,null,1));
+ else if(a==="imp-back")$("#fileb").click();
+ else if(a==="restore"){
+  if(!confirm("Restaurar as páginas originais do compêndio? Suas edições nelas serão substituídas; suas páginas e o homebrew continuam."))return;
+  SEED.forEach(sp=>{const i=S.pages.findIndex(p=>p.id===sp.id);if(i>=0)S.pages[i]={id:sp.id,t:sp.t,c:sp.c,h:sp.h,u:0};else S.pages.push({id:sp.id,t:sp.t,c:sp.c,h:sp.h,u:0})});
+  save();draw();toast("Páginas originais restauradas ✓");
+ }
+ else if(a==="wipe"){
+  confWipe++;
+  if(confWipe===1){toast("Clique de novo para confirmar a exclusão de TUDO",1);return}
+  try{localStorage.removeItem(KEY)}catch(x){}
+  location.reload();
+ }
+ else if(a==="dl-ficha")dl("Ficha_D12_o_Carmesim.html","text/html",SRC("ficha"));
+ else if(a==="dl-arvore")dl("arvore_habilidades_carmesim.html","text/html",SRC("arvore"));
+ else if(a==="rl-ficha"||a==="rl-arvore"){const ifr=$("#ifr");if(ifr)ifr.srcdoc=SRC(a==="rl-ficha"?"ficha":"arvore")}
+});
+$("#file").addEventListener("change",e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ if(f.size>500000&&!confirm("Imagem grande ("+Math.round(f.size/1000)+" KB) pode estourar o limite de armazenamento do navegador. Continuar?"))return;
+ const r=new FileReader();r.onload=()=>{if(editMode)insertImg(r.result)};r.readAsDataURL(f);
+});
+$("#fileb").addEventListener("change",e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{try{
+  const d=JSON.parse(r.result);
+  if(!Array.isArray(d.pages)||!d.hb)throw 0;
+  if(!confirm("Importar backup substitui todo o conteúdo atual. Continuar?"))return;
+  S=d;if(!S.theme)S.theme="auto";
+  ["fei","rit","item","mon"].forEach(k=>{S.hb[k]=S.hb[k]||[]});
+  SEED.forEach(sp=>{if(!S.pages.some(p=>p.id===sp.id))S.pages.push({id:sp.id,t:sp.t,c:sp.c,h:sp.h,u:0})});
+  save();applyTheme();go("p","inicio");draw();toast("Backup importado ✓");
+ }catch(x){toast("Arquivo inválido — use um backup exportado por este site")}};
+ r.readAsText(f);
+});
+$("#fileh").addEventListener("change",e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{try{
+  const d=JSON.parse(r.result);let n=0;
+  ["fei","rit","item","mon"].forEach(k=>{
+   const L=Array.isArray(d[k])?d[k]:[];
+   L.forEach(en=>{
+    if(!en||!en.nome)return;
+    if(!en.id)en.id=uid();
+    const i=S.hb[k].findIndex(x=>x.nome===en.nome);
+    if(i>=0)S.hb[k][i]=en;else{S.hb[k].push(en);n++}
+   });
+  });
+  save();draw();toast("Homebrew importado: "+n+" entrada(s) nova(s)");
+ }catch(x){toast("Arquivo de homebrew inválido")}};
+ r.readAsText(f);
+});
+$("#q").addEventListener("input",drawNav);
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"){const q=norm(e.target.value.trim());if(q.length<2)return;const p=S.pages.find(x=>textOf(x).includes(q));if(p)go("p",p.id)}});
+$("#menu").onclick=()=>document.body.classList.toggle("navopen");
+document.body.addEventListener("click",e=>{if(document.body.classList.contains("navopen")&&!e.target.closest("#nav,#menu"))document.body.classList.remove("navopen")});
+addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&!$("#overlay").hidden)closeModal();
+ if(e.key==="/"&&!editMode&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$("#q").focus()}
+});
+// ---------- início ----------
+try{document.execCommand("defaultParagraphSeparator",false,"p")}catch(e){}
+try{document.execCommand("styleWithCSS",false,false)}catch(e){}
+load();applyTheme();route=parseHash();draw();
+</script></body></html>
+</script></body></html>
+</script><script type="module" src="sync.js"></script>
+</body></html>
