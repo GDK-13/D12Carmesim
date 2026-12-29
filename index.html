@@ -212,7 +212,7 @@ details{border-bottom:1px solid var(--line);padding:5px 0}summary{cursor:pointer
 <header><h1>D12: o Carmesim</h1></header><div id="topo"><div class="p mini" id="est"></div><div id="vit"><label>Dano sofrido<input id="dano" type="number" min="0" value="0"></label><label id="lsm">S. mágica gasta<input id="danom" type="number" min="0" value="0"></label><label>Mana gasta<input id="gasta" type="number" min="0" value="0"></label><label>Destino<input id="destino" type="number" min="0" value="3"></label></div><p id="alerta" role="status"></p><nav><button data-aba="0">Personagem</button><button data-aba="1">Perícias</button><button data-aba="2">Combate</button><button data-aba="3">Magia</button><button data-aba="4">Mochila</button></nav></div><div id="corpo">
 <section class="aba"><div class="g">
 <label>Nome<input id="nome"></label>
-<label>Raça<select id="raca"><option>Bruxo pleno</option><option>Meio-Bruxo</option><option>Dúplico pleno</option><option>Meio-Dúplico</option><option>Humano</option></select></label>
+<label>Herança<select id="raca"><option>Bruxo pleno</option><option>Meio-Bruxo</option><option>Dúplico pleno</option><option>Meio-Dúplico</option><option>Humano</option></select></label>
 <label id="lsup">Suporte<select id="sup"><option>Paladar</option><option>Olfato</option><option>Tato</option><option>Audição</option><option>Visão</option></select></label>
 <label>Dádiva<select id="dad"></select></label><label id="ldad2">Segunda dádiva (Humano)<select id="dad2"></select></label>
 <label id="lpar">Paradigma (nível 10)<select id="par"></select></label>
@@ -513,7 +513,7 @@ const SEED=[
 <tr><td>Humano</td><td>Uma à escolha</td><td>Intrépido</td><td>Contatos</td></tr>
 </tbody></table>
 `},
-{id:"sangue-bruxo",t:"Herança: Sangue-Bruxo",c:"herancas",h:`
+{id:"sangue-bruxo",t:"Herança: Sangue-Bruxo (pleno e Meio-Bruxo)",c:"herancas",h:`
 <ul>
 <li><strong>Tamanho e deslocamento:</strong> Médio ou Pequeno, 9 m.</li>
 <li><strong>Sentir o Oculto:</strong> proficiência em Arcanismo.</li>
@@ -571,7 +571,7 @@ const SEED=[
 <p><strong>Dano:</strong> necrótico, psíquico, radiante e energético atingem primeiro a saúde mágica; o resto passa para os PV.</p>
 <p><strong>Zerada:</strong> você não conjura e perde os traços de herança até recuperar ao menos 1 ponto.</p>
 <p><strong>Cura:</strong> no descanso curto, cada Dado de Vida recupera PV ou saúde mágica. O descanso longo recupera tudo. Uma cura pode ser dividida entre as duas.</p>`},
-{id:"duplico",t:"Herança: Dúplico",c:"herancas",h:`
+{id:"duplico",t:"Herança: Dúplico (pleno e Meio-Dúplico)",c:"herancas",h:`
 <ul>
 <li><strong>Tamanho e deslocamento:</strong> Médio ou Pequeno, 9 m. Visão no escuro de 18 m.</li>
 <li><strong>Imitador:</strong> proficiência em Enganação.</li>

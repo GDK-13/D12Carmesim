@@ -198,3 +198,48 @@ document.querySelector("main").insertBefore(el("div",{},el("div",{className:"bar
   box,card,uni,file),$("corpo"));
 aba(+(store("ficha-aba")??0));paint();
 })();
+
+// ---- visual: ficha de papel ----
+(()=>{
+const mk=(t,p={})=>Object.assign(document.createElement(t),p);
+document.head.append(mk("link",{rel:"stylesheet",href:"https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap"}));
+const escuro="--bg:#1d1917;--card:#28221e;--fg:#eadfcf;--soft:#b3a595;--line:#53463b;--red:#e08a7d;--grain:#ffffff05";
+document.head.append(mk("style",{textContent:`
+:root,:root[data-theme=light]{--bg:#e9dfcd;--card:#f8f2e4;--fg:#3b2f2a;--soft:#7a6a5d;--line:#cdbb9e;--red:#8e2f35;--grain:#6b4a2008}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){${escuro}}}
+:root[data-theme=dark]{${escuro}}
+body{font-family:"Nunito Sans",system-ui,sans-serif;background:var(--bg) repeating-linear-gradient(0deg,var(--grain) 0 1px,transparent 1px 4px)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600}
+h1.nome{font:700 clamp(2.4rem,9vw,3.4rem)/1 Caveat,cursive;color:var(--red);margin:16px 0 0}
+.quem{margin:0 0 12px;color:var(--soft);font-style:italic;font-family:Fraunces,Georgia,serif}
+.aba{background:var(--card);border:1px solid var(--line);border-radius:4px 16px 6px 14px;box-shadow:0 1px 0 var(--line),0 10px 26px #3b2f2a1f;padding:22px}
+h2{border:0;font-size:1.3rem;margin-top:28px}h2::after{content:"";display:block;width:64px;height:7px;border-bottom:2px solid var(--red);border-radius:50%;opacity:.6}
+label{font-weight:600;font-size:.82rem;color:var(--soft)}
+input:not([type=checkbox]),select,textarea{background:transparent;border:0;border-bottom:1.5px solid var(--line);border-radius:0;font:500 1.4rem/1.2 Caveat,cursive;color:var(--fg);padding:2px 4px}
+select{font:600 1rem "Nunito Sans",sans-serif;padding:6px 2px}select option{background:var(--card)}
+textarea{border:1.5px solid var(--line);border-radius:8px}input:focus{border-bottom-color:var(--red)}
+button{border-radius:14px 10px 15px 9px;border-color:var(--line);transition:transform .12s}button:hover{transform:translateY(-1px);border-color:var(--red)}
+#topo{background:var(--bg);border-bottom:0}nav{overflow-x:auto;scrollbar-width:none}nav button{flex:none;white-space:nowrap}
+#est.p{display:flex;flex-wrap:wrap;gap:4px 16px}
+#est div{background:none;border:0;border-radius:0;padding:0;flex-direction:row;gap:5px;align-items:baseline;font-size:12px;color:var(--soft)}
+#est b{font:700 1.45rem Caveat,cursive;color:var(--fg)}
+#est div:nth-child(-n+2){flex:1 1 calc(50% - 8px);flex-direction:column;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px 10px}
+#est div:nth-child(-n+2) b{font-size:2.2rem;line-height:1}
+#est div:nth-child(-n+2)::after{content:"";height:7px;border-radius:9px;background:linear-gradient(90deg,var(--cor) var(--f,100%),var(--line) 0)}
+#est div:first-child{--cor:var(--red)}#est div:nth-child(2){--cor:#4f6d8f}
+#attr,#salv{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+#attr div,#salv div{background:none;border:2px solid var(--line);border-radius:48% 52% 46% 54%/22% 24% 20% 22%;font-weight:700;color:var(--soft)}
+#attr b{font:700 2.4rem/1 Caveat,cursive;color:var(--red);order:-1}#salv b{font:700 1.8rem Caveat,cursive;color:var(--fg)}
+#attr input{width:60px;margin:auto;text-align:center!important}
+.sk label{font-size:.95rem;color:var(--fg);border-bottom:1px solid var(--line)}.sk b{font:700 1.3rem Caveat,cursive}
+#traços{border-left:3px solid var(--red);padding-left:12px;color:var(--soft);font-style:italic}`}));
+const h=document.querySelector("h1")||document.querySelector("main").insertBefore(mk("h1"),document.querySelector("main").firstChild);
+h.className="nome";const quem=mk("p",{className:"quem"});h.after(quem);
+function pintar(){
+  h.textContent=$("nome").value.trim()||"Sem nome ainda";
+  quem.textContent=`${$("raca").value} · ${$("cls").value} de nível ${$("nivel").value||1}`;
+  [...$("est").children].slice(0,2).forEach(d=>{const [v,m]=d.querySelector("b").textContent.split("/").map(x=>parseInt(x.replace("−","-")));
+    d.style.setProperty("--f",Math.max(0,Math.min(100,m?v/m*100:0))+"%")});
+}
+const antes=calc;calc=function(){antes();pintar()};pintar();
+})();
