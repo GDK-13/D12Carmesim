@@ -1,4 +1,4 @@
-// Melhorias da ficha: abas, rolagens, ajustes rápidos, criação guiada e item único
+// Melhorias da ficha: abas, rolagens, ajustes rápidos, e item único
 (()=>{
 const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
 const btn=(t,f,cls="")=>el("button",{type:"button",textContent:t,onclick:f,className:cls});
@@ -90,7 +90,7 @@ function regras(){
   }else{
     const a=doc("classes-a5e");
     const row=a&&[...a.b.querySelectorAll("tr,li")].find(e=>e.textContent.trim().startsWith(c));
-    sec.append(el("p",{textContent:row?(row.cells?[...row.cells].slice(1).map(x=>x.textContent).join(" · "):row.textContent):"Traços de nível: consulte a classe no A5E."}),link("Ver classes do A5E","classes-a5e"));
+    sec.append(el("p",{textContent:row?(row.cells?[...row.cells].slice(1).map(x=>x.textContent).join(" · "):row.textContent):"Ganhos por nível: consulte a classe no A5E."}),link("Ver classes do A5E","classes-a5e"));
   }
   sec.append(el("h3",{textContent:"Consultar"}),el("div",{className:"bar"},link("Feitiços","feiticos"),link("Rituais","rituais"),link("Afinidade","afinidade"),link("Equipamento","equipamento"),link("Regras gerais","regras")));
 }
@@ -104,82 +104,28 @@ function aba(i){abas.forEach((a,j)=>a.hidden=i>=0&&i!=j);tabs.forEach(b=>b.class
 const all=btn("Tudo",()=>aba(-1));nav.append(all);
 tabs.forEach(b=>b.onclick=()=>aba(+b.dataset.aba));
 
-// ---- item único ----
-const T=[["Forma",["Anel","Adaga","Lanterna","Máscara","Relicário","Luva","Espelho de bolso","Sino","Manto","Chave","Diário","Varinha"]],
-["Poder",["1×/descanso longo: recupere mana igual à proficiência","1×/descanso curto: +1d6 num teste","Reação, 1×/descanso longo: reduza um dano em 1d12 + nível","Emite luz carmesim e revela magia a 3 m","1×/dia: ataque causa +2d6","1×/dia: fique invisível até o fim do seu turno","Você sempre sabe onde o item está e pode chamá-lo à mão","1×/descanso longo: repita uma salvaguarda","Fala com você em sonho: 1×/sessão, uma pergunta ao mestre","+1 na CA enquanto estiver sem escudo","1×/dia: atravesse 9 m como sombra","1×/sessão: transforme uma falha em sucesso"]],
-["Preço",["Sangra 1d4 de vida ao ser ativado","Esfria tudo ao redor","Apaga uma lembrança pequena","Sussurra quando você tenta mentir","Atrai criaturas curiosas","Desvantagem em Furtividade após o uso","Só funciona se você contar um segredo","Deixa uma marca visível na pele","Você não pode se desfazer dele","Consome 1 de mana extra","Animais estranham você","Pesadelos: role 1d6 no descanso; com 1, sem benefícios"]],
-["Origem",["Herança de um parente desaparecido","Prêmio de uma aposta","Achado nas ruínas do Acervo","Forjado no seu primeiro ritual","Presente de um inimigo","Roubado de um colecionador","Deixado por um familiar morto","Comprado sem lembrar de quem","Surgiu no seu bolso","Promessa de um Dúplico","Relíquia da sua linhagem","Feito por você"]]];
-const uni=el("input",{type:"hidden",id:"unico",value:(()=>{try{return JSON.parse(store(K)||"{}").unico||""}catch(e){return""}})()});
-const card=el("div",{className:"card"}),forge=el("div");
-function paint(){
-  let it=null;try{it=JSON.parse(uni.value)}catch(e){}
+// ---- item único (cadastro, sem rolagem) ----
+let I=[];try{I=parent.ITEM||[]}catch(e){}
+const salvo=(()=>{try{return JSON.parse(store(K)||"{}")}catch(e){return{}}})();
+const uni=el("input",{type:"hidden",id:"unico",value:salvo.unico||""}),card=el("div",{className:"card"});
+function paint(){let it=null;try{it=JSON.parse(uni.value)}catch(e){}
   card.replaceChildren();
-  if(it)card.append(el("h3",{textContent:"✦ "+it.nome}),...T.map((t,i)=>el("p",{textContent:t[0]+": "+t[1][it.r[i]-1]+` (d12: ${it.r[i]})`})));
+  if(it)card.append(el("h3",{textContent:"✦ "+it.nome}),...I.map((t,i)=>el("p",{textContent:t[0]+": "+t[2][it.r[i]-1]})))}
+function cadastrar(box){
+  if(box.firstChild){box.replaceChildren();return}
+  if(!I.length){show("Abra a ficha pelo site para cadastrar o item");return}
+  let it=null;try{it=JSON.parse(uni.value)}catch(e){}
+  const sel=I.map(([n,_,l],i)=>{const s=el("select",{},...l.map((v,j)=>el("option",{value:j+1,textContent:(j+1)+". "+v})));if(it)s.value=it.r[i];return s});
+  const nome=el("input",{maxLength:40,value:it?.nome||""});
+  box.append(el("div",{className:"card"},...I.map((t,i)=>el("label",{},t[0],sel[i])),el("label",{},"Nome do item",nome),btn("Salvar item",()=>{
+    const novo={nome:nome.value.trim()||sel[0].selectedOptions[0].textContent.replace(/^\d+\. /,""),r:sel.map(s=>+s.value)};
+    const v=[...Array(14).keys()];let slot=v.find(i=>it&&$("i"+i).value==="✦ "+it.nome);slot??=v.find(i=>!$("i"+i).value);
+    if(slot!=null){$("i"+slot).value="✦ "+novo.nome;$("w"+slot).value=1}
+    uni.value=JSON.stringify(novo);sync();paint();box.replaceChildren();
+  },"pri")));
 }
-function forjar(box){
-  box.replaceChildren();
-  const r=[0,0,0,0],nome=el("input",{placeholder:"Dê um nome ao item",maxLength:40});let extra=1;
-  const rows=T.map((t,i)=>{
-    const out=el("span",{textContent:" —"}),b=btn("Rolar d12",()=>{
-      if(r[i]){if(!extra)return;extra=0}
-      r[i]=d(12);out.textContent=` ${r[i]}: ${t[1][r[i]-1]}`;
-      rows.forEach((x,j)=>{x.b.disabled=r[j]&&!extra;x.b.textContent=r[j]?"Rerrolar":"Rolar d12"});
-    });
-    return{b,p:el("p",{},el("b",{textContent:t[0]+" "}),b,out)};
-  });
-  box.append(el("small",{textContent:"Quatro rolagens e uma única rerrolagem. Cada personagem tem um item."}),...rows.map(x=>x.p),nome,
-    btn("Selar item",()=>{
-      if(r.includes(0)){show("Role os quatro dados primeiro");return}
-      const it={nome:nome.value.trim()||T[0][1][r[0]-1]+" sem nome",r};
-      uni.value=JSON.stringify(it);
-      const slot=[...Array(14).keys()].find(i=>!$("i"+i).value);
-      if(slot!=null){$("i"+slot).value="✦ "+it.nome;$("w"+slot).value=1}else show("Inventário cheio: o item fica só no cartão");
-      sync();paint();box.replaceChildren(card.cloneNode(true));
-    },"pri"));
-}
-
-// ---- criação guiada ----
-const dlg=el("dialog");document.body.append(dlg);
-const field=id=>{ // espelha um campo da ficha
-  const real=$(id),wrap=real.closest("label");if(wrap.hidden||real.disabled)return"";
-  const c=real.cloneNode(true);c.removeAttribute("id");c.value=real.value;
-  c.onchange=()=>{real.value=c.value;sync();step(at)};
-  return el("label",{},wrap.firstChild.textContent,c);
-};
-let at=0,pool=[];
-const fields=(...ids)=>ids.map(field);
-const steps=[
-  ["Quem é?",()=>fields("nome","idade","antec","idiomas")],
-  ["Origem",()=>[...fields("raca","sup","dad","dad2"),el("p",{textContent:$("traços").textContent})]],
-  ["Classe",()=>[...fields("cls","subc","animal","nivel"),el("p",{textContent:"Traço: "+KL[$("cls").selectedIndex][6]})]],
-  ["Atributos",()=>{
-    const use=v=>{pool=v.sort((a,b)=>b-a);
-      const k=KL[$("cls").selectedIndex],ordem=[...new Set([k[3],...k[4],2,1,4,3,0,5])].filter(i=>i>=0&&i<6);
-      ordem.forEach((a,j)=>$("a"+a).value=pool[j]);sync();step(at)};
-    return[el("p",{textContent:"Escolha o método; os valores são distribuídos para a sua classe e você pode trocar."}),
-      btn("Conjunto padrão",()=>use([15,14,13,12,10,8])),
-      btn("Rolar 4d6 (descarta o menor)",()=>use(A.map(()=>{const x=[d(6),d(6),d(6),d(6)].sort();return x[1]+x[2]+x[3]}))),
-      el("div",{className:"g"},...A.map((a,i)=>{const c=el("input",{type:"number",value:$("a"+i).value});c.onchange=()=>{$("a"+i).value=c.value;sync()};return el("label",{},a,c)}))];
-  }],
-  ["Perícias",()=>[el("p",{textContent:"Marque as que sua classe e antecedente dão."}),el("div",{className:"sk"},...P.map((p,i)=>{
-    const c=el("input",{type:"checkbox",checked:$("p"+i).checked,disabled:$("p"+i).disabled});c.onchange=()=>{$("p"+i).checked=c.checked;sync()};return el("label",{},c,p[0])}))]],
-  ["Aspectos",()=>[0,1,2].map(i=>field("s"+i))],
-  ["Item único",()=>{if(uni.value){paint();return[card.cloneNode(true)]}forjar(forge);return[forge]}],
-  ["Pronto!",()=>{paint();return[el("p",{textContent:`${$("nome").value||"Sem nome"}, ${$("raca").value}, ${$("cls").value} de nível ${$("nivel").value}.`}),card.cloneNode(true),el("p",{textContent:"Agora escolha feitiços e equipamento nas abas da ficha."})]}]
-];
-function step(i){
-  at=i;const [titulo,body]=steps[i];
-  dlg.replaceChildren(el("small",{textContent:`Passo ${i+1} de ${steps.length}`}),el("h2",{textContent:titulo}),...body(),
-    el("div",{className:"bar"},btn("Cancelar",()=>{keep(K,store(K+"-anterior")||"{}");location.reload()}),
-      i?btn("Voltar",()=>step(i-1)):"",btn(i<steps.length-1?"Próximo":"Concluir",()=>{if(i<steps.length-1)step(i+1);else{dlg.close();aba(0)}},"pri")));
-}
-dlg.oncancel=e=>e.preventDefault();
-function novo(){
-  if(!confirm("Criar um personagem novo? A ficha atual fica guardada em “Restaurar anterior”."))return;
-  salvar();keep(K+"-anterior",store(K)||"{}");
-  F().forEach(e=>{if(!e.id)return;if(e.type=="checkbox")e.checked=e.defaultChecked;else if(e.tagName=="SELECT"){const o=[...e.options].findIndex(o=>o.defaultSelected);e.selectedIndex=Math.max(0,o)}else e.value=e.defaultValue});
-  uni.value="";sync();paint();try{frameElement?.scrollIntoView()}catch(e){}dlg.showModal();step(0);
-}
+// feitiços escolhidos na página de criação
+if(salvo.criarFei){document.querySelectorAll("#lf label").forEach(l=>{if(salvo.criarFei.some(n=>l.textContent.trim().startsWith(n+" ")))l.querySelector("input").checked=true});sync()}
 
 // ---- barra de ações, exportar e importar ----
 const file=el("input",{type:"file",accept:".json",hidden:true,onchange:async e=>{
@@ -190,8 +136,8 @@ const file=el("input",{type:"file",accept:".json",hidden:true,onchange:async e=>
 file.addEventListener("input",e=>e.stopPropagation());
 const box=el("div");
 document.querySelector("main").insertBefore(el("div",{},el("div",{className:"bar"},
-  btn("✦ Criar personagem",novo,"pri"),
-  btn("Item único",()=>{if(uni.value){show("Este personagem já tem um item único");aba(-1);card.scrollIntoView()}else forjar(box)}),
+  btn("✦ Criar personagem",()=>{try{salvar();parent.go("t","criar")}catch(e){show("Abra a ficha pelo site")}},"pri"),
+  btn("Item único",()=>cadastrar(box)),
   btn("Exportar",()=>{salvar();const a=el("a",{href:URL.createObjectURL(new Blob([store(K)],{type:"application/json"})),download:($("nome").value||"ficha")+".json"});a.click()}),
   btn("Importar",()=>file.click()),
   btn("Restaurar anterior",()=>{const o=store(K+"-anterior");if(!o){show("Não há ficha anterior");return}salvar();keep(K+"-anterior",store(K));keep(K,o);location.reload()})),

@@ -1,0 +1,76 @@
+// Páginas próprias: criação de personagem passo a passo e item único
+(()=>{
+window.ITEM=[["Forma","O que o objeto é.",["Anel","Adaga","Lanterna","Máscara","Relicário","Luva","Espelho de bolso","Sino","Manto","Chave","Diário","Varinha"]],
+["Poder","O que ele faz por você.",["1×/descanso longo: recupere mana igual à proficiência","1×/descanso curto: +1d6 num teste","Reação, 1×/descanso longo: reduza um dano em 1d12 + nível","Emite luz carmesim e revela magia a 3 m","1×/dia: um ataque causa +2d6","1×/dia: fique invisível até o fim do seu turno","Você sempre sabe onde ele está e pode chamá-lo à mão","1×/descanso longo: repita uma salvaguarda","1×/sessão: ele responde em sonho a uma pergunta ao Narrador","+1 na CA enquanto estiver sem escudo","1×/dia: atravesse 9 m como sombra","1×/sessão: transforme uma falha em sucesso"]],
+["Preço","O que ele cobra.",["Sangra 1d4 de vida ao ser ativado","Esfria tudo ao redor","Apaga uma lembrança pequena","Sussurra quando você tenta mentir","Atrai criaturas curiosas","Desvantagem em Furtividade após o uso","Só funciona se você contar um segredo","Deixa uma marca visível na pele","Você não consegue se desfazer dele","Consome 1 de mana extra","Animais estranham você","Pesadelos após cada uso"]],
+["Origem","Como chegou até você.",["Herança de um parente desaparecido","Prêmio de uma aposta","Achado nas ruínas do Acervo","Forjado no seu primeiro ritual","Presente de um inimigo","Roubado de um colecionador","Deixado por um familiar morto","Comprado sem lembrar de quem","Surgiu no seu bolso","Promessa de um Dúplico","Relíquia da sua linhagem","Feito por você"]]];
+const K="ficha-d12",ler=()=>{try{return JSON.parse(localStorage.getItem(K)||"{}")}catch(e){return{}}};
+const gravar=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){toast("Este navegador não deixou salvar",1)}};
+const corpo=id=>new DOMParser().parseFromString(S.pages.find(p=>p.id===id)?.h||"","text/html").body;
+const linhas=t=>[...t.rows].slice(1).map(r=>[...r.cells].map(c=>c.textContent.trim()));
+const tabela=(id,cab)=>{const t=[...corpo(id).querySelectorAll("table")].find(t=>t.rows[0]?.textContent.includes(cab));return t?linhas(t):[]};
+const fonte=n=>{try{return Function("return "+document.getElementById("src-ficha").textContent.match(new RegExp("const "+n+"=(\\[[\\s\\S]*?\\]);"))[1])()}catch(e){return[]}};
+const W={raca:"Bruxo pleno",sup:"Paladar",cls:"Bardo",nivel:"3"};let passo=0;
+
+const campo=(k,rot,dica="",area)=>`<label class="cp"><b>${rot}</b>${dica?`<small>${dica}</small>`:""}${area?`<textarea data-k="${k}" rows="4">${esc(W[k]||"")}</textarea>`:`<input data-k="${k}" value="${esc(W[k]||"")}">`}</label>`;
+const opc=(k,v,txt="",off)=>`<label class="op"><input type="radio" name="${k}" data-k="${k}" value="${esc(v)}"${W[k]===v?" checked":""}${off?" disabled":""}><span><b>${esc(v)}</b><small>${esc(off||txt)}</small></span></label>`;
+const marca=(k,rot,txt="",fixo)=>`<label class="op"><input type="checkbox" data-k="${k}"${W[k]||fixo?" checked":""}${fixo?" disabled":""}><span><b>${esc(rot)}</b><small>${esc(txt)}</small></span></label>`;
+const hum=()=>W.raca==="Humano",bruxo=()=>W.raca.includes("Bruxo"),pag=()=>hum()?"humano":bruxo()?"sangue-bruxo":"duplico";
+
+const HER={"Bruxo pleno":"Sangue mágico puro. Conjura, tem +1 de mana e saúde mágica, mas menos pontos de vida.","Meio-Bruxo":"Conjura e ganha uma perícia e uma ferramenta extras. Saúde mágica menor e perde menos vida.","Dúplico pleno":"Copia aparência e voz por 8 horas. Magia pode revelá-lo e não pode ser amaldiçoado.","Meio-Dúplico":"Cópia de 1 hora, mas resiste melhor a ser enfeitiçado e não tem a fraqueza.",Humano:"Sem feitiços. Duas dádivas, cinco façanhas e uma perícia extra."};
+const CLS={Adepto:"Luta desarmada, velocidade e disciplina.",Arauto:"Cavaleiro de juramento: linha de frente que apoia o grupo.",Bardo:"Artista que inspira, conversa e conjura.",Clérigo:"Curandeiro e protetor movido por fé.",Druida:"Magia da natureza e formas animais.",Furioso:"Muita vida, entra em fúria e bate forte.",Guerreiro:"Especialista em armas e armaduras.",Ladino:"Furtivo, preciso e cheio de perícias.",Marechal:"Líder que comanda e fortalece aliados.",Patrulheiro:"Rastreador e explorador.",Arcanista:"O conjurador de sangue bruxo, com o maior repertório.","Artífice":"Prende magia em objetos e talismãs.",Alquimista:"Poções, venenos e remédios.",Licantropo:"Maldição: transforma-se em fera, com risco de perder o controle.",Vampiro:"Maldição: alimenta-se de sangue e sofre ao sol."};
+const SUB={"Artífice":["Talismãs","Engenhos","Relíquias"],Alquimista:["Curandeiro","Envenenador","Transmutador"],Arcanista:["Grimório","Herança","Pacto"],Licantropo:["Predadores","Robustos","Alados","Velozes","Pequenos","Escamados","Aquáticos"],Vampiro:["Sedutor","Caçador","Hemomante"]};
+const AT=[["FOR","Força: erguer, empurrar, golpear."],["DES","Destreza: agilidade, mira, furtividade."],["CON","Constituição: vida, fôlego e carga."],["INT","Inteligência: estudo e memória."],["SAB","Sabedoria: percepção e força de vontade."],["CAR","Carisma: presença e persuasão."]];
+
+const PASSOS=[
+["Conceito e aspectos","Antes dos números, decida quem é essa pessoa. Aspectos são frases que podem ajudar (gaste 1 Ponto de Destino) ou complicar sua vida (você ganha 1).",()=>campo("nome","Nome")+campo("idade","Idade")+campo("idiomas","Idiomas","Comum e mais um.")+campo("s0","Conceito","Quem é, numa frase. Ex.: Cantora de bar que ouve o que não devia.")+campo("s1","Dificuldade","O que sempre te mete em problema.")+campo("s2","Relacionamento","Alguém importante. Ex.: Devo um favor ao meu irmão.")+campo("s3","Aspecto livre")+campo("s4","Outro aspecto livre")],
+["Herança","É o seu sangue: define magia, traços e cultura.",()=>Object.entries(HER).map(([v,t])=>opc("raca",v,t)).join("")],
+["Suporte","É o sentido por onde a magia flui. Feitiços do seu suporte são mais fáceis; os distantes custam mais mana.",()=>hum()?"<p>Humanos não conjuram. Pode avançar.</p>":tabela("sangue-bruxo","Benefício").map(([v,t])=>opc("sup",v,bruxo()?t:"Feitiços e rituais de "+v+" ficam mais fáceis.")).join("")],
+["Dádiva","Um talento de nascença. "+"O paradigma, mais forte, só vem no nível 10.",()=>{const ul=[...corpo(pag()).querySelectorAll("ul")].find(u=>/D[áa]divas/.test(u.previousElementSibling?.textContent||""));const l=[...(ul?.children||[])].map(li=>li.textContent.split(/:(.*)/s));
+  return l.map(([v,t])=>opc("dad",v.trim(),t?.trim())).join("")+(hum()?"<h3>Segunda dádiva (só Humanos)</h3>"+l.map(([v,t])=>opc("dad2",v.trim(),t?.trim(),W.dad===v.trim()&&"Já escolhida")).join(""):"")}],
+["Passado e destino","O antecedente é o que você fazia antes (dá atributos e perícias, pelo A5E). O destino é o que você busca.",()=>campo("antec","Antecedente","Ex.: artista, criminoso, estudioso.")+campo("dest","Destino","Ex.: vingança, glória, conhecimento.")],
+["Classe","É o que você faz. Define vida, salvaguardas, mana e habilidades.",()=>{const tr=Object.fromEntries(tabela("classes-a5e","Traço D12").map(r=>[r[0],r[3]]));
+  return Object.entries(CLS).map(([v,t])=>opc("cls",v,t+(tr[v]?" Traço D12: "+tr[v]+".":""),v==="Arcanista"&&!bruxo()?"Só para Bruxos e Meio-Bruxos":/Licantropo|Vampiro/.test(v)&&W.raca==="Dúplico pleno"?"Vedada ao Dúplico pleno":hum()&&/Arauto|Bardo|Clérigo|Druida|Patrulheiro/.test(v)&&"Classe conjuradora: Humanos não usam")).join("")}],
+["Grupo e nível","Algumas classes têm um caminho próprio. O nível inicial sugerido é 3.",()=>(SUB[W.cls]||[]).map(v=>opc("subc",v,"")).join("")+(W.cls==="Licantropo"?campo("animal","Animal","Escolha um dentro do grupo."):"")+campo("nivel","Nível","De 1 a 20.")],
+["Atributos","Distribua 15, 14, 13, 12, 10 e 8, um em cada, e some os bônus do antecedente (+1 em dois). Se a mesa preferir dados, role na mesa e digite os totais.",()=>AT.map(([a,t],i)=>campo("a"+i,a,t)).join("")],
+["Perícias","Marque as da herança, da classe e do antecedente. Proficiência soma ao teste.",()=>{const auto=bruxo()?1:hum()?4:5;return fonte("P").map((p,i)=>marca("p"+i,p[0],p[1]>=0?AT[p[1]][0]:"sem atributo",i===auto)).join("")}],
+["Façanhas","Truques pessoais: +1d4 num uso bem específico de uma perícia. São 3 de graça (5 para Humanos). Uma por linha; extras reduzem sua recarga.",()=>campo("fac","Suas façanhas","Ex.: Ouvido de bar: Percepção para pegar conversas no barulho.",1)],
+["Feitiços",`Bruxos têm 2 grátis e Dúplicos 1, até o 1º círculo. Cada extra tira 1 de recarga. Truques não gastam mana no seu suporte.`,()=>hum()?"<p>Humanos não usam feitiços. Pode avançar.</p>":[...corpo("feiticos").querySelectorAll("table")].map(t=>{const s=t.previousElementSibling?.textContent.trim()||"";return `<h3>${esc(s)}${s===W.sup?" (seu suporte)":""}</h3>`+linhas(t).filter(r=>/Truque|^1$/.test(r[1])).map(r=>marca("fx:"+r[0],r[0],(r[1]==="1"?"1º círculo. ":"Truque. ")+r[2])).join("")}).join("")],
+["Equipamento","Anote o que vem da classe e do antecedente, ou gaste o ouro inicial. Cada item pesa 0, 1 ou 2.",()=>{const o=tabela("equipamento","Ouro").find(r=>r[0]===W.cls);return `<p>Ouro inicial de ${esc(W.cls)}: <b>${esc(o?.[1]||"veja o Equipamento")}</b></p>`+campo("eq","Itens","Um por linha, até 14.",1)+campo("m_po","Ouro que sobrou")}],
+["Pronto","Confira e crie a ficha. Depois você pode cadastrar o item único.",()=>`<p><b>${esc(W.nome||"Sem nome")}</b>: ${esc(W.raca)}, ${esc(W.cls)} de nível ${esc(W.nivel)}.</p><button class="btn solid" data-x="fim">Criar a ficha</button>`]];
+
+function terminar(){
+  const o={},fei=[];for(const [k,v] of Object.entries(W)){if(k.startsWith("fx:")){if(v&&!hum())fei.push(k.slice(3))}else if(k!=="eq")o[k]=v}
+  if(!SUB[o.cls]?.includes(o.subc))delete o.subc;
+  (W.eq||"").split("\n").filter(Boolean).slice(0,14).forEach((t,i)=>{o["i"+i]=t;o["w"+i]="1"});
+  o.criarFei=fei;
+  try{const a=localStorage.getItem(K);if(a)localStorage.setItem(K+"-anterior",a)}catch(e){}
+  gravar(o);passo=0;go("t","ficha");
+}
+function criar(box){
+  const [t,exp,fn]=PASSOS[passo];
+  box.innerHTML=`<div class="thead"><h1 class="pageT">${t}</h1><p>Passo ${passo+1} de ${PASSOS.length}</p></div><progress max="${PASSOS.length}" value="${passo+1}"></progress><p class="exp">${exp}</p>${fn()}<p class="nv">${passo?'<button class="btn ghost" data-x="-1">← Voltar</button>':""}${passo<PASSOS.length-1?'<button class="btn solid" data-x="1">Próximo →</button>':""}</p>`;
+}
+function item(box){
+  let it=null;try{it=JSON.parse(ler().unico)}catch(e){}
+  box.innerHTML=`<div class="thead"><h1 class="pageT">Item único</h1></div><p class="exp">Cada personagem tem um. Role 1d12 <b>na mesa</b> para cada parte (ou combine com o Narrador) e marque o resultado.</p>`+
+  ITEM.map(([n,d,l],i)=>`<label class="cp"><b>${n}</b><small>${d}</small><select id="it${i}">${l.map((v,j)=>`<option value="${j+1}"${it?.r[i]===j+1?" selected":""}>${j+1}. ${v}</option>`).join("")}</select></label>`).join("")+
+  `<label class="cp"><b>Nome do item</b><input id="itn" value="${esc(it?.nome||"")}" maxlength="40"></label><p class="nv"><button class="btn solid" data-x="item">Adicionar à ficha</button></p>`;
+}
+function salvarItem(){
+  const f=ler(),r=ITEM.map((_,i)=>+$("#it"+i).value),nome=$("#itn").value.trim()||ITEM[0][2][r[0]-1]+" sem nome";
+  let antigo="";try{antigo="✦ "+JSON.parse(f.unico).nome}catch(e){}
+  const n=[...Array(14).keys()];let s=n.find(i=>antigo&&f["i"+i]===antigo);s??=n.find(i=>!f["i"+i]);
+  if(s!=null){f["i"+s]="✦ "+nome;f["w"+s]="1"}
+  f.unico=JSON.stringify({nome,r});gravar(f);go("t","ficha");
+}
+function render(){const box=$("#extra");if(!box||route.v!=="t")return;route.id==="criar"?criar(box):route.id==="item"&&item(box)}
+document.addEventListener("input",e=>{const k=e.target.dataset?.k;if(!k||!e.target.closest("#extra"))return;W[k]=e.target.type==="checkbox"?e.target.checked:e.target.value});
+document.addEventListener("change",e=>{if(e.target.type==="radio"&&e.target.closest("#extra")){const y=scrollY;render();scrollTo(0,y)}});
+document.addEventListener("click",e=>{const x=e.target.closest?.("#extra [data-x]")?.dataset.x;if(!x)return;
+  if(x==="fim")terminar();else if(x==="item")salvarItem();else{passo+=+x;render();scrollTo(0,0)}});
+document.head.insertAdjacentHTML("beforeend",`<style>#extra{max-width:760px;margin:auto}#extra progress{width:100%;accent-color:var(--red)}.exp{font-size:1.1em}.cp,.op{display:block;margin:10px 0}.cp small,.op small{display:block;opacity:.75}.cp input,.cp select,.cp textarea{width:100%;font:inherit;padding:8px;background:var(--card);color:var(--ink);border:1px solid var(--line)}.op{display:flex;gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}.op:has(:checked){border-color:var(--red);box-shadow:0 0 0 1px var(--red)}.op:has(:disabled){opacity:.6}.nv{display:flex;gap:10px;justify-content:space-between}</style>`);
+TOOLS.push(["criar","Criar personagem"],["item","Item único"]);
+const base=draw;draw=function(){base();render()};
+drawNav();render();
+})();
