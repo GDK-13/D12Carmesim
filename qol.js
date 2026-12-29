@@ -177,7 +177,7 @@ insertImg=function(src){voltar();imagem(src)};
 
 // ---- link para outra página do site ----
 function janelaLink(){
-  modal('<h3>Inserir link</h3><form id="lnf"><label>Página do site<select name="pg"><option value="">— nenhuma, usar endereço —</option>'+S.pages.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.t)+"</option>").join("")+'</select></label><label>Ou endereço<input name="url" placeholder="https://"></label><div class="actions"><button type="button" class="btn ghost" data-act="close">Cancelar</button><button class="btn solid" type="submit">Inserir</button></div></form>');
+  modal('<h3>Inserir link</h3><form id="lnf"><label>Página do site<select name="pg"><option value="">Nenhuma, usar endereço</option>'+S.pages.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.t)+"</option>").join("")+'</select></label><label>Ou endereço<input name="url" placeholder="https://"></label><div class="actions"><button type="button" class="btn ghost" data-act="close">Cancelar</button><button class="btn solid" type="submit">Inserir</button></div></form>');
 }
 addEventListener("submit",e=>{
   const f=e.target;if(f.id!=="lnf")return;
