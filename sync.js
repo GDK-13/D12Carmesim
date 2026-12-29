@@ -74,8 +74,14 @@ function receive(snap){
     else{const p={id:d.id,t:d.t,c:d.c,h:d.h,u:d.u};if(i>=0)S.pages[i]=p;else S.pages.push(p)}
     known.set(id,s);changed=true;
   }
+  if(first){ // páginas do compêndio nunca editadas acompanham o seed desta versão
+    for(const sp of SEED){
+      const q=S.pages.find(p=>p.id===sp.id);
+      if(q&&!q.u&&(q.t!==sp.t||q.c!==sp.c||q.h!==sp.h)){q.t=sp.t;q.c=sp.c;q.h=sp.h;changed=true}
+    }
+  }
   ready=true;gate.hidden=true;gate.style.display="none";
-  if(copied)save();
+  if(copied||first)save();
   if(first){document.querySelector("#wrap").inert=false;status()}
   if(changed||first){TXT={};localSave();
     const oficina=route.v==="t"&&route.id==="oficina"&&!document.activeElement?.closest("#hbf,#busca");

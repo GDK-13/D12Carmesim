@@ -67,6 +67,8 @@ article table{border-collapse:collapse;width:100%;font-size:.93em}
 article th{background:var(--ink);color:var(--bg);font-variant:small-caps;letter-spacing:.04em;font-weight:700}
 article th,article td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
 article tbody tr:nth-child(even){background:var(--soft)}
+article table.rol th:first-child,article table.rol td:first-child{width:1%;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+article table.rol td:first-child{color:var(--dim)}
 .todo{border:1px dashed var(--line);border-radius:9px;padding:10px 14px;color:var(--dim);font-style:italic;background:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:16px 0}
 .tile{display:block;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:10px 12px;font-weight:700;color:var(--ink)!important;text-decoration:none;font-size:.95em}
@@ -716,201 +718,210 @@ const SEED=[
 </ul>
 <p><strong>Escapatória:</strong> gaste 1 Ponto de Destino para cancelar o resultado — você apenas erra ou falha normalmente. <strong>Teto de dano:</strong> nada nestas tabelas reduz PV máximos, destrói itens mágicos ou deixa sequela permanente; no máximo, equivale a uma consequência Suave.</p>
 <h2>Falha crítica em feitiços — 1d20</h2>
-<thead><tr><th>1d20</th><th>Feitiço dá errado</th></tr></thead>
+<table class="rol">
+<thead><tr><th>Número</th><th>Desastre</th><th>Efeito</th></tr></thead>
 <tbody>
-<tr><td>1</td><td><strong>Derramamento:</strong> o feitiço falha e você perde 1 de mana extra (sem mana, sofra 1d6 psíquico).</td></tr>
-<tr><td>2</td><td><strong>Sai torto:</strong> o Narrador muda um detalhe do efeito — alvo, direção ou aparência.</td></tr>
-<tr><td>3</td><td><strong>Estrondo:</strong> todas as criaturas num raio de 18 m sabem exatamente onde você está.</td></tr>
-<tr><td>4</td><td><strong>Enxofre:</strong> um cheiro sulfuroso fica no local por 1 hora; qualquer Bruxo que passe percebe.</td></tr>
-<tr><td>5</td><td><strong>Sangue no nariz:</strong> 1 de saúde mágica (Bruxos) ou 1d4 PV.</td></tr>
-<tr><td>6</td><td><strong>Reflexo do suporte:</strong> o truque do seu suporte dispara sozinho no pior alvo possível (Faísca, Recado, Empurrão, Perfume ou Temperar).</td></tr>
-<tr><td>7</td><td><strong>Foco escorrega:</strong> a varinha cai; ação para apanhar (ou tirar da lama).</td></tr>
-<tr><td>8</td><td><strong>Vaza:</strong> o efeito atinge todas as criaturas no espaço, aliados incluídos.</td></tr>
-<tr><td>9</td><td><strong>Rebote:</strong> você sofre metade do efeito do próprio feitiço.</td></tr>
-<tr><td>10</td><td><strong>Nó de mana:</strong> você não conjura até o fim do seu próximo turno.</td></tr>
-<tr><td>11</td><td><strong>Leitura fraca:</strong> o alvo tem vantagem na salvaguarda contra o seu próximo feitiço.</td></tr>
-<tr><td>12</td><td><strong>Estalo:</strong> 1d6 psíquico em você e em criaturas adjacentes; objetos leves voam.</td></tr>
-<tr><td>13</td><td><strong>Demora:</strong> o efeito só acontece no fim do seu próximo turno, no mesmo alvo.</td></tr>
-<tr><td>14</td><td><strong>Sinal:</strong> seus olhos brilham ou uma runa acende na pele por 1 hora: desvantagem para passar por Humano.</td></tr>
-<tr><td>15</td><td><strong>Visto:</strong> alguém observava (Dúplico, familiar, espião da Mão Carmesim); o Narrador ganha um informante.</td></tr>
-<tr><td>16</td><td><strong>Troca:</strong> o feitiço atinge a criatura ou objeto mais próximo do alvo.</td></tr>
-<tr><td>17</td><td><strong>Eco:</strong> você conjura o mesmo feitiço de novo no próximo turno, sem custo, no mesmo alvo. Pode ser ótimo… ou não.</td></tr>
-<tr><td>18</td><td><strong>Energia torta:</strong> recupere 1 de mana e sofra 1d6 psíquico.</td></tr>
-<tr><td>19</td><td><strong>Aviso:</strong> algo do outro lado percebe: uma complicação sobrenatural menor entra na cena.</td></tr>
-<tr><td>20</td><td><strong>Ruído na trama:</strong> nada acontece — mas role 1d6: com 1, a próxima conjuração que falhar hoje usa esta tabela de novo.</td></tr>
-</tbody></table>
+<tr><td>1</td><td><strong>Derramamento</strong></td><td>O feitiço falha e você perde 1 de mana extra. Sem mana, sofra 1d6 de dano psíquico.</td></tr>
+<tr><td>2</td><td><strong>Sai torto</strong></td><td>O Narrador muda um detalhe do efeito: alvo, direção ou aparência.</td></tr>
+<tr><td>3</td><td><strong>Estrondo</strong></td><td>Todas as criaturas num raio de 18 m sabem exatamente onde você está.</td></tr>
+<tr><td>4</td><td><strong>Enxofre</strong></td><td>Um cheiro sulfuroso fica no local por 1 hora. Qualquer Bruxo que passe percebe.</td></tr>
+<tr><td>5</td><td><strong>Sangramento nasal</strong></td><td>Perca 1 de saúde mágica (Bruxos) ou 1d4 PV.</td></tr>
+<tr><td>6</td><td><strong>Ai que susto!</strong></td><td>O truque do seu suporte dispara sozinho no pior alvo possível.</td></tr>
+<tr><td>7</td><td><strong>Mão suada</strong></td><td>A varinha cai! Gaste uma ação para apanhá-la (ou tirá-la da lama).</td></tr>
+<tr><td>8</td><td><strong>Perdão, foi a mana.</strong></td><td>O efeito atinge todas as criaturas no espaço, aliados incluídos.</td></tr>
+<tr><td>9</td><td><strong>Rebote</strong></td><td>Você sofre metade do efeito do próprio feitiço.</td></tr>
+<tr><td>10</td><td><strong>Veia entupida</strong></td><td>Você não pode conjurar até o fim do seu próximo turno.</td></tr>
+<tr><td>11</td><td><strong>Previsível</strong></td><td>O alvo tem vantagem na salvaguarda contra o seu próximo feitiço.</td></tr>
+<tr><td>12</td><td><strong>Vai explodir!</strong></td><td>Você e as criaturas adjacentes sofrem 1d6 de dano psíquico, objetos leves voam.</td></tr>
+<tr><td>13</td><td><strong>Demora</strong></td><td>O efeito só acontece no fim do seu próximo turno, no mesmo alvo.</td></tr>
+<tr><td>14</td><td><strong>Marcado</strong></td><td>Seus olhos brilham ou uma runa acende na pele por 1 hora. Você tem desvantagem para passar por Mundano.</td></tr>
+<tr><td>15</td><td><strong>Eles tão di olho em nóis</strong></td><td>Alguém estava observando (Dúplico, familiar, espião da Mão Carmesim); o Narrador ganha um informante.</td></tr>
+<tr><td>16</td><td><strong>Míope</strong></td><td>O feitiço atinge a criatura ou objeto mais próximo do alvo.</td></tr>
+<tr><td>17</td><td><strong>Eco</strong></td><td>Você conjura o mesmo feitiço novamente no próximo turno, paga o custo, no mesmo alvo.</td></tr>
+<tr><td>18</td><td><strong>Choquita</strong></td><td>Recupere 1 de mana e sofra 1d6 de dano psíquico.</td></tr>
+<tr><td>19</td><td><strong>Avise!</strong></td><td>Algo do outro lado percebe sua presença; uma complicação sobrenatural menor entra na cena.</td></tr>
+<tr><td>20</td><td><strong>Jogo de sorte</strong></td><td>Nada acontece, mas role 1d6. Com resultado 1, a próxima conjuração que falhar hoje usa esta tabela novamente.</td></tr>
+</tbody>
+</table>
 <h2>Falha crítica em combate — 1d20</h2>
-<thead><tr><th>1d20</th><th>Golpe dá errado</th></tr></thead>
+<table class="rol">
+<thead><tr><th>Número</th><th>Desastre</th><th>Efeito</th></tr></thead>
 <tbody>
-<tr><td>1</td><td><strong>A arma voa:</strong> cai a 1d6 m em direção aleatória.</td></tr>
-<tr><td>2</td><td><strong>Escorregou:</strong> você cai no chão (derrubado).</td></tr>
-<tr><td>3</td><td><strong>Bola fora:</strong> acerta um aliado adjacente ao alvo: dano da arma.</td></tr>
-<tr><td>4</td><td><strong>Autossabotagem:</strong> você sofre o dano do próprio ataque.</td></tr>
-<tr><td>5</td><td><strong>Armadura folgada:</strong> −1 de CA até gastar 1 ação ajustando.</td></tr>
-<tr><td>6</td><td><strong>Lâmina danificada:</strong> −1 de dano até um conserto na forja.</td></tr>
-<tr><td>7</td><td><strong>Aberto:</strong> ataques contra você têm vantagem até o seu próximo turno.</td></tr>
-<tr><td>8</td><td><strong>Passo errado:</strong> você provoca um ataque de oportunidade do inimigo mais próximo.</td></tr>
-<tr><td>9</td><td><strong>Recarregar:</strong> a munição acabou; ação para repor.</td></tr>
-<tr><td>10</td><td><strong>Grito:</strong> desvantagem em Furtividade por 1 minuto; sua posição é delatada.</td></tr>
-<tr><td>11</td><td><strong>Inércia:</strong> você avança 4,5 m em linha reta. Cuidado com bordas.</td></tr>
-<tr><td>12</td><td><strong>Cinto aberto:</strong> um item comum cai e quebra (o Narrador escolhe).</td></tr>
-<tr><td>13</td><td><strong>Atordoado:</strong> sem ação bônus no próximo turno.</td></tr>
-<tr><td>14</td><td><strong>Lido:</strong> o inimigo ganha vantagem no próximo ataque contra você.</td></tr>
-<tr><td>15</td><td><strong>Ajuda acidental:</strong> a guarda aberta do alvo dá +1d4 ao próximo ataque de um aliado contra ele.</td></tr>
-<tr><td>16</td><td><strong>Queda cena:</strong> 1d4 de dano e o cenário quebra (mesa, vaso, vela).</td></tr>
-<tr><td>17</td><td><strong>Preso:</strong> a arma fica engalhada; ação e For CD 12 para soltar.</td></tr>
-<tr><td>18</td><td><strong>Pó nos olhos:</strong> desvantagem no seu próximo ataque.</td></tr>
-<tr><td>19</td><td><strong>Teatral:</strong> ninguém percebe que foi sem querer: +1d4 na próxima Intimidação.</td></tr>
-<tr><td>20</td><td><strong>Por um triz:</strong> gaste 1 Ponto de Destino para repetir o ataque; sem ponto, fica só a cara de tonto.</td></tr>
-</tbody></table>
+<tr><td>1</td><td><strong>A arma voa</strong></td><td>Cai a 1d6 m em direção aleatória.</td></tr>
+<tr><td>2</td><td><strong>Escorregou</strong></td><td>Você cai no chão (derrubado).</td></tr>
+<tr><td>3</td><td><strong>Bola fora</strong></td><td>Acerta um aliado adjacente ao alvo: dano da arma.</td></tr>
+<tr><td>4</td><td><strong>Autossabotagem</strong></td><td>Você sofre o dano do próprio ataque.</td></tr>
+<tr><td>5</td><td><strong>Armadura folgada</strong></td><td>−1 de CA até gastar 1 ação ajustando.</td></tr>
+<tr><td>6</td><td><strong>Lâmina danificada</strong></td><td>−1 de dano até um conserto na forja.</td></tr>
+<tr><td>7</td><td><strong>Aberto</strong></td><td>Ataques contra você têm vantagem até o seu próximo turno.</td></tr>
+<tr><td>8</td><td><strong>Passo errado</strong></td><td>Você provoca um ataque de oportunidade do inimigo mais próximo.</td></tr>
+<tr><td>9</td><td><strong>Recarregar</strong></td><td>A munição acabou; ação para repor.</td></tr>
+<tr><td>10</td><td><strong>Grito</strong></td><td>Desvantagem em Furtividade por 1 minuto; sua posição é delatada.</td></tr>
+<tr><td>11</td><td><strong>Inércia</strong></td><td>Você avança 4,5 m em linha reta. Cuidado com bordas.</td></tr>
+<tr><td>12</td><td><strong>Cinto aberto</strong></td><td>Um item comum cai e quebra (o Narrador escolhe).</td></tr>
+<tr><td>13</td><td><strong>Atordoado</strong></td><td>Sem ação bônus no próximo turno.</td></tr>
+<tr><td>14</td><td><strong>Lido</strong></td><td>O inimigo ganha vantagem no próximo ataque contra você.</td></tr>
+<tr><td>15</td><td><strong>Ajuda acidental</strong></td><td>A guarda aberta do alvo dá +1d4 ao próximo ataque de um aliado contra ele.</td></tr>
+<tr><td>16</td><td><strong>Queda cena</strong></td><td>1d4 de dano e o cenário quebra (mesa, vaso, vela).</td></tr>
+<tr><td>17</td><td><strong>Preso</strong></td><td>A arma fica engalhada; ação e For CD 12 para soltar.</td></tr>
+<tr><td>18</td><td><strong>Pó nos olhos</strong></td><td>Desvantagem no seu próximo ataque.</td></tr>
+<tr><td>19</td><td><strong>Teatral</strong></td><td>Ninguém percebe que foi sem querer: +1d4 na próxima Intimidação.</td></tr>
+<tr><td>20</td><td><strong>Por um triz</strong></td><td>Gaste 1 Ponto de Destino para repetir o ataque; sem ponto, fica só a cara de tonto.</td></tr>
+</tbody>
+</table>
 <h2>Perrengues fora de combate — 2d20</h2>
-<thead><tr><th>2d20</th><th>Perrengue</th></tr></thead>
+<table class="rol">
+<thead><tr><th>Número</th><th>Desastre</th><th>Efeito</th></tr></thead>
 <tbody>
-<tr><td>2</td><td><strong>Catástrofe:</strong> o teste falha e você marca uma consequência Suave.</td></tr>
-<tr><td>3</td><td>O objeto do teste quebra irremediavelmente.</td></tr>
-<tr><td>4</td><td><strong>Alerta geral:</strong> todo mundo num raio de 100 m percebe o que você fez.</td></tr>
-<tr><td>5</td><td><strong>Descuido:</strong> deixa cair algo importante na lama, na água ou no bueiro (recuperar é outra cena).</td></tr>
-<tr><td>6</td><td><strong>Ferimento:</strong> 1d6 de dano e um corte que arde.</td></tr>
-<tr><td>7</td><td><strong>Boca torta:</strong> um segredo seu escapa na hora exata — e alguém ouviu.</td></tr>
-<tr><td>8</td><td><strong>Preso:</strong> mão, pé ou roupa enganchada até alguém ajudar.</td></tr>
-<tr><td>9</td><td><strong>Azar:</strong> perde 1 Ponto de Destino (a sorte desandou).</td></tr>
-<tr><td>10</td><td><strong>Estrago no material:</strong> o mapa rasga, a poção derrama, a carta pega fogo.</td></tr>
-<tr><td>11</td><td><strong>Atenção errada:</strong> a guarda local — ou a Mão Carmesim — fica de olho em você.</td></tr>
-<tr><td>12</td><td><strong>Colateral:</strong> machuca um inocente (1d6), sem querer.</td></tr>
-<tr><td>13</td><td>O animal de alguém se solta e foge levando algo junto.</td></tr>
-<tr><td>14</td><td><strong>Sujeira completa:</strong> desvantagem em testes sociais até trocar de roupa.</td></tr>
-<tr><td>15</td><td><strong>Branco:</strong> por 1 hora, esquece algo que sabia (o Narrador escolhe o quão cruel isso é).</td></tr>
-<tr><td>16</td><td><strong>Alarde:</strong> criaturas num raio de 36 m notam você.</td></tr>
-<tr><td>17</td><td><strong>Sem rumo:</strong> a travessia leva 1d4 horas a mais.</td></tr>
-<tr><td>18</td><td>O item emprestado se perde — e o dono fica sabendo.</td></tr>
-<tr><td>19</td><td><strong>Tropeço duplo:</strong> 1d4 de dano e cai sentado na poça.</td></tr>
-<tr><td>20</td><td><strong>Vergonha pura:</strong> falha espetacular; ninguém se machuca, todo mundo viu.</td></tr>
-<tr><td>21</td><td><strong>Falha cômica:</strong> desvantagem no próximo teste da mesma perícia.</td></tr>
-<tr><td>22</td><td><strong>Quase:</strong> você chegou perto — o Narrador dá uma dica do que faltou.</td></tr>
-<tr><td>23</td><td><strong>Interrompido:</strong> alguém entra na pior hora possível.</td></tr>
-<tr><td>24</td><td><strong>Resfriado:</strong> cai na água ou numa pilha suspeita de coisa.</td></tr>
-<tr><td>25</td><td><strong>Bate tudo:</strong> dedo na porta ou cabeça no vão: 1d4 de dano.</td></tr>
-<tr><td>26</td><td>Você derruba a bebida de alguém grande, forte e mal-humorado.</td></tr>
-<tr><td>27</td><td><strong>Alarme falso:</strong> a guarda aparece e quer explicações (e documentos).</td></tr>
-<tr><td>28</td><td><strong>Esbarrão:</strong> um estranho leva algo seu — ou deixa algo com você.</td></tr>
-<tr><td>29</td><td><strong>Bolso furado:</strong> perde 1 po (ou um objeto de valor parecido).</td></tr>
-<tr><td>30</td><td><strong>O bicho vira:</strong> um animal assustado parte na sua direção e te derruba.</td></tr>
-<tr><td>31</td><td><strong>Fofoca:</strong> um boato maldoso sobre você corre até o fim da sessão.</td></tr>
-<tr><td>32</td><td><strong>Vazamento mágico:</strong> um efeito menor e errado acontece (role na tabela de feitiços).</td></tr>
-<tr><td>33</td><td><strong>Pendurado:</strong> fica enganchado em altura até ajuda ou 1 minuto de contorção.</td></tr>
-<tr><td>34</td><td><strong>Engasgo:</strong> tosse por 1 minuto; testes verbais com desvantagem.</td></tr>
-<tr><td>35</td><td><strong>Endereço errado:</strong> entra no lugar errado — que tem dono, e ele está em casa.</td></tr>
-<tr><td>36</td><td><strong>Chave trocada:</strong> a chave ou o documento certo sumiu da mão; improviso imediato.</td></tr>
-<tr><td>37</td><td><strong>Marcado:</strong> um Dúplico viu tudo — e Dúplicos não esquecem rostos.</td></tr>
-<tr><td>38</td><td><strong>Principinou:</strong> começa um pequeno incêndio ou vazamento (2d6 de dano e muita confusão).</td></tr>
-<tr><td>39</td><td><strong>Presságio:</strong> desvantagem no próximo teste importante da sessão.</td></tr>
-<tr><td>40</td><td><strong>Sorte do azar:</strong> você falhou, mas descobre algo valioso que ninguém teria achado.</td></tr>
-</tbody></table>
+<tr><td>2</td><td><strong>Catástrofe</strong></td><td>O teste falha e você marca uma consequência Suave.</td></tr>
+<tr><td>3</td><td><strong>Material perdido</strong></td><td>O objeto do teste quebra irremediavelmente.</td></tr>
+<tr><td>4</td><td><strong>Alerta geral</strong></td><td>Todo mundo num raio de 100 m percebe o que você fez.</td></tr>
+<tr><td>5</td><td><strong>Descuido</strong></td><td>Deixa cair algo importante na lama, na água ou no bueiro (recuperar é outra cena).</td></tr>
+<tr><td>6</td><td><strong>Ferimento</strong></td><td>1d6 de dano e um corte que arde.</td></tr>
+<tr><td>7</td><td><strong>Boca torta</strong></td><td>Um segredo seu escapa na hora exata — e alguém ouviu.</td></tr>
+<tr><td>8</td><td><strong>Preso</strong></td><td>Mão, pé ou roupa enganchada até alguém ajudar.</td></tr>
+<tr><td>9</td><td><strong>Azar</strong></td><td>Perde 1 Ponto de Destino (a sorte desandou).</td></tr>
+<tr><td>10</td><td><strong>Estrago no material</strong></td><td>O mapa rasga, a poção derrama, a carta pega fogo.</td></tr>
+<tr><td>11</td><td><strong>Atenção errada</strong></td><td>A guarda local — ou a Mão Carmesim — fica de olho em você.</td></tr>
+<tr><td>12</td><td><strong>Colateral</strong></td><td>Machuca um inocente (1d6), sem querer.</td></tr>
+<tr><td>13</td><td><strong>Fuga animal</strong></td><td>O animal de alguém se solta e foge levando algo junto.</td></tr>
+<tr><td>14</td><td><strong>Sujeira completa</strong></td><td>Desvantagem em testes sociais até trocar de roupa.</td></tr>
+<tr><td>15</td><td><strong>Branco</strong></td><td>Por 1 hora, esquece algo que sabia (o Narrador escolhe o quão cruel isso é).</td></tr>
+<tr><td>16</td><td><strong>Alarde</strong></td><td>Criaturas num raio de 36 m notam você.</td></tr>
+<tr><td>17</td><td><strong>Sem rumo</strong></td><td>A travessia leva 1d4 horas a mais.</td></tr>
+<tr><td>18</td><td><strong>Empréstimo perdido</strong></td><td>O item emprestado se perde — e o dono fica sabendo.</td></tr>
+<tr><td>19</td><td><strong>Tropeço duplo</strong></td><td>1d4 de dano e cai sentado na poça.</td></tr>
+<tr><td>20</td><td><strong>Vergonha pura</strong></td><td>Falha espetacular; ninguém se machuca, todo mundo viu.</td></tr>
+<tr><td>21</td><td><strong>Falha cômica</strong></td><td>Desvantagem no próximo teste da mesma perícia.</td></tr>
+<tr><td>22</td><td><strong>Quase</strong></td><td>Você chegou perto — o Narrador dá uma dica do que faltou.</td></tr>
+<tr><td>23</td><td><strong>Interrompido</strong></td><td>Alguém entra na pior hora possível.</td></tr>
+<tr><td>24</td><td><strong>Resfriado</strong></td><td>Cai na água ou numa pilha suspeita de coisa.</td></tr>
+<tr><td>25</td><td><strong>Bate tudo</strong></td><td>Dedo na porta ou cabeça no vão: 1d4 de dano.</td></tr>
+<tr><td>26</td><td><strong>Bebida derrubada</strong></td><td>Você derruba a bebida de alguém grande, forte e mal-humorado.</td></tr>
+<tr><td>27</td><td><strong>Alarme falso</strong></td><td>A guarda aparece e quer explicações (e documentos).</td></tr>
+<tr><td>28</td><td><strong>Esbarrão</strong></td><td>Um estranho leva algo seu — ou deixa algo com você.</td></tr>
+<tr><td>29</td><td><strong>Bolso furado</strong></td><td>Perde 1 po (ou um objeto de valor parecido).</td></tr>
+<tr><td>30</td><td><strong>O bicho vira</strong></td><td>Um animal assustado parte na sua direção e te derruba.</td></tr>
+<tr><td>31</td><td><strong>Fofoca</strong></td><td>Um boato maldoso sobre você corre até o fim da sessão.</td></tr>
+<tr><td>32</td><td><strong>Vazamento mágico</strong></td><td>Um efeito menor e errado acontece (role na tabela de feitiços).</td></tr>
+<tr><td>33</td><td><strong>Pendurado</strong></td><td>Fica enganchado em altura até ajuda ou 1 minuto de contorção.</td></tr>
+<tr><td>34</td><td><strong>Engasgo</strong></td><td>Tosse por 1 minuto; testes verbais com desvantagem.</td></tr>
+<tr><td>35</td><td><strong>Endereço errado</strong></td><td>Entra no lugar errado — que tem dono, e ele está em casa.</td></tr>
+<tr><td>36</td><td><strong>Chave trocada</strong></td><td>A chave ou o documento certo sumiu da mão; improviso imediato.</td></tr>
+<tr><td>37</td><td><strong>Marcado</strong></td><td>Um Dúplico viu tudo — e Dúplicos não esquecem rostos.</td></tr>
+<tr><td>38</td><td><strong>Principinou</strong></td><td>Começa um pequeno incêndio ou vazamento (2d6 de dano e muita confusão).</td></tr>
+<tr><td>39</td><td><strong>Presságio</strong></td><td>Desvantagem no próximo teste importante da sessão.</td></tr>
+<tr><td>40</td><td><strong>Sorte do azar</strong></td><td>Você falhou, mas descobre algo valioso que ninguém teria achado.</td></tr>
+</tbody>
+</table>
 <h2>Tabela do Caos — 1d100</h2>
 <p class="muted">Vibe de mesa solta: absurdo, sem nexo e passageiro. Efeitos duram 1 cena, salvo indicação. Nada aqui é letal — só constrangedor. Role quando tirar 1 natural em Sorte, quando alguém perguntar “o que pode dar errado?”, ou quando o Narrador quiser semear o caos.</p>
-<thead><tr><th>1d100</th><th>Imprevisto</th></tr></thead>
+<table class="rol">
+<thead><tr><th>Número</th><th>Desastre</th><th>Efeito</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>Um corvo rouba seu chapéu e o entrega ao seu pior inimigo.</td></tr>
-<tr><td>2</td><td>Você soluça no meio da frase mais dramática.</td></tr>
-<tr><td>3</td><td>Sua capa fica presa na porta. A porta venceu.</td></tr>
-<tr><td>4</td><td>Sua varinha passa a cantar cantigas de ninar, alto, até o fim da cena.</td></tr>
-<tr><td>5</td><td>Flatulência mágica com eco triplo.</td></tr>
-<tr><td>6</td><td>Um gato aparece, olha fundo nos seus olhos e diz: “mesquinho”.</td></tr>
-<tr><td>7</td><td>Seu cabelo fica em pé por 1 hora (estática arcana).</td></tr>
-<tr><td>8</td><td>Você e o aliado mais próximo trocam de voz por 1 hora.</td></tr>
-<tr><td>9</td><td>Uma mosca imortal insiste em pousar no seu nariz nos piores momentos.</td></tr>
-<tr><td>10</td><td>Seu reflexo pisca sozinho. Ele sabe de alguma coisa.</td></tr>
-<tr><td>11</td><td>Um pombo declara amor eterno à sua bota e não larga mais.</td></tr>
-<tr><td>12</td><td>Sua bebida vira leite azedo na sua frente.</td></tr>
-<tr><td>13</td><td>O chão range “ai” a cada passo seu.</td></tr>
-<tr><td>14</td><td>Você dança sem parar por 1 rodada. Ninguém conhece a música.</td></tr>
-<tr><td>15</td><td>Um anão desconhecido te dá um tapinha nas costas e vai embora. Confira seus bolsos.</td></tr>
-<tr><td>16</td><td>Sua comida foge do prato. Literalmente.</td></tr>
-<tr><td>17</td><td>Você fala com um sotaque diferente a cada frase, por 1 hora.</td></tr>
-<tr><td>18</td><td>Seu nariz cresce um palmo por 1 hora quando você mente.</td></tr>
-<tr><td>19</td><td>Um cachorro molhado te adota e não aceita um “não”.</td></tr>
-<tr><td>20</td><td>Seu chapéu vira pombo e voa. Tchau, chapéu.</td></tr>
-<tr><td>21</td><td>Um vendedor ambulante surge do nada vendendo amuletos contra a má sorte. Você acabou de gerar uma.</td></tr>
-<tr><td>22</td><td>Suas roupas passam a cheirar a sardinha frita por 1 dia.</td></tr>
-<tr><td>23</td><td>Um rato entrega uma carta endereçada a você. A caligrafia é a sua.</td></tr>
-<tr><td>24</td><td>Você soluça bolhas coloridas por 10 minutos.</td></tr>
-<tr><td>25</td><td>Sua sombra faz flexões sem você.</td></tr>
-<tr><td>26</td><td>A lua aparece no céu, de dia, e pisca para você.</td></tr>
-<tr><td>27</td><td>Alguém grita “É ELE!” e uma multidão te persegue por 1 hora. Ninguém sabe quem “ele” é.</td></tr>
-<tr><td>28</td><td>Você fala tudo o que pensa por 1 minuto. Tudo.</td></tr>
-<tr><td>29</td><td>Sua arma vira buquê de flores até o fim da cena.</td></tr>
-<tr><td>30</td><td>Uma senhora aparece e puxa sua orelha: “menino malcriado!”.</td></tr>
-<tr><td>31</td><td>Seu estômago ronca tão alto que assusta o gado do condado.</td></tr>
-<tr><td>32</td><td>Um Dúplico bêbado passa vestido de você e assinando autógrafos.</td></tr>
-<tr><td>33</td><td>Sua moeda dá coroa dez vezes seguidas. Aposte rápido.</td></tr>
-<tr><td>34</td><td>Você soluça, sem querer, o nome do seu amor secreto. Todo mundo ouviu.</td></tr>
-<tr><td>35</td><td>Seu perfume muda para “cachorro molhado”.</td></tr>
-<tr><td>36</td><td>Uma galinha cai do céu, intacta, e te encara com desprezo.</td></tr>
-<tr><td>37</td><td>Você derrama a poção — no colo de alguém importante.</td></tr>
-<tr><td>38</td><td>Suas botas trocam de pé. Andar fica estranho por 1 hora.</td></tr>
-<tr><td>39</td><td>Uma fagulha do seu truque acende a barba do vizinho. Apague rápido.</td></tr>
-<tr><td>40</td><td>Sua voz sai em eco por 1 hora, mesmo em quartos fechados.</td></tr>
-<tr><td>41</td><td>Um cachorro falante pede desculpas e dorme no seu colo.</td></tr>
-<tr><td>42</td><td>O taverneiro te confunde com o devedor famoso. A conta dobrou.</td></tr>
-<tr><td>43</td><td>Um espelho te chama de vaidoso e se recusa a refletir você por 1 hora.</td></tr>
-<tr><td>44</td><td>Você arrota fagulhas. Não pergunte.</td></tr>
-<tr><td>45</td><td>Um corvo grita seu nome com a voz da sua mãe.</td></tr>
-<tr><td>46</td><td>Sua meia rasga no evento formal mais importante do mês.</td></tr>
-<tr><td>47</td><td>Um mendigo que parece um rei disfarçado te dá uma moeda “para o lanche”.</td></tr>
-<tr><td>48</td><td>Sua comida implora, com jeitinho, para não ser comida.</td></tr>
-<tr><td>49</td><td>Um inseto no seu ouvido conta as fofocas do bairro.</td></tr>
-<tr><td>50</td><td>Todo mundo finge que não te conhece por 1 hora.</td></tr>
-<tr><td>51</td><td>Seu equipamento embaralha: cada coisa que você pega é outra (1 cena).</td></tr>
-<tr><td>52</td><td>Um bardo compõe, na hora, uma balada sobre a sua última falha.</td></tr>
-<tr><td>53</td><td>Seu rosto trava num sorriso suspeito por 1 hora.</td></tr>
-<tr><td>54</td><td>O gato do armário fala: “você não devia estar aqui”.</td></tr>
-<tr><td>55</td><td>Você ganha um séquito de 1d6 pintinhos que te seguem por 1 dia.</td></tr>
-<tr><td>56</td><td>Seu soluço apaga velas num raio de 3 m.</td></tr>
-<tr><td>57</td><td>Uma senhora te acusa de roubar o coração dela. Há testemunhas.</td></tr>
-<tr><td>58</td><td>Você cita, em voz alta, a regra errada na hora errada. A mesa ri.</td></tr>
-<tr><td>59</td><td>Um cheiro de café passa a te seguir. Só você sente.</td></tr>
-<tr><td>60</td><td>Seu chapéu enche de chuva, mesmo dentro de casa.</td></tr>
-<tr><td>61</td><td>A moeda que você jogou no poço volta. Com juros e um bilhete: “não insista”.</td></tr>
-<tr><td>62</td><td>Um pintor te retrata em pose heróica, errando feio o seu nariz. O retrato vira moda.</td></tr>
-<tr><td>63</td><td>Seu ronco — mesmo acordado — assusta os animais da região.</td></tr>
-<tr><td>64</td><td>Você passa a acreditar, por 1 hora, que é o melhor dançarino do reino. Não é.</td></tr>
-<tr><td>65</td><td>Uma criancinha te entrega um desenho: você sendo derrotado por um ganso.</td></tr>
-<tr><td>66</td><td>Um ganso aparece com raiva de você. Ninguém sabe o porquê.</td></tr>
-<tr><td>67</td><td>Sua bebida borbulha e assobia até o fim da cena.</td></tr>
-<tr><td>68</td><td>Um anel antigo aperta o dedo e se recusa a sair até o amanhecer.</td></tr>
-<tr><td>69</td><td>Todo mundo à sua volta aponta e canta “parabéns”. Não é o seu aniversário.</td></tr>
-<tr><td>70</td><td>Seu arroto cheira a rosas. Todos desconfiam de você.</td></tr>
-<tr><td>71</td><td>Um estranho te pede em casamento. E insiste.</td></tr>
-<tr><td>72</td><td>Em todo lugar, anunciam seu nome errado por 1 dia (“o grande herói Gervásio!”).</td></tr>
-<tr><td>73</td><td>Você espirra no silêncio mais dramático possível.</td></tr>
-<tr><td>74</td><td>Sua capa acredita que pode voar e tenta a todo momento.</td></tr>
-<tr><td>75</td><td>Um vendedor te vende o mapa do tesouro: o tesouro é o próprio mapa.</td></tr>
-<tr><td>76</td><td>Você tropeça no nada e jura que era um gato invisível. Talvez fosse.</td></tr>
-<tr><td>77</td><td>Seu troco vem em conchas. Ninguém aceita conchas.</td></tr>
-<tr><td>78</td><td>Um cachorro de colete te entrega um bilhete: “estão de olho”. Ninguém reivindica o cachorro.</td></tr>
-<tr><td>79</td><td>Você acorda amanhã com o cabelo de uma cor diferente.</td></tr>
-<tr><td>80</td><td>Sua sombra te imita com um segundo de atraso. Dá para notar.</td></tr>
-<tr><td>81</td><td>O sino da igreja toca sozinho quando você mente.</td></tr>
-<tr><td>82</td><td>Um goblin atrasado entrega uma pizza que ninguém pediu.</td></tr>
-<tr><td>83</td><td>Sua mãe — ou alguém idêntico — aparece, dá bronca em você e some.</td></tr>
-<tr><td>84</td><td>Tudo o que você cozinha fica com gosto de saudade.</td></tr>
-<tr><td>85</td><td>Um livro na estante grita “NÃO ABRA” quando você passa. Ele parece sério.</td></tr>
-<tr><td>86</td><td>Por 1 dia, todos te lembram como “aquele que caiu na fonte”.</td></tr>
-<tr><td>87</td><td>Seu assobio atrai gatos por 1 hora. Muitos gatos.</td></tr>
-<tr><td>88</td><td>Você acha uma carteira gorda. O dono é um brutamontes — e está voltando.</td></tr>
-<tr><td>89</td><td>Seus pés doem como se você tivesse dançado a noite toda. Você não lembra de ter dançado.</td></tr>
-<tr><td>90</td><td>Uma moeda de ouro rola eternamente à sua frente. Ninguém consegue pegá-la.</td></tr>
-<tr><td>91</td><td>O galo do bairro canta à meia-noite por sua causa.</td></tr>
-<tr><td>92</td><td>Sua camisa encolhe um número. Todos fingem que não foi nada.</td></tr>
-<tr><td>93</td><td>Um viajante agradece por algo que você ainda vai fazer por ele.</td></tr>
-<tr><td>94</td><td>Você é a única pessoa que ouve a música de fundo.</td></tr>
-<tr><td>95</td><td>Você sonha com o mar e acorda com uma concha na mão. Você não estava perto do mar.</td></tr>
-<tr><td>96</td><td>Sua risada sai em falsete até o fim da cena.</td></tr>
-<tr><td>97</td><td>Um bebê te entrega uma flor e aponta para o bandido mais próximo.</td></tr>
-<tr><td>98</td><td>A chuva te segue — e chega meio minuto depois de você, em cada lugar.</td></tr>
-<tr><td>99</td><td>Seu anjo da guarda, demitido, entrega o plantão: um guardanapo com três conselhos.</td></tr>
-<tr><td>100</td><td><strong>Reviravolta:</strong> role 1d20 nas duas primeiras tabelas desta página e narre as duas acontecendo em cadeia. A mesa nunca mais esquece.</td></tr>
-</tbody></table>`},
+<tr><td>1</td><td><strong>Corvo ladrão</strong></td><td>Um corvo rouba seu chapéu e o entrega ao seu pior inimigo.</td></tr>
+<tr><td>2</td><td><strong>Soluço dramático</strong></td><td>Você soluça no meio da frase mais dramática.</td></tr>
+<tr><td>3</td><td><strong>A porta venceu</strong></td><td>Sua capa fica presa na porta. A porta venceu.</td></tr>
+<tr><td>4</td><td><strong>Varinha de ninar</strong></td><td>Sua varinha passa a cantar cantigas de ninar, alto, até o fim da cena.</td></tr>
+<tr><td>5</td><td><strong>Flatulência arcana</strong></td><td>Flatulência mágica com eco triplo.</td></tr>
+<tr><td>6</td><td><strong>Gato moralista</strong></td><td>Um gato aparece, olha fundo nos seus olhos e diz: “mesquinho”.</td></tr>
+<tr><td>7</td><td><strong>Cabelo em pé</strong></td><td>Seu cabelo fica em pé por 1 hora (estática arcana).</td></tr>
+<tr><td>8</td><td><strong>Voz trocada</strong></td><td>Você e o aliado mais próximo trocam de voz por 1 hora.</td></tr>
+<tr><td>9</td><td><strong>Mosca imortal</strong></td><td>Uma mosca imortal insiste em pousar no seu nariz nos piores momentos.</td></tr>
+<tr><td>10</td><td><strong>Reflexo cúmplice</strong></td><td>Seu reflexo pisca sozinho. Ele sabe de alguma coisa.</td></tr>
+<tr><td>11</td><td><strong>Pombo apaixonado</strong></td><td>Um pombo declara amor eterno à sua bota e não larga mais.</td></tr>
+<tr><td>12</td><td><strong>Leite azedo</strong></td><td>Sua bebida vira leite azedo na sua frente.</td></tr>
+<tr><td>13</td><td><strong>Chão reclamão</strong></td><td>O chão range “ai” a cada passo seu.</td></tr>
+<tr><td>14</td><td><strong>Dança inexplicável</strong></td><td>Você dança sem parar por 1 rodada. Ninguém conhece a música.</td></tr>
+<tr><td>15</td><td><strong>Anão mão-leve</strong></td><td>Um anão desconhecido te dá um tapinha nas costas e vai embora. Confira seus bolsos.</td></tr>
+<tr><td>16</td><td><strong>Comida fugitiva</strong></td><td>Sua comida foge do prato. Literalmente.</td></tr>
+<tr><td>17</td><td><strong>Sotaque trocado</strong></td><td>Você fala com um sotaque diferente a cada frase, por 1 hora.</td></tr>
+<tr><td>18</td><td><strong>Nariz mentiroso</strong></td><td>Seu nariz cresce um palmo por 1 hora quando você mente.</td></tr>
+<tr><td>19</td><td><strong>Adoção molhada</strong></td><td>Um cachorro molhado te adota e não aceita um “não”.</td></tr>
+<tr><td>20</td><td><strong>Chapéu pombo</strong></td><td>Seu chapéu vira pombo e voa. Tchau, chapéu.</td></tr>
+<tr><td>21</td><td><strong>Vendedor oportunista</strong></td><td>Um vendedor ambulante surge do nada vendendo amuletos contra a má sorte. Você acabou de gerar uma.</td></tr>
+<tr><td>22</td><td><strong>Sardinha frita</strong></td><td>Suas roupas passam a cheirar a sardinha frita por 1 dia.</td></tr>
+<tr><td>23</td><td><strong>Rato carteiro</strong></td><td>Um rato entrega uma carta endereçada a você. A caligrafia é a sua.</td></tr>
+<tr><td>24</td><td><strong>Soluço colorido</strong></td><td>Você soluça bolhas coloridas por 10 minutos.</td></tr>
+<tr><td>25</td><td><strong>Sombra atlética</strong></td><td>Sua sombra faz flexões sem você.</td></tr>
+<tr><td>26</td><td><strong>Lua diurna</strong></td><td>A lua aparece no céu, de dia, e pisca para você.</td></tr>
+<tr><td>27</td><td><strong>É ELE!</strong></td><td>Alguém grita “É ELE!” e uma multidão te persegue por 1 hora. Ninguém sabe quem “ele” é.</td></tr>
+<tr><td>28</td><td><strong>Filtro zero</strong></td><td>Você fala tudo o que pensa por 1 minuto. Tudo.</td></tr>
+<tr><td>29</td><td><strong>Arma florida</strong></td><td>Sua arma vira buquê de flores até o fim da cena.</td></tr>
+<tr><td>30</td><td><strong>Senhora justiceira</strong></td><td>Uma senhora aparece e puxa sua orelha: “menino malcriado!”.</td></tr>
+<tr><td>31</td><td><strong>Ronco pecuário</strong></td><td>Seu estômago ronca tão alto que assusta o gado do condado.</td></tr>
+<tr><td>32</td><td><strong>Dúplico bêbado</strong></td><td>Um Dúplico bêbado passa vestido de você e assinando autógrafos.</td></tr>
+<tr><td>33</td><td><strong>Coroa dez vezes</strong></td><td>Sua moeda dá coroa dez vezes seguidas. Aposte rápido.</td></tr>
+<tr><td>34</td><td><strong>Soluço delator</strong></td><td>Você soluça, sem querer, o nome do seu amor secreto. Todo mundo ouviu.</td></tr>
+<tr><td>35</td><td><strong>Perfume molhado</strong></td><td>Seu perfume muda para “cachorro molhado”.</td></tr>
+<tr><td>36</td><td><strong>Galinha celestial</strong></td><td>Uma galinha cai do céu, intacta, e te encara com desprezo.</td></tr>
+<tr><td>37</td><td><strong>Poção no colo</strong></td><td>Você derrama a poção — no colo de alguém importante.</td></tr>
+<tr><td>38</td><td><strong>Botas trocadas</strong></td><td>Suas botas trocam de pé. Andar fica estranho por 1 hora.</td></tr>
+<tr><td>39</td><td><strong>Barba em chamas</strong></td><td>Uma fagulha do seu truque acende a barba do vizinho. Apague rápido.</td></tr>
+<tr><td>40</td><td><strong>Voz ecoante</strong></td><td>Sua voz sai em eco por 1 hora, mesmo em quartos fechados.</td></tr>
+<tr><td>41</td><td><strong>Cachorro arrependido</strong></td><td>Um cachorro falante pede desculpas e dorme no seu colo.</td></tr>
+<tr><td>42</td><td><strong>Conta dobrada</strong></td><td>O taverneiro te confunde com o devedor famoso. A conta dobrou.</td></tr>
+<tr><td>43</td><td><strong>Espelho ofendido</strong></td><td>Um espelho te chama de vaidoso e se recusa a refletir você por 1 hora.</td></tr>
+<tr><td>44</td><td><strong>Arroto flamejante</strong></td><td>Você arrota fagulhas. Não pergunte.</td></tr>
+<tr><td>45</td><td><strong>Corvo maternal</strong></td><td>Um corvo grita seu nome com a voz da sua mãe.</td></tr>
+<tr><td>46</td><td><strong>Meia rasgada</strong></td><td>Sua meia rasga no evento formal mais importante do mês.</td></tr>
+<tr><td>47</td><td><strong>Rei disfarçado</strong></td><td>Um mendigo que parece um rei disfarçado te dá uma moeda “para o lanche”.</td></tr>
+<tr><td>48</td><td><strong>Jantar consciente</strong></td><td>Sua comida implora, com jeitinho, para não ser comida.</td></tr>
+<tr><td>49</td><td><strong>Inseto fofoqueiro</strong></td><td>Um inseto no seu ouvido conta as fofocas do bairro.</td></tr>
+<tr><td>50</td><td><strong>Anonimato forçado</strong></td><td>Todo mundo finge que não te conhece por 1 hora.</td></tr>
+<tr><td>51</td><td><strong>Equipamento embaralhado</strong></td><td>Seu equipamento embaralha: cada coisa que você pega é outra (1 cena).</td></tr>
+<tr><td>52</td><td><strong>Balada da vergonha</strong></td><td>Um bardo compõe, na hora, uma balada sobre a sua última falha.</td></tr>
+<tr><td>53</td><td><strong>Sorriso suspeito</strong></td><td>Seu rosto trava num sorriso suspeito por 1 hora.</td></tr>
+<tr><td>54</td><td><strong>Gato do armário</strong></td><td>O gato do armário fala: “você não devia estar aqui”.</td></tr>
+<tr><td>55</td><td><strong>Séquito de pintinhos</strong></td><td>Você ganha um séquito de 1d6 pintinhos que te seguem por 1 dia.</td></tr>
+<tr><td>56</td><td><strong>Soluço apagador</strong></td><td>Seu soluço apaga velas num raio de 3 m.</td></tr>
+<tr><td>57</td><td><strong>Coração roubado</strong></td><td>Uma senhora te acusa de roubar o coração dela. Há testemunhas.</td></tr>
+<tr><td>58</td><td><strong>Regra errada</strong></td><td>Você cita, em voz alta, a regra errada na hora errada. A mesa ri.</td></tr>
+<tr><td>59</td><td><strong>Café fantasma</strong></td><td>Um cheiro de café passa a te seguir. Só você sente.</td></tr>
+<tr><td>60</td><td><strong>Chapéu chuvoso</strong></td><td>Seu chapéu enche de chuva, mesmo dentro de casa.</td></tr>
+<tr><td>61</td><td><strong>Moeda devolvida</strong></td><td>A moeda que você jogou no poço volta. Com juros e um bilhete: “não insista”.</td></tr>
+<tr><td>62</td><td><strong>Retrato famoso</strong></td><td>Um pintor te retrata em pose heróica, errando feio o seu nariz. O retrato vira moda.</td></tr>
+<tr><td>63</td><td><strong>Ronco acordado</strong></td><td>Seu ronco — mesmo acordado — assusta os animais da região.</td></tr>
+<tr><td>64</td><td><strong>Dançarino iludido</strong></td><td>Você passa a acreditar, por 1 hora, que é o melhor dançarino do reino. Não é.</td></tr>
+<tr><td>65</td><td><strong>Ganso vitorioso</strong></td><td>Uma criancinha te entrega um desenho: você sendo derrotado por um ganso.</td></tr>
+<tr><td>66</td><td><strong>Ganso rancoroso</strong></td><td>Um ganso aparece com raiva de você. Ninguém sabe o porquê.</td></tr>
+<tr><td>67</td><td><strong>Bebida assobiante</strong></td><td>Sua bebida borbulha e assobia até o fim da cena.</td></tr>
+<tr><td>68</td><td><strong>Anel teimoso</strong></td><td>Um anel antigo aperta o dedo e se recusa a sair até o amanhecer.</td></tr>
+<tr><td>69</td><td><strong>Parabéns errado</strong></td><td>Todo mundo à sua volta aponta e canta “parabéns”. Não é o seu aniversário.</td></tr>
+<tr><td>70</td><td><strong>Arroto perfumado</strong></td><td>Seu arroto cheira a rosas. Todos desconfiam de você.</td></tr>
+<tr><td>71</td><td><strong>Pedido insistente</strong></td><td>Um estranho te pede em casamento. E insiste.</td></tr>
+<tr><td>72</td><td><strong>Nome errado</strong></td><td>Em todo lugar, anunciam seu nome errado por 1 dia (“o grande herói Gervásio!”).</td></tr>
+<tr><td>73</td><td><strong>Espirro dramático</strong></td><td>Você espirra no silêncio mais dramático possível.</td></tr>
+<tr><td>74</td><td><strong>Capa voadora</strong></td><td>Sua capa acredita que pode voar e tenta a todo momento.</td></tr>
+<tr><td>75</td><td><strong>Tesouro circular</strong></td><td>Um vendedor te vende o mapa do tesouro: o tesouro é o próprio mapa.</td></tr>
+<tr><td>76</td><td><strong>Gato invisível</strong></td><td>Você tropeça no nada e jura que era um gato invisível. Talvez fosse.</td></tr>
+<tr><td>77</td><td><strong>Troco em conchas</strong></td><td>Seu troco vem em conchas. Ninguém aceita conchas.</td></tr>
+<tr><td>78</td><td><strong>Cachorro informante</strong></td><td>Um cachorro de colete te entrega um bilhete: “estão de olho”. Ninguém reivindica o cachorro.</td></tr>
+<tr><td>79</td><td><strong>Cabelo novo</strong></td><td>Você acorda amanhã com o cabelo de uma cor diferente.</td></tr>
+<tr><td>80</td><td><strong>Sombra atrasada</strong></td><td>Sua sombra te imita com um segundo de atraso. Dá para notar.</td></tr>
+<tr><td>81</td><td><strong>Sino delator</strong></td><td>O sino da igreja toca sozinho quando você mente.</td></tr>
+<tr><td>82</td><td><strong>Pizza goblin</strong></td><td>Um goblin atrasado entrega uma pizza que ninguém pediu.</td></tr>
+<tr><td>83</td><td><strong>Mãe fantasma</strong></td><td>Sua mãe — ou alguém idêntico — aparece, dá bronca em você e some.</td></tr>
+<tr><td>84</td><td><strong>Gosto de saudade</strong></td><td>Tudo o que você cozinha fica com gosto de saudade.</td></tr>
+<tr><td>85</td><td><strong>Livro gritante</strong></td><td>Um livro na estante grita “NÃO ABRA” quando você passa. Ele parece sério.</td></tr>
+<tr><td>86</td><td><strong>Caiu na fonte</strong></td><td>Por 1 dia, todos te lembram como “aquele que caiu na fonte”.</td></tr>
+<tr><td>87</td><td><strong>Assobio felino</strong></td><td>Seu assobio atrai gatos por 1 hora. Muitos gatos.</td></tr>
+<tr><td>88</td><td><strong>Achado perigoso</strong></td><td>Você acha uma carteira gorda. O dono é um brutamontes — e está voltando.</td></tr>
+<tr><td>89</td><td><strong>Dança esquecida</strong></td><td>Seus pés doem como se você tivesse dançado a noite toda. Você não lembra de ter dançado.</td></tr>
+<tr><td>90</td><td><strong>Moeda fugitiva</strong></td><td>Uma moeda de ouro rola eternamente à sua frente. Ninguém consegue pegá-la.</td></tr>
+<tr><td>91</td><td><strong>Galo noturno</strong></td><td>O galo do bairro canta à meia-noite por sua causa.</td></tr>
+<tr><td>92</td><td><strong>Camisa encolhida</strong></td><td>Sua camisa encolhe um número. Todos fingem que não foi nada.</td></tr>
+<tr><td>93</td><td><strong>Agradecimento antecipado</strong></td><td>Um viajante agradece por algo que você ainda vai fazer por ele.</td></tr>
+<tr><td>94</td><td><strong>Trilha sonora</strong></td><td>Você é a única pessoa que ouve a música de fundo.</td></tr>
+<tr><td>95</td><td><strong>Concha do sonho</strong></td><td>Você sonha com o mar e acorda com uma concha na mão. Você não estava perto do mar.</td></tr>
+<tr><td>96</td><td><strong>Risada falsete</strong></td><td>Sua risada sai em falsete até o fim da cena.</td></tr>
+<tr><td>97</td><td><strong>Bebê informante</strong></td><td>Um bebê te entrega uma flor e aponta para o bandido mais próximo.</td></tr>
+<tr><td>98</td><td><strong>Chuva pessoal</strong></td><td>A chuva te segue — e chega meio minuto depois de você, em cada lugar.</td></tr>
+<tr><td>99</td><td><strong>Anjo demitido</strong></td><td>Seu anjo da guarda, demitido, entrega o plantão: um guardanapo com três conselhos.</td></tr>
+<tr><td>100</td><td><strong>Reviravolta</strong></td><td>Role 1d20 nas duas primeiras tabelas desta página e narre as duas acontecendo em cadeia. A mesa nunca mais esquece.</td></tr>
+</tbody>
+</table>
+`},
 {id:"manobras",t:"Manobras e façanhas",c:"regras",h:`
 <p class="lead">O kit de quem não conjura — e o extra de quem conjura pouco. Tudo pago com Pontos de Destino, o recurso que todo mundo já tem.</p>
 <h2>Manobras de Destino</h2>
@@ -1486,7 +1497,7 @@ const SEED=[
 // páginas retiradas do site: não aparecem, mesmo que existam na nuvem ou num backup
 const REMOVIDAS=new Set(["personagens","acervo-intro","magia-definicao","magia-energia","suportes","grimorio","biologia","historia-bruxa","cultura","geografia"]);
 let dirty=false,S=null,route={v:"p",id:"inicio"},TXT={},editMode=false,snap="",hbTab="fei",hbEdit=null,pendingEdit=null,tmr=0,confWipe=0;
-function fresh(){return{v:4,theme:"auto",pages:SEED.map(p=>({id:p.id,t:p.t,c:p.c,h:p.h,u:0})),hb:{fei:[],rit:[],item:[],mon:[]}}}
+function fresh(){return{v:6,theme:"auto",pages:SEED.map(p=>({id:p.id,t:p.t,c:p.c,h:p.h,u:0})),hb:{fei:[],rit:[],item:[],mon:[]}}}
 function load(){
  try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
  if(!S||!Array.isArray(S.pages)||!S.hb){S=fresh();save();return}
@@ -1495,6 +1506,8 @@ function load(){
  if(!S.theme)S.theme="auto";
  SEED.forEach(sp=>{if(!S.pages.some(p=>p.id===sp.id))S.pages.push({id:sp.id,t:sp.t,c:sp.c,h:sp.h,u:0})});
  if(S.v<4){SEED.forEach(sp=>{const q=S.pages.find(x=>x.id===sp.id);if(q&&!q.u)q.h=sp.h});S.v=4;save()}
+ if(S.v<5){const sp=SEED.find(x=>x.id==="falhas"),q=S.pages.find(x=>x.id==="falhas");if(sp&&q&&!q.u)q.h=sp.h;S.v=5;save()}
+ if(S.v<6){const sp=SEED.find(x=>x.id==="falhas"),q=S.pages.find(x=>x.id==="falhas");if(sp&&q&&!q.u)q.h=sp.h;S.v=6;save()}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("⚠ Não deu para salvar — armazenamento cheio? Exporte um backup em Ajustes e evite imagens grandes.",1)}}
 const cur=()=>S.pages.find(p=>p.id===route.id)||S.pages[0];
