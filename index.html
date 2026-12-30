@@ -182,96 +182,352 @@ article th{background:none;color:var(--ink);font-variant:normal;letter-spacing:0
 <script type="text/plain" id="src-ficha"><!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ficha D12: o Carmesim</title>
-<meta name="claude:search" content="Ficha de personagem automática para a campanha D12: o Carmesim, homebrew de D&D 5e e A5E. Calcula modificadores, perícias, vida, mana, recarga e carga. Visual em pergaminho e vinho, com retrato oval.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;700&display=swap">
+<meta name="description" content="Ficha de personagem de D12: o Carmesim. Calcula modificadores, perícias, vida, mana, recarga e carga. Toque em atributos, salvaguardas e perícias para rolar.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 12c14 20 26 34 26 50a26 26 0 1 1-52 0C24 46 36 32 50 12Z' fill='%238c1024'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#efedf1;--card:#faf9fb;--fg:#37323f;--soft:#645e6d;--line:#d6d1dc;--red:#8c3346;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#211e26;--card:#2b2731;--fg:#dbd6e1;--soft:#aba4b5;--line:#453f4f;--red:#dc8c9c;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#211e26;--card:#2b2731;--fg:#dbd6e1;--soft:#aba4b5;--line:#453f4f;--red:#dc8c9c;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
-main{max-width:1100px;margin:auto;padding:0 10px 16px}
-h1{font-size:1.4rem;margin:10px 0}h2{font-size:1.15rem;color:var(--red);margin:18px 0 8px;border-bottom:1px solid var(--line)}section>h2:first-child{margin-top:0}
-input,select,textarea,button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 7px;min-width:0;width:100%}
-input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--red)}button{width:auto;cursor:pointer;background:var(--card)}
-textarea{min-height:90px;resize:vertical}:focus-visible{outline:2px solid var(--red)}label{display:block;font-weight:600}[hidden]{display:none!important}
-.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));align-items:end}
-#topo{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;border-bottom:1px solid var(--line)}
-.p{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));text-align:center}
-.p div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px;font-size:12px;line-height:1.3;display:flex;flex-direction:column;justify-content:center}
-.p b{font-size:1.25rem}.p input{text-align:center}
-.mini{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:4px}.mini div{padding:2px;font-size:11px}.mini b{font-size:1rem}
-#vit{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:6px;margin-top:6px;align-items:end}#vit label{font-size:11px;line-height:1.2}#vit input{padding:2px 6px}
-nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}nav button{padding:2px 9px;font-size:13px}
-#alerta{margin:4px 0 0;color:var(--red);font-weight:600;font-size:13px}#alerta:empty{display:none}
-#corpo{columns:2 420px;column-gap:12px;margin-top:10px}
-.aba{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 12px;break-inside:avoid-column;scroll-margin-top:240px}
-.sk{columns:2 240px}.sk label{display:flex;gap:6px;align-items:center;font-weight:400;break-inside:avoid;padding:2px 0}.sk b{margin-left:auto}
-.r{display:grid;grid-template-columns:1fr 80px;gap:6px;margin-bottom:4px}small{color:var(--soft)}#peso.over{color:var(--red);font-weight:700}
-details{border-bottom:1px solid var(--line);padding:5px 0}summary{cursor:pointer}details label input{width:18px}#armas .g{margin:8px 0}
-@media(max-width:700px){.mini{display:flex;flex-wrap:wrap;gap:3px}.mini div{flex-direction:row;gap:4px;align-items:center;padding:0 5px;font-size:11px}.mini b{font-size:13px}#vit{grid-template-columns:repeat(4,1fr)}nav{flex-wrap:nowrap}nav button{font-size:12px;padding:1px 6px}}
-@media(max-height:460px){#topo{position:static}}
+/* Paleta e tipos do site (livro de mesa): papel, tinta e carmesim */
+:root{--bg:#f6f6f3;--card:#fdfdfb;--fg:#201c1d;--soft:#625c5d;--line:#cbc6c3;--line2:#a39a95;--red:#8c1024;--red2:#640a19;--tint:#ecebe7;--on:#fff;--mana:var(--fg);--warn:#a33a2e;
+--serif:"IM Fell English",Georgia,"Times New Roman",serif;--body:"Alegreya",Georgia,serif;--sans:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--seta:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%23625c5d'/></svg>");color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b1718;--card:#231e1f;--fg:#e9e4e2;--soft:#a89f9e;--line:#443b3d;--line2:#7d7274;--red:#e2697a;--red2:#640a19;--tint:#2a2425;--on:#1b1718;--warn:#f0918a;
+--seta:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%23a89f9e'/></svg>");color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1b1718;--card:#231e1f;--fg:#e9e4e2;--soft:#a89f9e;--line:#443b3d;--line2:#7d7274;--red:#e2697a;--red2:#640a19;--tint:#2a2425;--on:#1b1718;--warn:#f0918a;
+--seta:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%23a89f9e'/></svg>");color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);overflow-wrap:anywhere;padding-bottom:env(safe-area-inset-bottom,0)}
+main{max-width:1120px;margin:0 auto;padding:0 12px 28px}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-weight:400}
+small{color:var(--soft);font-size:.86em}
+:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+
+/* campos: texto com linha embaixo, números e listas em caixas, tudo legível */
+input:not([type=checkbox]):not([type=number]):not([type=file]):not([type=hidden]){width:100%;min-width:0;border:0;border-bottom:1px solid var(--line2);border-radius:0;background:none;padding:5px 2px;font:500 16px/1.3 var(--body);color:var(--fg)}
+input:not([type=checkbox]):not([type=number]):not([type=file]):not([type=hidden]):focus{outline:none;border-bottom-color:var(--red);box-shadow:0 1px 0 var(--red)}
+input::placeholder,textarea::placeholder{color:var(--soft);opacity:.8;font-style:italic}
+input[type=number]{width:72px;border:1px solid var(--line2);border-radius:2px;background:var(--card);padding:4px 6px;font:600 15px/1.3 var(--sans);color:var(--fg);text-align:center;appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+select{width:100%;min-width:0;appearance:none;-webkit-appearance:none;border:1px solid var(--line2);border-radius:2px;background:var(--card) var(--seta) no-repeat right 9px center;padding:6px 26px 6px 9px;font:500 15px/1.3 var(--sans);color:var(--fg);cursor:pointer;text-overflow:ellipsis}
+select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+select option{background:var(--card);color:var(--fg)}
+textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--line2);border-radius:2px;background:var(--card);padding:8px 10px;font:15px/1.45 var(--body);color:var(--fg)}
+textarea:focus{outline:none;border-color:var(--red)}
+textarea:disabled{opacity:.55}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:18px;height:18px;flex:none;margin:0;border:1.5px solid var(--line2);border-radius:2px;background:var(--card);display:inline-grid;place-items:center;cursor:pointer;vertical-align:middle}
+input[type=checkbox]::before{content:"";width:11px;height:11px;background:var(--red);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%);transform:scale(0);transition:transform .12s}
+input[type=checkbox]:checked{border-color:var(--red);background:var(--tint)}
+input[type=checkbox]:checked::before{transform:scale(1)}
+input[type=checkbox]:disabled{opacity:.6;cursor:default}
+button{font:600 13px/1.3 var(--sans);color:var(--fg);background:var(--card);border:1px solid var(--line2);border-radius:2px;padding:5px 12px;cursor:pointer}
+button:hover{border-color:var(--red);color:var(--red)}
+button:disabled{opacity:.45;cursor:default;border-color:var(--line2);color:var(--fg)}
+.campo{display:flex;flex-direction:column;gap:3px;font:700 12.5px/1.3 var(--sans);color:var(--soft);min-width:0;cursor:pointer}
+.campo.chk{flex-direction:row;align-items:center;gap:9px;font:600 14.5px var(--sans);color:var(--fg);padding-top:21px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px 18px}
+.g input[type=number]{width:100%;text-align:left;padding:6px 9px;font:500 15px/1.3 var(--sans)}
+.g.estreita{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),200px))}
+.g.moeda{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* barra de ferramentas, acima da folha */
+.ferram{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;padding:10px 2px 8px}
+.ferram .sp{flex:1}
+.ferram .status{font:italic 13px var(--body);color:var(--soft);padding:0 10px}
+.ferram .mais{display:contents}
+.tb{background:none;border:0;border-radius:0;padding:8px 10px;font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);cursor:pointer}
+.tb:hover{color:var(--red)}
+.tb.pri{color:var(--on);background:var(--red);border:1px solid var(--red);padding:7px 12px}
+.tb.pri:hover{background:var(--red2);border-color:var(--red2);color:var(--on)}
+.tb.danger:hover{color:var(--warn)}
+
+/* a folha */
+.folha{position:relative;background:var(--card);border:1px solid var(--line2);border-radius:2px;padding:26px 30px 36px}
+.folha::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);pointer-events:none}
+.folha>*{position:relative}
+
+/* cabeçalho: retrato, nome, quem é, números principais */
+.cab{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px 26px;align-items:center}
+.retrato{width:112px;height:140px;border:1px solid var(--line2);border-radius:2px;background:var(--tint);position:relative;overflow:hidden;cursor:pointer;display:grid;place-items:center;text-align:center;font:italic 14px/1.3 var(--body);color:var(--soft)}
+.retrato:hover{border-color:var(--red)}
+.retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.retrato .rm{position:absolute;top:4px;right:4px;z-index:1;background:rgba(0,0,0,.68);color:#fff;border:0;padding:2px 7px;font-size:12px;border-radius:2px}
+.retrato .rm:hover{color:#fff;background:rgba(0,0,0,.85)}
+.tit{min-width:0}
+.kicker{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.tit h1{font:400 clamp(30px,5vw,46px)/1.08 var(--serif);margin:2px 0 4px;color:var(--fg)}
+.quem{margin:0;font:italic 17px/1.4 var(--body);color:var(--soft)}
+#est{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(118px,100%),1fr));gap:6px;margin-top:6px}
+#est>div{border:1px solid var(--line);border-radius:2px;padding:5px 9px;display:flex;flex-direction:column;gap:1px;min-width:0}
+#est>div:first-child,#est>div:nth-child(2){border-color:var(--line2);background:var(--tint);padding:8px 12px 16px;position:relative;grid-column:span 2}
+#est .k{font:700 11px/1.15 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);overflow-wrap:break-word}
+#est b{font:400 22px/1.15 var(--serif);color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+#est>div:first-child b,#est>div:nth-child(2) b{font-size:32px;line-height:1}
+#est>div:first-child::after,#est>div:nth-child(2)::after{content:"";position:absolute;left:12px;right:12px;bottom:7px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--cor) var(--f,0%),var(--line) 0)}
+#est>div:first-child{--cor:var(--red)}#est>div:nth-child(2){--cor:var(--mana)}
+#vit{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:8px;padding:8px 12px;border:1px dashed var(--line2);border-radius:2px}
+#vit label{display:flex;align-items:center;gap:8px;font:700 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);cursor:pointer}
+#vit input{width:68px}
+
+/* barra fixa: seções e ajustes rápidos */
+#topo{position:sticky;top:0;z-index:20;margin:18px -30px 0;padding:0 30px;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+nav{display:flex;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:9px 11px 6px;font:700 12.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);cursor:pointer}
+nav button:hover{color:var(--fg);border-bottom-color:var(--line2)}
+nav button.on{color:var(--red);border-bottom-color:var(--red)}
+nav .tudo{margin-left:10px;padding-left:14px;border-left:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#topo .bar{padding:7px 0;border-top:1px dashed var(--line)}
+.bar button,.bar input{padding:3px 10px;font:600 12.5px var(--sans)}
+.bar input{width:56px;text-align:center}
+#alerta{margin:0;padding:7px 0 8px;color:var(--red);font:600 13px/1.4 var(--sans)}
+#alerta:empty{display:none}
+
+/* corpo em grade */
+#corpo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;gap:28px 30px;margin-top:22px}
+.aba{grid-column:1/-1;min-width:0;scroll-margin-top:110px}
+@media(min-width:980px){.aba:nth-child(1){grid-column:span 7}.aba:nth-child(2){grid-column:span 5}.aba:nth-child(3){grid-column:span 7}.aba:nth-child(4){grid-column:span 5}
+#corpo.uma>.aba{grid-column:1/-1}#corpo.uma .ident{grid-template-columns:repeat(4,minmax(0,1fr))}#corpo.uma #asp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.aba>h2:first-child{display:flex;align-items:center;gap:14px;font:400 21px/1.25 var(--serif);color:var(--red);margin:0 0 10px}
+.aba>h2:first-child::after{content:"";flex:1;border-top:1px solid var(--line)}
+.aba h3{font:400 17px/1.3 var(--serif);color:var(--fg);margin:18px 0 8px}
+.legenda{margin:-2px 0 6px;font:italic 14px/1.4 var(--body);color:var(--soft)}
+.botoes{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;margin:10px 0 0}
+#traços{margin:12px 0 0;padding:6px 14px;border-left:3px solid var(--red);font:italic 15px/1.5 var(--body);color:var(--soft)}
+#magia,#afim{margin:0 0 8px;font:15px/1.45 var(--body);color:var(--fg)}
+#magia{padding:6px 14px;border-left:3px solid var(--red);font-style:italic;color:var(--soft)}
+#peso{margin:6px 0;font:600 13px/1.4 var(--sans);color:var(--soft)}
+#peso.over{color:var(--red)}
+#loja{margin:4px 0;font:italic 13px/1.4 var(--body);color:var(--soft)}
+#loja:empty{display:none}
+
+/* atributos: caixa com valor grande e modificador clicável */
+#attr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#attr>div{border:1px solid var(--line2);border-radius:2px;background:var(--card);text-align:center;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#attr .k{font:700 11px var(--sans);letter-spacing:.14em;color:var(--soft)}
+#attr input{width:100%;border:0;background:none;border-radius:0;padding:0;font:400 30px/1.15 var(--serif);color:var(--fg);text-align:center;box-shadow:none}
+#attr input:focus{box-shadow:none}
+#attr b{font:700 14px/1.3 var(--sans);color:var(--red);cursor:pointer;padding:0 8px;border:1px solid transparent;border-radius:2px;min-width:44px}
+#attr b:hover{border-color:var(--red);background:var(--tint)}
+#attr b::before{content:"⚄ ";font-size:11px;opacity:.7}
+
+/* salvaguardas e passivos */
+#salv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(128px,100%),1fr));gap:6px}
+#salv>div:not(.pas)+.pas{grid-column:1}
+#salv>div{border:1px solid var(--line);border-radius:2px;padding:5px 9px;display:flex;justify-content:space-between;align-items:baseline;gap:6px;font:700 12.5px var(--sans);letter-spacing:.06em;color:var(--soft);cursor:pointer;min-width:0}
+#salv>div b{font:400 18px/1.2 var(--serif);color:var(--fg);font-variant-numeric:tabular-nums}
+#salv>div:hover{border-color:var(--red)}
+#salv>div.pas{cursor:default;background:var(--tint);letter-spacing:0}
+@media(min-width:641px){#salv>div.pas{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-weight:600;letter-spacing:.02em}}
+#salv>div.pas:hover{border-color:var(--line)}
+
+/* perícias */
+#per{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));column-gap:24px}
+#per label{display:grid;grid-template-columns:18px minmax(0,1fr) auto 18px auto;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--line);font:500 15px/1.3 var(--body);color:var(--fg);cursor:pointer;min-width:0}
+#per .nm{min-width:0}
+#per b{font:700 14px/1.3 var(--sans);color:var(--red);min-width:44px;text-align:right;cursor:pointer;padding:1px 6px;border:1px solid transparent;border-radius:2px;font-variant-numeric:tabular-nums}
+#per b:hover{border-color:var(--red);background:var(--tint)}
+#per small{font:600 11px var(--sans);letter-spacing:.06em;white-space:nowrap}
+
+/* combate */
+#lmal{border:1px solid var(--line2);border-left:3px solid var(--red);border-radius:2px;background:var(--tint);padding:2px 14px 10px;margin-top:10px}
+#lmal h3{margin-top:10px}
+#lmal p{margin:6px 0 0;font:14px/1.4 var(--sans);color:var(--soft)}
+.cab-ar,.arma{display:grid;grid-template-columns:minmax(0,1.5fr) 112px 100px minmax(0,1.3fr);gap:8px;align-items:end}
+.cab-ar{font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding-bottom:4px;border-bottom:1px solid var(--line)}
+.arma{padding:6px 0 4px;border-bottom:1px solid var(--line)}
+.arma b{font:600 13px/1.3 var(--sans);color:var(--red);padding-bottom:8px}
+#prontos p{margin:0;padding:6px 0;border-bottom:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font:15px/1.4 var(--body)}
+#prontos b{font:400 16px var(--serif);color:var(--red)}
+#cons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px 18px;margin-top:6px}
+
+/* magia */
+.mdois{display:grid;grid-template-columns:minmax(0,1fr);gap:0 30px}
+@media(min-width:980px){.mdois{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:6px 0;font:400 16px/1.35 var(--serif);color:var(--red);display:flex;align-items:baseline;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:700 14px var(--sans);color:var(--soft);width:12px;flex:none}
+details[open]>summary::before{content:"−"}
+summary .meta{margin-left:auto;font:600 11.5px var(--sans);color:var(--soft);white-space:nowrap}
+#lr summary{color:inherit}
+#lr summary label{display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0;font:500 15px/1.3 var(--body);color:var(--fg)}
+#lr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:0 24px}
+#lr p{margin:0 0 8px 20px;font:14px/1.45 var(--body);color:var(--fg)}
+#lr p b{font-weight:700;color:var(--soft);font-family:var(--sans);font-size:12px;letter-spacing:.04em}
+.fei{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:0;padding:6px 0 9px 20px;border-top:1px dashed var(--line);font:15px/1.4 var(--body)}
+.fei label{display:flex;align-items:center;gap:8px;font:600 15px/1.3 var(--sans);color:var(--fg);cursor:pointer;min-width:0}
+.fei .cir{font:italic 13px var(--body);color:var(--soft);white-space:nowrap}
+.fei .ef{grid-column:1;color:var(--fg)}
+.fei .ef small{display:block;font:italic 13px/1.35 var(--body)}
+.fei button{grid-column:2;grid-row:1/span 2;align-self:center}
+
+/* mochila */
+#inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:0 20px;margin-top:4px}
+#inv .r{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px;align-items:end}
+#inv .r input[type=number]{padding:3px 4px;font-size:13px;text-align:center}
+#saq{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+#itemUnico:empty{display:none}
+
+/* tablet e celular */
+@media(max-width:979px){#corpo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+ body{font-size:16px}
+ main{padding:0 8px 20px}
+ .folha{padding:16px 14px 24px}
+ .folha::before{inset:4px}
+ #topo{margin:16px -14px 0;padding:0 14px}
+ .cab{grid-template-columns:84px minmax(0,1fr);gap:12px 14px}
+ .retrato{width:84px;height:106px;font-size:12px}
+ .tit h1{font-size:28px}
+ .quem{font-size:15px}
+ #est>div:first-child b,#est>div:nth-child(2) b{font-size:24px}
+ #est{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #est>div:first-child,#est>div:nth-child(2){grid-column:span 1}
+ #est>div:first-child,#est>div:nth-child(2){padding:6px 10px 14px}
+ #attr{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #attr input{font-size:26px}
+ #salv{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #salv>div{flex-direction:column;align-items:flex-start;gap:0}
+ #salv>div b{font-size:17px}
+ .cab-ar{display:none}
+ .arma{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+ .arma select{grid-column:1;grid-row:2}
+ .arma b{grid-column:2;grid-row:2}
+ .g{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+ #vit{gap:6px 12px}
+ #vit label{gap:6px}
+ .tb{padding:8px 8px;font-size:11.5px;letter-spacing:.1em}
+ .ferram .status{display:none}
+ select,input[type=number]{font-size:16px}
+ .g input[type=number]{font-size:16px}
+}
+@media(max-width:360px){.g{grid-template-columns:minmax(0,1fr)}}
+
+/* impressão */
+@media print{
+ :root,:root:not([data-theme=light]),:root[data-theme=light],:root[data-theme=dark]{--bg:#fff;--card:#fff;--fg:#111;--soft:#444;--line:#bbb;--line2:#777;--red:#8c1024;--red2:#640a19;--tint:#f1f0ec;--on:#fff;--mana:#111;--warn:#8c1024;color-scheme:light}
+ body{background:#fff;font-size:12px}
+ .ferram,#topo,#res,button,.bar,#alerta,.retrato .rm{display:none!important}
+ main{max-width:none;padding:0}
+ .folha{border:0;padding:0}
+ .folha::before{display:none}
+ #est>div,#attr>div,#salv>div,.g label,#cons label,#inv .r,.fei,.arma,#lf details,#lr details{break-inside:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style></head><body><main>
-<header><h1>D12: o Carmesim</h1></header><div id="topo"><div class="p mini" id="est"></div><div id="vit"><label>Dano sofrido<input id="dano" type="number" min="0" value="0"></label><label id="lsm">S. mágica gasta<input id="danom" type="number" min="0" value="0"></label><label>Mana gasta<input id="gasta" type="number" min="0" value="0"></label><label>Destino<input id="destino" type="number" min="0" value="3"></label></div><p id="alerta" role="status"></p><nav><button data-aba="0">Personagem</button><button data-aba="1">Perícias</button><button data-aba="2">Combate</button><button data-aba="3">Magia</button><button data-aba="4">Mochila</button></nav></div><div id="corpo">
-<section class="aba"><div class="g">
-<label>Nome<input id="nome"></label>
-<label>Herança<select id="raca"><option>Bruxo pleno</option><option>Meio-Bruxo</option><option>Dúplico pleno</option><option>Meio-Dúplico</option><option>Humano</option></select></label>
-<label id="lsup">Suporte<select id="sup"><option>Paladar</option><option>Olfato</option><option>Tato</option><option>Audição</option><option>Visão</option></select></label>
-<label>Dádiva<select id="dad"></select></label><label id="ldad2">Segunda dádiva (Humano)<select id="dad2"></select></label>
-<label id="lpar">Paradigma (nível 10)<select id="par"></select></label>
-<label>Idade<input id="idade" type="number" min="0"></label>
-<label>Idiomas<input id="idiomas"></label>
-<label>Antecedente<input id="antec"></label>
-<label>Cultura<select id="cult"></select></label>
-<label>Destino<input id="dest"></label>
-<label>Classe<select id="cls"><option>Adepto</option><option>Arauto</option><option selected>Bardo</option><option>Clérigo</option><option>Druida</option><option>Furioso</option><option>Guerreiro</option><option>Ladino</option><option>Marechal</option><option>Patrulheiro</option><option>Licantropo</option><option>Vampiro</option><option>Arcanista</option><option>Artífice</option><option>Alquimista</option><option>Pactuário</option></select></label>
-<label id="lsub">Grupo ou cepa<select id="subc"></select></label>
-<label id="lani">Animal<input id="animal"></label>
-<label>Nível<input id="nivel" type="number" min="1" max="20" value="3"></label>
+<div class="ferram">
+ <div class="mais" id="mais"></div>
+ <span class="sp"></span>
+ <span class="status">Salva sozinha neste navegador</span>
+ <button type="button" id="limpar" class="tb danger">Apagar ficha</button>
 </div>
-<p id="traços"></p>
-<h2>Atributos</h2><div class="p" id="attr"></div>
-<h2>Salvaguardas e passivos</h2><div class="p" id="salv"></div>
-<h2>Aspectos</h2><div class="g" id="asp"></div>
-</section>
-<section class="aba"><h2>Perícias</h2><small>Marque a proficiência. “Esp.” soma 1d4 (especialização).</small><div class="sk" id="per"></div>
-</section>
-<section class="aba"><h2>Recursos</h2>
-<div class="g" style="margin-top:10px">
-
-
-
-<label>Dados de Vida gastos<input id="dv" type="number" min="0" value="0"></label>
+<div class="folha">
+<header class="cab">
+ <div class="retrato" id="retratoBox" role="button" tabindex="0" aria-label="Retrato: toque para enviar uma imagem" title="Toque para escolher um retrato"><img alt="" hidden><span class="dica">Retrato<br><small>toque para enviar</small></span><button type="button" class="rm" id="rmRetrato" hidden>remover</button></div>
+ <input type="file" class="fRetrato" accept="image/*" hidden>
+ <input type="hidden" id="retrato" value="">
+ <div class="tit">
+  <div class="kicker">D12: o Carmesim · Ficha de personagem</div>
+  <h1 id="tituloNome">Sem nome ainda</h1>
+  <p class="quem" id="quem"></p>
+ </div>
+ <div id="est" aria-label="Números do personagem"></div>
+ <div id="vit">
+  <label>Dano sofrido<input id="dano" type="number" min="0" value="0"></label>
+  <label id="lsm">Saúde mágica gasta<input id="danom" type="number" min="0" value="0"></label>
+  <label>Mana gasta<input id="gasta" type="number" min="0" value="0"></label>
+  <label>Destino<input id="destino" type="number" min="0" value="3"></label>
+ </div>
+</header>
+<div id="topo">
+ <nav aria-label="Seções da ficha"><button type="button" data-aba="0">Personagem</button><button type="button" data-aba="1">Perícias</button><button type="button" data-aba="2">Combate</button><button type="button" data-aba="3">Mochila</button><button type="button" data-aba="4">Magia</button><button type="button" class="tudo" data-aba="-1">Tudo</button></nav>
+ <p id="alerta" role="status"></p>
 </div>
-<div id="lmal" hidden><h3>Maldição</h3><div class="g"><label>Desgaste (não zera com descanso)<input id="desgaste" type="number" min="0" value="0"></label><label>Marcas<input id="marcas"></label><label>Bônus de PV máximo<input id="pvx" type="number" value="0"></label></div><p><button id="mal1"></button> <button id="mal2"></button></p><p id="malinfo"></p></div>
-<p><button id="curto">Descanso curto</button> <button id="longo">Descanso longo</button> <button id="sessao">Nova sessão</button></p>
-
-<h2>Combate e defesa</h2><div class="g"><label>Armadura<select id="arm"><option value="10,9">Sem armadura</option><option value="11,9">Leve (11)</option><option value="13,2">Média (13)</option><option value="16,0">Pesada (16)</option></select></label><label>Escudo (+2)<input type="checkbox" id="esc"></label><label>Bônus extra de CA<input id="cax" type="number" value="0"></label></div><div id="armas"></div>
-<h2>Consequências</h2><small>No máximo 1 por cena, no total.</small><div id="cons"></div>
+<div id="corpo">
+<section class="aba">
+ <h2>Personagem</h2>
+ <div class="g ident">
+  <label class="campo">Nome<input id="nome"></label>
+  <label class="campo">Herança<select id="raca"><option>Bruxo pleno</option><option>Meio-Bruxo</option><option>Dúplico pleno</option><option>Meio-Dúplico</option><option>Humano</option></select></label>
+  <label class="campo">Classe<select id="cls"><option>Adepto</option><option>Arauto</option><option selected>Bardo</option><option>Clérigo</option><option>Druida</option><option>Furioso</option><option>Guerreiro</option><option>Ladino</option><option>Marechal</option><option>Patrulheiro</option><option>Licantropo</option><option>Vampiro</option><option>Arcanista</option><option>Artífice</option><option>Alquimista</option><option>Pactuário</option></select></label>
+  <label class="campo">Nível<input id="nivel" type="number" min="1" max="20" value="3"></label>
+  <label class="campo" id="lsub">Grupo ou cepa<select id="subc"></select></label>
+  <label class="campo" id="lsup">Suporte<select id="sup"><option>Paladar</option><option>Olfato</option><option>Tato</option><option>Audição</option><option>Visão</option></select></label>
+  <label class="campo">Dádiva<select id="dad"></select></label>
+  <label class="campo" id="ldad2">Segunda dádiva (Humano)<select id="dad2"></select></label>
+  <label class="campo" id="lpar">Paradigma (nível 10)<select id="par"></select></label>
+  <label class="campo" id="lani">Animal<input id="animal"></label>
+  <label class="campo">Idade<input id="idade" type="number" min="0"></label>
+  <label class="campo">Idiomas<input id="idiomas"></label>
+  <label class="campo">Antecedente<input id="antec"></label>
+  <label class="campo">Cultura<select id="cult"></select></label>
+  <label class="campo">Destino<input id="dest"></label>
+ </div>
+ <p id="traços"></p>
+ <h3>Atributos</h3><div id="attr"></div>
+ <h3>Salvaguardas e passivos</h3><div id="salv"></div>
+ <h3>Aspectos</h3><div class="g" id="asp"></div>
 </section>
-<section class="aba"><h2>Feitiços D12</h2><p id="magia"></p><p id="afim"></p><div id="lf"></div>
-<h2>Rituais</h2><div id="lr"></div>
-<h2>Façanhas e feitiços</h2>
-<div class="g">
-<label>Façanhas (3 grátis. Humano: 5, ou 6 em Adepto, Guerreiro, Furioso e Ladino. Uma por linha)<textarea id="fac"></textarea></label>
-<label><span id="ft">Feitiços</span><textarea id="fei"></textarea></label>
-<label>Rituais aprendidos<textarea id="rit"></textarea></label>
+<section class="aba">
+ <h2>Perícias</h2>
+ <p class="legenda">Marque a proficiência. “Esp.” soma 1d4 (especialização). Toque no número para rolar um teste.</p>
+ <div id="per"></div>
+</section>
+<section class="aba">
+ <h2>Combate</h2>
+ <h3>Recursos</h3>
+ <div class="g estreita"><label class="campo">Dados de Vida gastos<input id="dv" type="number" min="0" value="0"></label></div>
+ <div id="lmal" hidden><h3>Maldição</h3><div class="g"><label class="campo">Desgaste (não zera com descanso)<input id="desgaste" type="number" min="0" value="0"></label><label class="campo">Marcas<input id="marcas"></label><label class="campo">Bônus de PV máximo<input id="pvx" type="number" value="0"></label></div><p><button type="button" id="mal1"></button> <button type="button" id="mal2"></button></p><p id="malinfo"></p></div>
+ <div class="botoes"><button type="button" id="curto">Descanso curto</button><button type="button" id="longo">Descanso longo</button><button type="button" id="sessao">Nova sessão</button></div>
+ <h3>Combate e defesa</h3>
+ <div class="g">
+  <label class="campo">Armadura<select id="arm"><option value="10,9">Sem armadura</option><option value="11,9">Leve (11)</option><option value="13,2">Média (13)</option><option value="16,0">Pesada (16)</option></select></label>
+  <label class="campo chk">Escudo (+2)<input type="checkbox" id="esc"></label>
+  <label class="campo">Bônus extra de CA<input id="cax" type="number" value="0"></label>
+ </div>
+ <div id="armas"></div>
+ <h3>Consequências</h3><p class="legenda">No máximo 1 por cena, no total. Escreva o ferimento ou trauma ao usar.</p>
+ <div id="cons"></div>
+</section>
+<section class="aba">
+ <h2>Mochila</h2>
+ <div class="g moeda"><label class="campo">Ouro (po)<input id="m_po" type="number" min="0" value="0"></label><label class="campo">Prata (pp)<input id="m_pp" type="number" min="0" value="0"></label><label class="campo">Cobre (pc)<input id="m_pc" type="number" min="0" value="0"></label></div>
+ <p id="peso"></p>
+ <div id="inv"></div>
+ <h3>Saque rápido</h3><div class="g" id="saq"></div>
+ <div id="itemUnico"></div>
+</section>
+<section class="aba magia">
+ <h2>Magia</h2>
+ <p id="magia"></p><p id="afim"></p>
+ <div class="mdois">
+  <div><h3>Feitiços D12</h3><p class="legenda">Marque os que você conhece. “Conjurar” gasta a mana e mostra a CD e o ataque.</p><div id="lf"></div></div>
+  <div><h3>Rituais</h3><div id="lr"></div></div>
+ </div>
+ <h3>Façanhas, feitiços e rituais</h3>
+ <div class="g">
+  <label class="campo">Façanhas (3 grátis. Humano: 5, ou 6 em Adepto, Guerreiro, Furioso e Ladino. Uma por linha)<textarea id="fac"></textarea></label>
+  <label class="campo"><span id="ft">Feitiços</span><textarea id="fei"></textarea></label>
+  <label class="campo">Rituais aprendidos<textarea id="rit"></textarea></label>
+ </div>
+</section>
 </div>
-</section>
-<section class="aba"><h2>Inventário</h2><div class="g"><label>Ouro (po)<input id="m_po" type="number" min="0" value="0"></label><label>Prata (pp)<input id="m_pp" type="number" min="0" value="0"></label><label>Cobre (pc)<input id="m_pc" type="number" min="0" value="0"></label></div><p id="peso"></p><div id="inv"></div>
-<h3>Saque rápido</h3><div class="g" id="saq"></div>
-
-</section>
-</div><p><button id="limpar">Apagar ficha</button> <small>A ficha é salva neste navegador.</small></p>
-</main><script>
+</div>
+</main>
+<script>
 const $=i=>document.getElementById(i),A=['FOR','DES','CON','INT','SAB','CAR'];
 const P=[['Acrobacia',1],['Arcanismo',3],['Atletismo',0],['Atuação',5],['Contatos',5],['Enganação',5],['Furtividade',1],['História',3],['Intimidação',5],['Intuição',4],['Investigação',3],['Adestrar Animais',4],['Medicina',4],['Natureza',3],['Percepção',4],['Persuasão',5],['Preparar',3],['Prestidigitação',1],['Religião',3],['Rituais',3],['Sobrevivência',4],['Sorte',-1],['Cultura',3],['Engenharia',3]];
 const inp=(id,x='')=>`<input id="${id}" ${x}>`,n=i=>+$(i).value||0,sg=v=>(v<0?'−':'+')+Math.abs(v);
-$('attr').innerHTML=A.map((a,i)=>`<div>${a}${inp('a'+i,'type="number" value="10" aria-label="'+a+'"')}<b id="m${i}"></b></div>`).join('');
-$('per').innerHTML=P.map((p,i)=>`<label><input type="checkbox" id="p${i}" aria-label="proficiência em ${p[0]}">${p[0]}<b id="v${i}"></b><input type="checkbox" id="e${i}" aria-label="especialização em ${p[0]}" title="Especialização"><small>Esp.</small></label>`).join('');
-$('asp').innerHTML=['Conceito','Dificuldade','Relacionamento','Outro aspecto','Outro aspecto '].map((a,i)=>`<label>${a}${inp('s'+i)}</label>`).join('');
-$('cons').innerHTML=[['Suave','1d6 + prof.'],['Moderada','2d6 + prof.'],['Severa','3d6 + prof.'],['Suave extra (Con ou Sab +3)','1d6 + prof.']].map((c,i)=>`<label>${c[0]}, reduz ${c[1]}${inp('c'+i,'placeholder="Vazia: escreva o ferimento ou trauma ao usar"')}</label>`).join('');
+const AN={FOR:'Força',DES:'Destreza',CON:'Constituição',INT:'Inteligência',SAB:'Sabedoria',CAR:'Carisma'};
+$('attr').innerHTML=A.map((a,i)=>`<div><span class="k">${a}</span>${inp('a'+i,'type="number" value="10" aria-label="'+a+'"')}<b id="m${i}" title="Rolar teste de '+AN[a]+'"></b></div>`).join('');
+$('per').innerHTML=P.map((p,i)=>`<label><input type="checkbox" id="p${i}" aria-label="proficiência em ${p[0]}"><span class="nm">${p[0]}</span><b id="v${i}" title="Rolar teste de ${p[0]}"></b><input type="checkbox" id="e${i}" aria-label="especialização em ${p[0]}" title="Especialização"><small>Esp.</small></label>`).join('');
+$('asp').innerHTML=['Conceito','Dificuldade','Relacionamento','Outro aspecto','Mais um aspecto'].map((a,i)=>`<label class="campo">${a}${inp('s'+i)}</label>`).join('');
+$('cons').innerHTML=[['Suave','1d6 + prof.'],['Moderada','2d6 + prof.'],['Severa','3d6 + prof.'],['Suave extra (Con ou Sab +3)','1d6 + prof.']].map((c,i)=>`<label class="campo">${c[0]}, reduz ${c[1]}${inp('c'+i,'placeholder="Ferimento ou trauma"')}</label>`).join('');
 $('inv').innerHTML=Array.from({length:14},(_,i)=>`<div class="r">${inp('i'+i,'placeholder="Item" aria-label="Item"')}${inp('w'+i,'type="number" min="0" placeholder="Peso 0-2" aria-label="Peso"')}</div>`).join('');
-$('saq').innerHTML=[0,1,2,3].map(i=>inp('q'+i,'aria-label="Saque rápido"')).join('');
+$('saq').innerHTML=[0,1,2,3].map(i=>inp('q'+i,'aria-label="Saque rápido" placeholder="Item"')).join('');
 const D={b:[['Feitiço Extra','Foco Afinado','Sangue Resistente','Sexto Sentido','Familiar Menor'],['Ritualista Nato','Reserva Profunda','Sentido Desperto','Sangrar Poder','Contrafeitiço']],d:[['Eco de Pensamento','Corpo Fluido','Trejeitos Roubados','Voz Emprestada','Rosto de Ninguém','Álbum de Faces'],['Troca Veloz','Cópia Duradoura','Reflexo Vivo','Memória Roubada']],h:[['Foco Engenhoso','Sobrevivente Obstinado','Viajante Vigoroso','Rede de Favores','Mãos de Ofício'],['Aprendiz Voraz','Determinado','Vento às Costas','Caçador do Oculto','Plano B']]};
 D.B=[D.b[0],[...D.b[1],'Veias Fortes']];D.p=[D.d[0],[...D.d[1],'Forma de Combate']];
 function opcoes(){const r=$('raca').value,g=HERC[r]?r:(r=='Bruxo pleno'?'B':r.includes('Bruxo')?'b':r=='Humano'?'h':r=='Dúplico pleno'?'p':'d');['dad','par'].forEach((id,i)=>{const e=$(id);if(e.dataset.g!=g){e.dataset.g=g;e.innerHTML=D[g][i].map(x=>`<option>${x}</option>`).join('')}});const d2=$('dad2');if(g=='h'&&!d2.options.length){d2.innerHTML=D.h[0].map(x=>`<option>${x}</option>`).join('');d2.selectedIndex=1}}
@@ -298,9 +554,9 @@ $('cult').innerHTML=['Comunidade Mágica','Entre Rostos','Sociedade Mundana'].co
 const CICLO=['Visão','Audição','Tato','Paladar','Olfato'],NIVEL=['Plena','Próxima','Distante'];
 const afin=s=>{const d=Math.abs(CICLO.indexOf(s)-CICLO.indexOf($('sup').value));return Math.min(d,5-d)};
 const fid=(s,f,i)=>f[3]?'fh'+f[3]:'f'+s+i;
-$('lf').innerHTML=SP.map(s=>`<details><summary><b>${s}</b></summary>`+FE[s].map((f,i)=>`<p><label><input type="checkbox" id="${x(fid(s,f,i))}"> ${x(f[1])}${f[3]?' ✦':''} (${f[0]?f[0]+'º':'truque'})</label>${x(f[2])}. <small data-a="${s},${i}"></small> <button data-f="${s},${i}">Conjurar</button></p>`).join('')+'</details>').join('');
-$('lr').innerHTML=RI.map((r,i)=>`<details><summary><label style="display:inline"><input type="checkbox" id="${x(r[7]?'rh'+r[7]:'r'+i)}"> ${x(r[0])}${r[7]?' ✦':''}</label> (dif. ${r[1]}, ${x(r[2])})</summary><p>${x(r[3])}. ${x(r[4])}. Custo: ${x(r[5])}. Componentes: ${x(r[6])}. Aprender: CD ${10+2*r[1]}. <br><small data-ra="${i}"></small></p></details>`).join('');
-$('armas').innerHTML=[0,1,2].map(i=>`<div class="g">${inp('an'+i,'placeholder="Arma" aria-label="Arma"')}<select id="aa${i}" aria-label="Atributo"><option value="0">Força</option><option value="1">Destreza</option></select>${inp('ad'+i,'placeholder="Dado, ex. 1d8" aria-label="Dado de dano"')}<b id="ar${i}"></b></div>`).join('');
+$('lf').innerHTML=SP.map(s=>`<details><summary><b>${s}</b><span class="meta">${FE[s].length} feitiços</span></summary>`+FE[s].map((f,i)=>`<p class="fei"><label><input type="checkbox" id="${x(fid(s,f,i))}"><span class="nm">${x(f[1])}${f[3]?' ✦':''}</span><span class="cir">${f[0]?f[0]+'º':'truque'}</span></label><span class="ef">${x(f[2])} <small data-a="${s},${i}"></small></span><button type="button" data-f="${s},${i}">Conjurar</button></p>`).join('')+'</details>').join('');
+$('lr').innerHTML=RI.map((r,i)=>`<details><summary><label><input type="checkbox" id="${x(r[7]?'rh'+r[7]:'r'+i)}"><span class="nm">${x(r[0])}${r[7]?' ✦':''}</span></label><span class="meta">dif. ${r[1]} · ${x(r[2])}</span></summary><p>${x(r[3])}. ${x(r[4])}.<br><b>Custo</b> ${x(r[5])} · <b>Componentes</b> ${x(r[6])} · <b>Aprender</b> CD ${10+2*r[1]}.<br><small data-ra="${i}"></small></p></details>`).join('');
+$('armas').innerHTML='<div class="cab-ar"><span>Arma</span><span>Atributo</span><span>Dado de dano</span><span>Ataque e dano</span></div>'+[0,1,2].map(i=>`<div class="arma"><input id="an${i}" placeholder="Nome da arma" aria-label="Arma"><select id="aa${i}" aria-label="Atributo"><option value="0">Força</option><option value="1">Destreza</option></select><input id="ad${i}" placeholder="Ex.: 1d8" aria-label="Dado de dano"><b id="ar${i}"></b></div>`).join('');
 const F=()=>[...document.querySelectorAll('input,select,textarea')],K='ficha-d12';
 const linhas=i=>$(i).value.split('\n').filter(t=>t.trim()).length;
 const ix2=P.findIndex(p=>p[0]=='Rituais'),pesoTotal=()=>[...Array(14)].reduce((t,_,i)=>t+n('w'+i),0),cargaMax=c=>[10,12,13,14,15,16][Math.min(5,Math.max(0,c))];
@@ -326,7 +582,7 @@ function calc(){
  $('lmal').hidden=!mald;if(mald){const lic=cl=='Licantropo';$('mal1').textContent=lic?`Transformar (−${lv} PV, +1 Desgaste)`:`Usar poder da cepa (−${pb} PV)`;$('mal2').textContent=lic?'':'Alimentar-se (+1 Desgaste)';$('mal2').hidden=lic;$('malinfo').textContent=`PV máximos perdidos: ${perda}.`+(lic?'':` Marcas pelo Desgaste: ${Math.floor(n('desgaste')/6)}.`)}
  [0,1,2].forEach(i=>{const a=m[+$('aa'+i).value||0];$('ar'+i).textContent=`Ataque ${sg(a+pb)}, dano ${$('ad'+i).value||'sem dado'} ${sg(a)}`});
  const pas=i=>10+(i>=0?m[P[i][1]]+($('p'+i).checked?pb:0):0),ix=x=>P.findIndex(p=>p[0]==x);
- $('salv').innerHTML=A.map((a,i)=>[a,sg(m[i]+(kl[4].includes(i)?pb:0))]).concat(['Percepção','Investigação','Intuição'].map(x=>[x+' passiva',pas(ix(x))])).map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('');
+ $('salv').innerHTML=A.map((a,i)=>[a,sg(m[i]+(kl[4].includes(i)?pb:0))]).concat(['Percepção','Investigação','Intuição'].map(x=>[x+' passiva',pas(ix(x))])).map((x,i)=>`<div${i<6?' title="Rolar salvaguarda"':' class="pas"'}>${x[0]}<b>${x[1]}</b></div>`).join('');
  const L=kl[2]==2?Math.ceil(lv/2):lv,T=[[2],[3],[4,2],[4,3],[4,3,2],[4,3,3],[4,3,3,1],[4,3,3,2],[4,3,3,3,1],[4,3,3,3,2],[4,3,3,3,2,1],[4,3,3,3,2,1],[4,3,3,3,2,1,1],[4,3,3,3,2,1,1],[4,3,3,3,2,1,1,1],[4,3,3,3,2,1,1,1],[4,3,3,3,2,1,1,1,1],[4,3,3,3,3,1,1,1,1],[4,3,3,3,3,2,1,1,1],[4,3,3,3,3,2,2,1,1]];
  const esp=kl[2]==1||(kl[2]==2&&lv>1)?'Espaços de classe: '+T[L-1].map((q,i)=>`${i+1}º×${q}`).join(', '):kl[2]==3?'Pontos de magia: veja a tabela do Bruxo no A5E':'Classe sem espaços de magia';
  $('magia').textContent=(hum&&cl!='Pactuário'?'Humanos não conjuram feitiços. ':`Suporte ${$('sup').value}. CD ${cd}, ataque ${sg(pb+at)}, até ${cmax}º círculo, ${gratis} feitiços grátis. `)+esp+`. Traço de classe: ${kl[6]}.`;
@@ -334,12 +590,13 @@ function calc(){
   document.querySelector(`[data-a="${s},${i}"]`).textContent=hum?'':`Afinidade ${NIVEL[a].toLowerCase()}: ${c} de mana, CD ${cd+dc}, ataque ${sg(pb+at+dc)}.`}));
  RI.forEach((r,i)=>{const a=afin(r[2]);document.querySelector(`[data-ra="${i}"]`).textContent=hum?'':`Afinidade ${NIVEL[a].toLowerCase()}: aprender com CD ${10+2*r[1]+2*(a-1)}${a==1?'':a?', custo com 1d6 psíquico a mais':', custo com 1d6 a menos'}.`});
  $('afim').textContent=hum?'':`Base: ${$('sup').value}. Próximos: ${SP.filter(s=>afin(s)==1).join(' e ')}. Distantes: ${SP.filter(s=>afin(s)==2).join(' e ')}.`;
- $('est').innerHTML=[['Vida',`${pv-n('dano')}/${pv}`],['Mana',`${mana-n('gasta')}/${mana}`],['Recarga',rec],['Proficiência',sg(pb)],['CA',ca],['CD feitiço/ritual',cd],['Rituais',sg(m[3]+($('p'+ix2).checked?pb:0))],['Dados de Vida',`${Math.max(0,lv-n('dv'))}d${die}`],...(cl=='Licantropo'?[['Transformações',lv>=20?'∞':pb]]:cl=='Vampiro'?[['Sangue (máx.)',pb+Math.floor(lv/2)]]:[]),...(cl=='Artífice'?[['Cargas',pb+Math.floor(lv/2)]]:cl=='Alquimista'?[['Doses',pb+Math.floor(lv/2)]]:[]),['Deslocamento',pesoTotal()>cargaMax(m[2])?'6 m':'9 m'],['Iniciativa',sg(m[1])],['Corpo a corpo',sg(m[0]+pb)],['À distância',sg(m[1]+pb)]].concat(bru&&cl!='Pactuário'?[['Saúde mágica',`${Math.max(0,sm)}/${sm+n('danom')}`]]:[]).map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('');
+ $('est').innerHTML=[['Vida',`${pv-n('dano')}/${pv}`],['Mana',`${mana-n('gasta')}/${mana}`],['Recarga',rec],['Proficiência',sg(pb)],['CA',ca],['CD feitiço/ritual',cd],['Rituais',sg(m[3]+($('p'+ix2).checked?pb:0))],['Dados de Vida',`${Math.max(0,lv-n('dv'))}d${die}`],...(cl=='Licantropo'?[['Transformações',lv>=20?'∞':pb]]:cl=='Vampiro'?[['Sangue (máx.)',pb+Math.floor(lv/2)]]:[]),...(cl=='Artífice'?[['Cargas',pb+Math.floor(lv/2)]]:cl=='Alquimista'?[['Doses',pb+Math.floor(lv/2)]]:[]),['Deslocamento',pesoTotal()>cargaMax(m[2])?'6 m':'9 m'],['Iniciativa',sg(m[1])],['Corpo a corpo',sg(m[0]+pb)],['À distância',sg(m[1]+pb)]].concat(bru&&cl!='Pactuário'?[['Saúde mágica',`${Math.max(0,sm)}/${sm+n('danom')}`]]:[]).map(x=>`<div><span class="k">${x[0]}</span><b>${x[1]}</b></div>`).join('');
  const al=[];if(bru&&sm<=0)al.push('Saúde mágica zerada: sem conjurar e sem traços de herança.');if(pv-n('dano')<=pv/2)al.push('Metade da vida ou menos: dano psíquico agora pede Sabedoria CD 12, ou há estresse mental.');if(n('gasta')>mana)al.push('Mana insuficiente.');if(hum&&[1,2,3].includes(KL[$('cls').selectedIndex][2]))al.push('Humanos não usam classes conjuradoras: escolha outra.');if(n('gasta')<0||n('dano')<0)al.push('Valores negativos não valem.');if(['Licantropo','Vampiro'].includes(cl)&&r=='Dúplico pleno')al.push('Dúplicos plenos não podem ser '+cl+'.');if(cl=='Arcanista'&&!bru)al.push('Arcanista é só para Bruxos e Meio-Bruxos.');$('alerta').textContent=al.join(' ');
  const cap=[10,12,13,14,15,16][Math.min(5,Math.max(0,m[2]))],peso=[...Array(14)].reduce((s,_,i)=>s+n('w'+i),0);
  $('peso').textContent=`Carga ${peso} de ${cap}`+(peso>cap?': sobrecarga, desvantagem em testes físicos e −3 m de deslocamento.':'');$('peso').className=peso>cap?'over':'';
  const sb={Paladar:'especialização contra veneno',Olfato:'especialização para rastrear pelo cheiro',Tato:'truque Empurrão e esp. em Atletismo (agarrar/escalar)',Audição:'truque Recado e esp. em Percepção para ouvir',Visão:'visão no escuro 18 m'}[$('sup').value];
  $('traços').textContent='Deslocamento 9 m. '+(HERC[r]?(hc().traco||'Herança caseira')+((hc().tipo||'').indexOf('Conjura')===0?', suporte':''):hum?'Aprendiz Rápido (especialização ou 2 perícias), Intrépido, Cético, Rede Mundana (Contatos), 1 ritual de dif. 2'+(cl=='Pactuário'?', suporte emprestado do patrono':', sem feitiços nem classe conjuradora'):bru?`Foco Natural (varinha), ${sb}${r=='Meio-Bruxo'?', uma perícia e uma ferramenta extras':', +1 de mana'}`:`Visão no escuro 18 m, Rosto Emprestado (${pb} usos, ${r=='Meio-Dúplico'?'1 hora, Mente Espelhada (contra encantos e detecção)':'8 horas, fraqueza a adivinhação e revelação'})`)+`. Dádiva: ${$('dad').value}${hum?' e '+$('dad2').value:''}.`+(lv>=10?` Paradigma: ${$('par').value}.`:'')+' Cultura: '+($('cult')&&$('cult').value?$('cult').value:(hum?'Sociedade Mundana':bru?'Comunidade Mágica':'Entre Rostos'))+'. Detalhes no capítulo D12.';
+ pintar();
 }
 const salvar=()=>{try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(F().filter(e=>e.id).map(e=>[e.id,e.type=='checkbox'?e.checked:e.value]))))}catch(e){}};
 try{const d=JSON.parse(localStorage.getItem(K)||'{}');window.SS=d.subc;if(d.raca=='Sangue-Bruxo')d.raca=d.lin=='Sub-bruxo'||d.dad=='Sub-bruxo'?'Meio-Bruxo':'Bruxo pleno';if(d.raca)$('raca').value=d.raca;opcoes();F().forEach(e=>{if(e.id in d)e.type=='checkbox'?e.checked=d[e.id]:e.value=d[e.id]});if(!$('cls').value)$('cls').value='Bardo'}catch(e){}
@@ -353,14 +610,13 @@ $('sessao').onclick=()=>{calc();const r=[...$('est').children][2].querySelector(
 let conf=0;$('limpar').onclick=e=>{if(!conf){conf=1;e.target.textContent='Clique de novo para apagar';return}try{localStorage.removeItem(K)}catch(x){}location.reload()};
 document.addEventListener('click',e=>{const d=e.target.dataset.f;if(!d)return;const [s,i]=d.split(','),f=FE[s][i],c=f[0]+afin(s),max=+$('est').children[1].querySelector('b').textContent.split('/')[0];
  if(c>max){$('alerta').textContent='Mana insuficiente para '+f[1]+'.';return}if(c&&$('raca').value.includes('Bruxo')&&$('cls').value!='Pactuário'){if(!+$('est').lastElementChild.querySelector('b').textContent.split('/')[0]){$('alerta').textContent='Saúde mágica zerada: você não conjura.';return}set({gasta:n('gasta')+c,danom:n('danom')+c})}else set({gasta:n('gasta')+c});$('alerta').textContent=`${f[1]} conjurado: ${c} de mana, CD ${e.target.dataset.cd}, ataque ${e.target.dataset.atq}.`;$('alerta').scrollIntoView({block:'nearest'})});
-document.querySelectorAll('[data-aba]').forEach(b=>b.onclick=()=>{const a=document.querySelectorAll('.aba')[b.dataset.aba];a.style.scrollMarginTop=$('topo').offsetHeight+8+'px';a.scrollIntoView()});
 calc();
 
 // catálogo: nome|peso|preço em pc|tipo|dado ou CA|atributo (1 = Destreza)
 const CAT=`Adaga|0|200|a|1d4|1;Maça|1|500|a|1d6|0;Lança|1|100|a|1d6|0;Espada curta|1|1000|a|1d6|1;Espada longa|1|2000|a|1d8|0;Rapieira|1|2500|a|1d8|1;Machado grande|2|3000|a|1d12|0;Espada grande|2|5000|a|2d6|0;Funda|0|20|a|1d4|1;Arco curto|1|2500|a|1d6|1;Besta leve|1|4500|a|1d8|1;Arco longo|2|5000|a|1d8|1;Besta pesada|2|10000|a|1d10|1;Acolchoada de tecido|1|500|r|11,9;Acolchoada de couro|1|1500|r|12,9;Armadura de couro bruto|2|1000|r|13,2;Camisa de malha|2|5000|r|13,2;Peitoral de aço|2|40000|r|14,2;Brunea|2|15000|r|16,0;Placas completa|2|150000|r|18,0;Tocha|0|1|i;Ração (1 dia)|0|50|i;Saco de dormir|1|100|i;Mochila|1|200|i;Clava|1|10|a|1d4|0;Bordão|1|20|a|1d6|0;Machadinha|1|500|a|1d6|0;Cimitarra|1|2000|a|1d6|1;Machado de batalha|1|1000|a|1d8|0;Alabarda|2|2500|a|1d10|0;Besta de mão|1|6000|a|1d6|1`.split(';').map(x=>x.split('|'));
 ((window.HB||{}).item||[]).forEach(e=>CAT.push([e.nome,'0','','i']));
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-$('inv').insertAdjacentHTML('beforebegin',`<div class="g"><label>Adicionar item<select id="cat">${CAT.map((c,i)=>`<option value="${i}">${esc(c[0])}${c[2]?' ('+(c[2]>=100?c[2]/100+' po':c[2]>=10?c[2]/10+' pp':c[2]+' pc')+')':''}</option>`).join('')}</select></label><div><button id="comprar">Comprar</button> <button id="ganhar">Só adicionar</button></div></div><p id="loja" role="status"></p>`);
+$('inv').insertAdjacentHTML('beforebegin',`<div class="g"><label class="campo">Adicionar item do catálogo<select id="cat">${CAT.map((c,i)=>`<option value="${i}">${esc(c[0])}${c[2]?' ('+(c[2]>=100?c[2]/100+' po':c[2]>=10?c[2]/10+' pp':c[2]+' pc')+')':''}</option>`).join('')}</select></label><div class="botoes"><button type="button" id="comprar">Comprar</button><button type="button" id="ganhar">Só adicionar</button></div></div><p id="loja" role="status"></p>`);
 function pegar(paga){const [nome,peso,preco,t,v,des]=CAT[$('cat').value],vago=[...Array(14).keys()].find(i=>!$('i'+i).value);
  if(vago==null){$('loja').textContent='Mochila cheia.';return}
  if(paga){const tem=n('m_po')*100+n('m_pp')*10+n('m_pc'),r=tem-preco;if(!preco||r<0){$('loja').textContent=preco?'Dinheiro insuficiente.':'Item sem preço: use Só adicionar.';return}$('m_po').value=Math.floor(r/100);$('m_pp').value=Math.floor(r%100/10);$('m_pc').value=r%10}
@@ -372,14 +628,47 @@ $('comprar').onclick=()=>pegar(true);$('ganhar').onclick=()=>pegar(false);
 // armaduras do catálogo precisam existir antes de recuperar a ficha salva
 try{const d=JSON.parse(localStorage.getItem(K)||'{}');['12,9','14,2','18,0'].forEach(v=>$('arm').add(new Option('CA '+v.split(',')[0],v)));if(d.arm)$('arm').value=d.arm}catch(e){}
 // feitiços e rituais marcados, à mão no Combate
-$('armas').insertAdjacentHTML('afterend','<h2>Prontos para usar</h2><div id="prontos"></div>');
+$('armas').insertAdjacentHTML('afterend','<h3>Prontos para usar</h3><div id="prontos"></div>');
 function prontos(){let h='';SP.forEach(s=>FE[s].forEach((f,i)=>{const b=document.querySelector(`#lf [data-f="${s},${i}"]`);if(b&&$(fid(s,f,i)).checked)h+=`<p><b>${esc(f[1])}</b>: ${esc(f[2])}. <small>${esc(document.querySelector(`[data-a="${s},${i}"]`).textContent)}</small> <button data-p="${s},${i}"${b.disabled?' disabled':''}>Conjurar</button></p>`}));
  RI.forEach((r,i)=>{if($(r[7]?'rh'+r[7]:'r'+i).checked)h+=`<p><b>${esc(r[0])}</b> (ritual): ${esc(r[4])}. <small>Custo: ${esc(r[5])}. Componentes: ${esc(r[6])}.</small></p>`});
  $('prontos').innerHTML=h||'<small>Marque feitiços e rituais na parte de Magia e eles aparecem aqui.</small>'}
+// ---- visual da ficha: título, barras de vida e mana, retrato e navegação por seções ----
+function pintar(){
+ $('tituloNome').textContent=$('nome').value.trim()||'Sem nome ainda';
+ $('quem').textContent=`${$('raca').value} · ${$('cls').value} de nível ${$('nivel').value||1}`;
+ [...$('est').children].slice(0,2).forEach(d=>{const [v,m]=d.querySelector('b').textContent.split('/').map(x=>parseInt(x.replace('−','-'))||0);d.style.setProperty('--f',Math.max(0,Math.min(100,m?v/m*100:0))+'%')});
+ const r=$('retrato').value,im=$('retratoBox').querySelector('img');im.hidden=!r;if(r&&im.getAttribute('src')!==r)im.src=r;$('rmRetrato').hidden=!r;
+}
+const secoes=()=>[...document.querySelectorAll('#corpo>.aba')];
+const ABA='ficha-secao';let abaAtual=-1;
+function aba(i,gravar){
+ const ls=secoes();if(i>=ls.length)i=ls.length-1;abaAtual=i;
+ const uma=i>=0;$('corpo').classList.toggle('uma',uma);
+ ls.forEach((a,j)=>a.hidden=uma&&j!==i);
+ document.querySelectorAll('[data-aba]').forEach(b=>b.classList.toggle('on',+b.dataset.aba===i));
+ if(gravar)try{localStorage.setItem(ABA,i)}catch(e){}
+}
+function espiar(){
+ if(abaAtual>=0)return;
+ const y=$('topo').offsetHeight+28,ls=secoes();let at=0;
+ ls.forEach((a,i)=>{if(a.getBoundingClientRect().top<=y)at=i});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)at=ls.length-1;
+ document.querySelectorAll('[data-aba]').forEach(b=>b.classList.toggle('on',+b.dataset.aba===at));
+}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-aba]');if(!b)return;const i=+b.dataset.aba;aba(i,true);if(i<0){const a=secoes()[0];if(a)a.scrollIntoView({block:'start'})}});
+let spy=0;addEventListener('scroll',()=>{if(!spy)spy=requestAnimationFrame(()=>{spy=0;espiar()})},{passive:true});
+addEventListener('resize',espiar);
+$('retratoBox').addEventListener('click',()=>document.querySelector('.fRetrato').click());
+$('retratoBox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.querySelector('.fRetrato').click()}});
+document.querySelector('.fRetrato').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);$('retrato').value=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(u);calc();salvar()};im.onerror=()=>URL.revokeObjectURL(u);im.src=u});
+$('rmRetrato').addEventListener('click',e=>{e.stopPropagation();$('retrato').value='';calc();salvar()});
+let inicial=0;try{inicial=+(localStorage.getItem(ABA)??0)}catch(e){}aba(inicial,false);
 document.addEventListener('click',e=>{const p=e.target.dataset.p;if(p)document.querySelector(`#lf [data-f="${p}"]`).click()});
 const calcBase=calc;calc=function(){calcBase();prontos()};
 calc();
-<\/script></body></html>
+espiar();
+<\/script>
+</body></html>
 </script>
 <script type="text/plain" id="src-arvore"><title>Árvore de habilidades D12: o Carmesim</title>
 <meta name="claude:search" content="Árvore de habilidades interativa de um RPG caseiro, com classes amaldiçoadas, heranças, feitiços e rituais. Toque num nó para ler a regra e ajuste o nível para ver o que está liberado.">
