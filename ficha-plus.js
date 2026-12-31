@@ -150,7 +150,13 @@ const file=el("input",{type:"file",accept:".json",hidden:true,onchange:async e=>
 file.addEventListener("input",e=>e.stopPropagation());
 const botoes=[
   btn("✦ Criar personagem",()=>{try{salvar();parent.go("t","criar")}catch(e){show("Abra a ficha pelo site")}},"tb pri"),
-  btn("Item único",()=>cadastrar(box),"tb"),
+  btn("Item único",()=>{
+    const i=[...document.querySelectorAll("#corpo>.aba")].indexOf(box.closest(".aba"));
+    if(box.firstChild&&box.offsetParent){box.replaceChildren();return}
+    document.querySelector(`[data-aba="${i}"]`)?.click();
+    if(!box.firstChild)cadastrar(box);
+    box.scrollIntoView({block:"center"});
+  },"tb"),
   btn("Exportar",()=>{salvar();const a=el("a",{href:URL.createObjectURL(new Blob([store(K)],{type:"application/json"})),download:($("nome").value||"ficha")+".json"});a.click()},"tb"),
   btn("Importar",()=>file.click(),"tb"),
   btn("Restaurar anterior",()=>{const o=store(K+"-anterior");if(!o){show("Não há ficha anterior");return}salvar();keep(K+"-anterior",store(K));keep(K,o);location.reload()},"tb"),
