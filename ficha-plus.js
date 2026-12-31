@@ -65,7 +65,7 @@ let chaveHBP="";
 function atualizarHBP(){
  try{if(parent===window)return;
   const ps=parent.eval("S.pages");
-  const k=["antecedentes","destinos","proficiencias","classes-a5e","sangue-bruxo","duplico","humano"].map(id=>{const p=ps.find(x=>x.id===id);return id+":"+(p?(p.u||0)+":"+p.h.length:"-")}).join("|");
+  const k=JSON.stringify(parent.S.hb).length+"|"+["proficiencias","classes-a5e","sangue-bruxo","duplico","humano"].map(id=>{const p=ps.find(x=>x.id===id);return id+":"+(p?(p.u||0)+":"+p.h.length:"-")}).join("|");
   if(k===chaveHBP)return;chaveHBP=k;const n=parent.hbPagesData();if(n&&typeof n==="object")window.HBP=n;listas();
  }catch(e){}
 }
