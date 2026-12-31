@@ -67,6 +67,7 @@ function terminar(){
   if(!SUB[o.cls]?.includes(o.subc))delete o.subc;
   (W.eq||"").split("\n").filter(Boolean).slice(0,14).forEach((t,i)=>{o["i"+i]=t;o["w"+i]="1"});
   o.criarFei=fei;
+  try{window.novaFicha()}catch(e){return}
   try{const a=localStorage.getItem(K);if(a)localStorage.setItem(K+"-anterior",a)}catch(e){}
   gravar(o);passo=0;go("t","ficha");
 }
@@ -87,13 +88,63 @@ function salvarItem(){
   if(s!=null){f["i"+s]="✦ "+nome;f["w"+s]="1"}
   f.unico=JSON.stringify({nome,r});gravar(f);go("t","ficha");
 }
-function render(){const box=$("#extra");if(!box||route.v!=="t")return;route.id==="criar"?criar(box):route.id==="item"&&item(box)}
+// ---- biblioteca pessoal (só neste navegador) ----
+const BIB=K+"-biblioteca",ATUAL=K+"-atual";
+const bib=()=>{try{return JSON.parse(localStorage.getItem(BIB))||[]}catch(e){return[]}};
+function guardar(){
+  const d=localStorage.getItem(K);if(!d||d==="{}")return true;
+  try{const l=bib(),id=localStorage.getItem(ATUAL)||String(Date.now()),i=l.findIndex(x=>x.id===id);
+    if(i<0)l.push({id,d});else l[i].d=d;
+    localStorage.setItem(BIB,JSON.stringify(l));localStorage.setItem(ATUAL,id);return true;
+  }catch(e){alert("Sem espaço no navegador para guardar o personagem. Exporte a ficha antes de continuar.");return false}
+}
+// guarda o atual; a próxima ficha vira um personagem novo
+window.novaFicha=()=>{if(!guardar())throw 0;localStorage.removeItem(ATUAL)};
+const FIL={q:"",cls:"",tag:""},VER=K+"-biblioteca-ver";
+const lerF=x=>{try{return JSON.parse(x.d)}catch(e){return{}}};
+const norm2=t=>String(t||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+function biblioteca(box){
+  guardar();const l=bib(),classes=[...new Set(l.map(x=>lerF(x).cls).filter(Boolean))].sort();
+  if(!classes.includes(FIL.cls))FIL.cls="";
+  if(!l.some(x=>(x.tags||[]).includes(FIL.tag)))FIL.tag="";
+  box.innerHTML=`<div class="thead"><h1 class="pageT">Meus personagens</h1></div><p class="exp">As fichas ficam só neste navegador. Para levar a outro, abra a ficha e use Exportar.</p>
+  <div class="bfil"><input data-f="q" type="search" placeholder="Buscar nome, classe, herança ou tag" value="${esc(FIL.q)}"><select data-f="cls"><option value="">Todas as classes</option>${classes.map(c=>`<option${c===FIL.cls?" selected":""}>${esc(c)}</option>`).join("")}</select><button class="btn" data-x="bib-ver"></button><button class="btn solid" data-x="bib-novo">Novo personagem</button></div><div id="btags"></div><div id="blista"></div>`;
+  lista();
+}
+function lista(){
+  const l=bib(),atual=localStorage.getItem(ATUAL),grade=localStorage.getItem(VER)!=="lista";
+  $("[data-x=bib-ver]").textContent=grade?"Ver em lista":"Ver em grade";
+  const tags=[...new Set(l.flatMap(x=>x.tags||[]))].sort();
+  $("#btags").innerHTML=tags.map(t=>`<button class="btag${t===FIL.tag?" on":""}" data-x="bib-tag" data-tag="${esc(t)}">${esc(t)}</button>`).join("");
+  const vis=l.filter(x=>{const f=lerF(x);return(!FIL.cls||f.cls===FIL.cls)&&(!FIL.tag||(x.tags||[]).includes(FIL.tag))&&norm2([f.nome,f.cls,f.raca,...(x.tags||[])].join(" ")).includes(norm2(FIL.q))});
+  const el=$("#blista");el.className=grade?"bgrade":"";
+  el.innerHTML=vis.map(x=>{const f=lerF(x),img=String(f.retrato||"").startsWith("data:image/")?`<img src="${esc(f.retrato)}" alt="">`:`<span class="bsem">${esc((f.nome||"?")[0])}</span>`;
+    return`<div class="bcard" data-id="${esc(x.id)}">${img}<div><b>${esc(f.nome||"Sem nome")}</b>${x.id===atual?" (em uso)":""}<small>${esc([f.raca,f.cls,f.nivel&&"nível "+f.nivel].filter(Boolean).join(" · "))}</small><input data-tags placeholder="Tags, separadas por vírgula" value="${esc((x.tags||[]).join(", "))}"><p><button class="btn solid" data-x="bib-abrir">Abrir</button> <button class="btn danger" data-x="bib-excluir">Excluir</button></p></div></div>`}).join("")||`<p>${l.length?"Nada com esse filtro.":"Nenhum personagem ainda."}</p>`;
+}
+document.addEventListener("input",e=>{const f=e.target.dataset?.f;if(f&&e.target.closest("#extra")){FIL[f]=e.target.value;lista()}});
+document.addEventListener("change",e=>{if(!e.target.matches?.("#extra [data-tags]"))return;
+  const l=bib(),p=l.find(x=>x.id===e.target.closest("[data-id]").dataset.id);if(!p)return;
+  p.tags=[...new Set(e.target.value.split(",").map(t=>t.trim().toLowerCase()).filter(Boolean))];
+  try{localStorage.setItem(BIB,JSON.stringify(l))}catch(x){alert("Sem espaço no navegador para salvar as tags.")}
+  setTimeout(lista)});
+function acaoBib(x,id){
+  if(x==="bib-novo"){window.novaFicha();localStorage.removeItem(K);passo=0;for(const k in W)delete W[k];Object.assign(W,{raca:"Bruxo pleno",sup:"Paladar",cls:"Bardo",nivel:"3"});go("t","criar");return}
+  if(x==="bib-ver"){localStorage.setItem(VER,localStorage.getItem(VER)==="lista"?"grade":"lista");lista();return}
+  if(!guardar())return;
+  const l=bib(),p=l.find(y=>y.id===id);if(!p)return;
+  if(x==="bib-abrir"){localStorage.setItem(K,p.d);localStorage.setItem(ATUAL,id);go("t","ficha");return}
+  if(!confirm("Excluir este personagem? Não dá para desfazer."))return;
+  localStorage.setItem(BIB,JSON.stringify(l.filter(y=>y.id!==id)));
+  if(localStorage.getItem(ATUAL)===id){localStorage.removeItem(ATUAL);localStorage.removeItem(K)}
+  render();
+}
+function render(){const box=$("#extra");if(!box||route.v!=="t")return;route.id==="criar"?criar(box):route.id==="item"?item(box):route.id==="biblioteca"&&biblioteca(box)}
 document.addEventListener("input",e=>{const k=e.target.dataset?.k;if(!k||!e.target.closest("#extra"))return;W[k]=e.target.type==="checkbox"?e.target.checked:e.target.value});
 document.addEventListener("change",e=>{if(e.target.type==="radio"&&e.target.closest("#extra")){const y=scrollY;render();scrollTo(0,y)}});
 document.addEventListener("click",e=>{const x=e.target.closest?.("#extra [data-x]")?.dataset.x;if(!x)return;
-  if(x==="fim")terminar();else if(x==="item")salvarItem();else{passo+=+x;render();scrollTo(0,0)}});
-document.head.insertAdjacentHTML("beforeend",`<style>#extra{max-width:760px;margin:auto}#extra progress{width:100%;accent-color:var(--red)}.exp{font-size:1.1em}#extra details{border-left:3px solid var(--red);padding:4px 12px;margin:12px 0}#extra summary{cursor:pointer;font-weight:700}.cp,.op{display:block;margin:10px 0}.cp small,.op small{display:block;opacity:.75}.cp input,.cp select,.cp textarea{width:100%;font:inherit;padding:8px;background:var(--card);color:var(--ink);border:1px solid var(--line)}.op{display:flex;gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}.op:has(:checked){border-color:var(--red);box-shadow:0 0 0 1px var(--red)}.op:has(:disabled){opacity:.6}.nv{display:flex;gap:10px;justify-content:space-between}</style>`);
-TOOLS.push(["criar","Criar personagem"],["item","Item único"]);
+  if(x==="bib-tag"){const t=e.target.closest("[data-tag]").dataset.tag;FIL.tag=FIL.tag===t?"":t;lista()}else if(x.startsWith("bib-"))acaoBib(x,e.target.closest("[data-id]")?.dataset.id);else if(x==="fim")terminar();else if(x==="item")salvarItem();else{passo+=+x;render();scrollTo(0,0)}});
+document.head.insertAdjacentHTML("beforeend",`<style>#extra{max-width:760px;margin:auto}#extra progress{width:100%;accent-color:var(--red)}.exp{font-size:1.1em}#extra details{border-left:3px solid var(--red);padding:4px 12px;margin:12px 0}#extra summary{cursor:pointer;font-weight:700}.cp,.op{display:block;margin:10px 0}.cp small,.op small{display:block;opacity:.75}.cp input,.cp select,.cp textarea{width:100%;font:inherit;padding:8px;background:var(--card);color:var(--ink);border:1px solid var(--line)}.op{display:flex;gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}.op:has(:checked){border-color:var(--red);box-shadow:0 0 0 1px var(--red)}.op:has(:disabled){opacity:.6}.nv{display:flex;gap:10px;justify-content:space-between}.bfil{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.bfil input{flex:1;min-width:200px}.bfil input,.bfil select,.bcard input{font:inherit;padding:8px;background:var(--card);color:var(--ink);border:1px solid var(--line)}.btag{font:inherit;margin:0 6px 8px 0;padding:2px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.btag.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}.bcard{display:flex;gap:12px;padding:12px;margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:10px}.bcard>div{flex:1;min-width:0}.bcard small{display:block;opacity:.75}.bcard input{width:100%;box-sizing:border-box;margin-top:8px}.bcard img,.bsem{width:72px;height:72px;object-fit:cover;border-radius:8px}.bsem{display:grid;place-items:center;font-size:2em;border:1px solid var(--line)}.bgrade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.bgrade .bcard{flex-direction:column;margin:0}.bgrade .bcard img,.bgrade .bsem{width:100%;height:160px}</style>`);
+TOOLS.push(["biblioteca","Meus personagens"],["criar","Criar personagem"],["item","Item único"]);
 const base=draw;draw=function(){base();render()};
 drawNav();render();
 })();

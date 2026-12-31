@@ -1986,7 +1986,7 @@ function drawNav(){
  const q=norm($("#q").value.trim());
  let html="";
  for(const[cat,label]of Object.entries(CATS)){
-  const ps=S.pages.filter(p=>p.c===cat&&(!q||norm(p.t).includes(q)||textOf(p).includes(q)));
+  const ps=S.pages.filter(p=>(/^pactu[áa]rio/i.test(p.t)?"classes":p.c)===cat&&(!q||norm(p.t).includes(q)||textOf(p).includes(q)));
   if(q&&!ps.length)continue;
   html+="<h3>"+label+"</h3>";
   html+=ps.map(p=>'<a class="nl'+(route.v==="p"&&route.id===p.id?" on":"")+'" href="#p/'+p.id+'">'+esc(p.t)+"</a>").join("");

@@ -63,7 +63,7 @@ function ir(id){
   try{salvar();if(parent.document.body.classList.contains("solo"))window.open(parent.location.pathname+"#p/"+id);else parent.go("p",id)}catch(e){show("Abra a ficha pelo site para seguir o link")}
 }
 const RP={"Bruxo pleno":"sangue-bruxo","Meio-Bruxo":"sangue-bruxo","Dúplico pleno":"duplico","Meio-Dúplico":"duplico",Humano:"humano"};
-const CP={Licantropo:"licantropo",Vampiro:"vampiro",Arcanista:"arcanista","Artífice":"artifice",Alquimista:"alquimista"};
+const CP={Licantropo:"licantropo",Vampiro:"vampiro",Arcanista:"arcanista","Artífice":"artifice",Alquimista:"alquimista","Pactuário":"pactuario"};
 const sec=el("section",{className:"aba regras"});$("corpo").append(sec);sec.hidden=$("corpo").classList.contains("uma");
 const nb=btn("Regras",()=>{});nb.dataset.aba=document.querySelectorAll(".aba").length-1;
 const nav=document.querySelector("[data-aba]").parentElement;nav.insertBefore(nb,nav.querySelector(".tudo"));
@@ -120,8 +120,10 @@ regras();
 let I=[];try{I=parent.ITEM||[]}catch(e){}
 const salvo=(()=>{try{return JSON.parse(store(K)||"{}")}catch(e){return{}}})();
 const uni=el("input",{type:"hidden",id:"unico",value:salvo.unico||""}),card=el("div",{className:"card"}),box=el("div");
-($("itemUnico")||$("corpo")).append(card,box,uni);
+const criarItem=btn("✦ Criar item único",()=>cadastrar(box),"pri");
+($("itemUnico")||$("corpo")).append(card,criarItem,box,uni);
 function paint(){let it=null;try{it=JSON.parse(uni.value)}catch(e){}
+  criarItem.hidden=!!it;
   card.replaceChildren();
   if(it)card.append(el("h3",{textContent:"Item único: ✦ "+it.nome}),...I.map((t,i)=>el("p",{textContent:t[0]+": "+t[2][it.r[i]-1]})))}
 function cadastrar(box){
@@ -145,21 +147,14 @@ if(salvo.criarFei){document.querySelectorAll("#lf label").forEach(l=>{if(salvo.c
 const file=el("input",{type:"file",accept:".json",hidden:true,onchange:async e=>{
   e.stopPropagation();
   try{const o=JSON.parse(await file.files[0].text());if(typeof o!="object"||!("nome" in o))throw 0;
-    keep(K+"-anterior",store(K)||"{}");keep(K,JSON.stringify(o));location.reload()}catch(x){show("Arquivo de ficha inválido")}
+    parent.novaFicha?.();keep(K+"-anterior",store(K)||"{}");keep(K,JSON.stringify(o));location.reload()}catch(x){show("Arquivo de ficha inválido")}
 }});
 file.addEventListener("input",e=>e.stopPropagation());
 const botoes=[
   btn("✦ Criar personagem",()=>{try{salvar();parent.go("t","criar")}catch(e){show("Abra a ficha pelo site")}},"tb pri"),
-  btn("Item único",()=>{
-    const i=[...document.querySelectorAll("#corpo>.aba")].indexOf(box.closest(".aba"));
-    if(box.firstChild&&box.offsetParent){box.replaceChildren();return}
-    document.querySelector(`[data-aba="${i}"]`)?.click();
-    if(!box.firstChild)cadastrar(box);
-    box.scrollIntoView({block:"center"});
-  },"tb"),
   btn("Exportar",()=>{salvar();const a=el("a",{href:URL.createObjectURL(new Blob([store(K)],{type:"application/json"})),download:($("nome").value||"ficha")+".json"});a.click()},"tb"),
   btn("Importar",()=>file.click(),"tb"),
-  btn("Restaurar anterior",()=>{const o=store(K+"-anterior");if(!o){show("Não há ficha anterior");return}salvar();keep(K+"-anterior",store(K));keep(K,o);location.reload()},"tb"),
+  btn("Restaurar anterior",()=>{const o=store(K+"-anterior");if(!o){show("Não há ficha anterior");return}salvar();parent.novaFicha?.();keep(K+"-anterior",store(K));keep(K,o);location.reload()},"tb"),
   file];
 const mais=$("mais");
 if(mais)mais.append(...botoes);
