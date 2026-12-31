@@ -1,5 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="carmesim-build" content="2027-01-01T02-35">
 <title>o Carmesim</title>
 <meta name="description" content="Compêndio editável da campanha D12: o Carmesim. Regras, heranças, classes amaldiçoadas, feitiços, rituais, bestiário, ficha de personagem e oficina de homebrew.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 12c14 20 26 34 26 50a26 26 0 1 1-52 0C24 46 36 32 50 12Z' fill='%239b1230'/></svg>">
@@ -2591,10 +2592,10 @@ function hbPagesData(){
  return out;
 }
 function SRC(k){const h=document.getElementById("src-"+k).textContent.split("<\\/script").join("</scr"+"ipt");
- if(k!=="ficha")return h+"<scr"+"ipt src=\"arvore-plus.js\"></scr"+"ipt>";
+ if(k!=="ficha")return h+"<scr"+"ipt src=\"arvore-plus.js?t="+Date.now()+"\"></scr"+"ipt>";
  const hb=JSON.stringify({fei:S.hb.fei,rit:S.hb.rit,item:S.hb.item,her:S.hb.her,cul:S.hb.cul,cls:S.hb.cls,ant:S.hb.ant,dest:S.hb.dest,esp:S.hb.esp}).replace(/</g,"\\u003c");
  const hbp=JSON.stringify(hbPagesData()).replace(/</g,"\\u003c");
- return h.replace("<script>",()=>"<script>window.HB="+hb+"</scr"+"ipt><script>window.HBP="+hbp+"</scr"+"ipt><script>")+(h.includes("Ficha D12")?"<scr"+"ipt src=\"ficha-plus.js\"></scr"+"ipt>":"")}
+ return h.replace("<script>",()=>"<script>window.HB="+hb+"</scr"+"ipt><script>window.HBP="+hbp+"</scr"+"ipt><script>")+(h.includes("Ficha D12")?"<scr"+"ipt src=\"ficha-plus.js?t="+Date.now()+"\"></scr"+"ipt>":"")}
 function viewTool(k){
  if(k!=="ficha"&&k!=="arvore")return '<div id="extra"></div>';
  const cfg={ficha:{title:"Ficha D12: o Carmesim",note:"Os números se calculam sozinhos. A ficha fica salva neste navegador. Para levar a outro, exporte o personagem."},
@@ -2708,9 +2709,23 @@ try{document.execCommand("defaultParagraphSeparator",false,"p")}catch(e){}
 try{document.execCommand("styleWithCSS",false,false)}catch(e){}
 load();applyTheme();route=parseHash();draw();
 </script>
-<script src="qol.js"></script>
-<script src="criar.js"></script>
-<script type="module" src="sync.js"></script>
+<script>
+// Carrega os arquivos do site sempre novos: depois de uma atualização no GitHub, basta recarregar (F5),
+// sem Ctrl+Shift+R. O navegador guarda cada endereço por até 10 minutos; com o número novo, ele busca de novo.
+(async()=>{
+ const t=Date.now(),carrega=f=>new Promise(ok=>{const s=document.createElement("script");s.src=f+"?t="+t;s.onload=ok;s.onerror=()=>{console.warn("Não carregou:",f);ok()};document.head.append(s)});
+ for(const f of ["qol.js","criar.js"])try{await carrega(f)}catch(e){console.warn(e)}
+ try{await import("./sync.js?t="+t)}catch(e){console.warn("sync.js não carregou:",e)}
+ // A página em si também pode estar guardada. Comparamos o carimbo da versão publicada com o desta página;
+ // se a publicada for mais nova, recarregamos uma vez por aba com um endereço novo, que força a busca.
+ try{
+  if(sessionStorage.getItem("carmesim-recarregou")||new URLSearchParams(location.search).has("r"))return;
+  const r=await fetch(location.pathname,{cache:"no-store",headers:{Range:"bytes=0-600"}}),txt=await r.text();
+  const m=txt.match(/name="carmesim-build" content="([^"]+)"/),atual=document.querySelector('meta[name="carmesim-build"]')?.content;
+  if(m&&atual&&m[1]!==atual){sessionStorage.setItem("carmesim-recarregou","1");const u=new URL(location);u.searchParams.set("r",t);location.replace(u)}
+ }catch(e){}
+})();
+</script>
 <style>body.solo #ifr{position:fixed!important;inset:0;width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;max-height:none!important;margin:0;border:0;border-radius:0;z-index:50}</style>
 <script>
 if(new URLSearchParams(location.search).has("solo")){document.body.classList.add("solo");document.title="Ficha D12"}
