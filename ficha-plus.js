@@ -59,6 +59,16 @@ $("topo").insertBefore(barra,$("alerta"));
 
 // ---- regras vindas do compêndio ----
 const pags=()=>{try{return parent!==window?parent.eval("S.pages"):[]}catch(e){return[]}};
+// as tabelas do compêndio (antecedentes, proficiências por classe, especialização) entram pela variável HBP;
+// dentro do site, relê quando alguma dessas páginas muda, e a ficha recalcula com os dados novos
+let chaveHBP="";
+function atualizarHBP(){
+ try{if(parent===window)return;
+  const ps=parent.eval("S.pages");
+  const k=["antecedentes","destinos","proficiencias","classes-a5e","sangue-bruxo","duplico","humano"].map(id=>{const p=ps.find(x=>x.id===id);return id+":"+(p?(p.u||0)+":"+p.h.length:"-")}).join("|");
+  if(k===chaveHBP)return;chaveHBP=k;const n=parent.hbPagesData();if(n&&typeof n==="object")window.HBP=n;listas();
+ }catch(e){}
+}
 function ir(id){
   try{salvar();if(parent.document.body.classList.contains("solo"))window.open(parent.location.pathname+"#p/"+id);else parent.go("p",id)}catch(e){show("Abra a ficha pelo site para seguir o link")}
 }
@@ -69,8 +79,8 @@ const nb=btn("Regras",()=>{});nb.dataset.aba=document.querySelectorAll(".aba").l
 const nav=document.querySelector("[data-aba]").parentElement;nav.insertBefore(nb,nav.querySelector(".tudo"));
 let chave;
 function regras(){
-  const r=$("raca").value,c=$("cls").value,s=$("lsub").hidden?"":$("subc").value,lv=Math.max(1,n("nivel"));
-  if(chave===[r,c,s,lv].join())return;chave=[r,c,s,lv].join();
+  const r=$("raca").value,c=$("cls").value,s=$("lsub").hidden?"":$("subc").value,lv=Math.max(1,n("nivel")),an=antecedente(),dst=$("dest").value.trim();
+  if(chave===[r,c,s,lv,an&&an.nome,dst].join())return;chave=[r,c,s,lv,an&&an.nome,dst].join();
   const all=pags(),doc=id=>{const p=all.find(p=>p.id===id);return p&&{p,b:new DOMParser().parseFromString(p.h,"text/html").body}};
   const link=(t,id)=>btn(t+" ↗",()=>ir(id));
   const colHer=el("div"),colCls=el("div");
@@ -86,6 +96,13 @@ function regras(){
       [...tb.rows].slice(1).forEach(tr=>list.append(el("li",{},el("strong",{textContent:tr.cells[0].textContent+": "}),tr.cells[i]?.textContent||"")))}
     colHer.append(el("h3",{textContent:r}),list,link("Ver herança",h.p.id));
   }
+  // antecedente e destino escolhidos: o que cada um dá, lido das páginas do compêndio
+  const pg=id=>{const p=all.find(x=>x.id===id);return p&&new DOMParser().parseFromString(p.h,"text/html").body};
+  if(an){const b=pg("antecedentes"),d=b&&b.querySelector(`details[data-ant="${an.nome}"]`),box=el("details",{open:true},el("summary",{textContent:"Antecedente: "+an.nome}));
+    if(d)d.querySelectorAll(":scope > p").forEach(x=>box.append(x.cloneNode(true)));
+    box.append(link("Ver antecedentes","antecedentes"));colHer.append(box)}
+  if(dst){const b=pg("destinos"),d=b&&b.querySelector(`details[data-dest="${CSS.escape(dst)}"]`);
+    if(d){const box=el("details",{open:true},el("summary",{textContent:"Destino: "+dst}));d.querySelectorAll(":scope > p").forEach(x=>box.append(x.cloneNode(true)));box.append(link("Ver destinos","destinos"));colHer.append(box)}}
 
   const k=doc(CP[c]);colCls.append(el("h3",{textContent:`${c}, nível ${lv}`}));
   if(k){
@@ -111,9 +128,10 @@ function regras(){
     const row=a&&[...a.b.querySelectorAll("tr,li")].find(e=>e.textContent.trim().startsWith(c));
     colCls.append(el("p",{textContent:row?(row.cells?[...row.cells].slice(1).map(x=>x.textContent).join(" · "):row.textContent):"Ganhos por nível: consulte a classe no A5E."}),link("Ver classes do A5E","classes-a5e"));
   }
-  sec.append(el("h3",{textContent:"Consultar"}),el("div",{className:"bar"},link("Feitiços","feiticos"),link("Rituais","rituais"),link("Afinidade","afinidade"),link("Equipamento","equipamento"),link("Regras gerais","regras")));
+  sec.append(el("h3",{textContent:"Consultar"}),el("div",{className:"bar"},link("Antecedentes","antecedentes"),link("Destinos","destinos"),link("Proficiências e especialização","proficiencias"),link("Classes do A5E","classes-a5e"),link("Feitiços","feiticos"),link("Rituais","rituais"),link("Afinidade","afinidade"),link("Equipamento","equipamento"),link("Regras gerais","regras")));
 }
-const antes=calc;calc=function(){antes();regras()};
+const antes=calc;calc=function(){atualizarHBP();antes();regras()};
+atualizarHBP();calc();
 regras();
 
 // ---- item único (cadastro, sem rolagem) ----

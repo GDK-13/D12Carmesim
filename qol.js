@@ -311,7 +311,8 @@ function ficha(){
   const a=$1(".thead .actions");if(route.v!=="t"||route.id!=="ficha"||!a||a.dataset.extra)return;a.dataset.extra=1;
   a.append(
     btn("Exportar personagem",()=>{const d=localStorage.getItem(FK);if(!d){toast("Preencha algo na ficha primeiro");return}dl("ficha-"+slug(JSON.parse(d).nome||"personagem")+".json","application/json",d)}),
-    btn("Importar personagem",()=>arquivo.click()));
+    btn("Importar personagem",()=>arquivo.click()),
+    btn("Exportar PDF",()=>{const i=$1("#ifr");if(!i||!i.contentWindow){toast("Abra a ficha primeiro");return}try{i.contentWindow.print()}catch(e){toast("Use o botão Exportar PDF dentro da ficha")}},"btn solid","Imprime a ficha completa: no destino, escolha Salvar como PDF"));
 }
 
 function melhorar(){

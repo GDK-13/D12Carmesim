@@ -159,6 +159,15 @@ article th{background:none;color:var(--ink);font-variant:normal;letter-spacing:0
 .mais[open]{flex-basis:100%}
 .mais>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 [hidden]{display:none!important}
+article details{border-bottom:1px solid var(--line);margin:6px 0}
+article details>summary{cursor:pointer;list-style:none;padding:7px 0;font:400 1.15rem/1.3 "IM Fell English",Georgia,serif;color:var(--red)}
+article details>summary::before{content:"+";font:700 14px "Alegreya Sans",sans-serif;color:var(--dim);margin-right:8px}
+article details[open]>summary::before{content:"−"}
+article details>summary::-webkit-details-marker{display:none}
+article details h4{margin:.8em 0 .2em;color:var(--dim)}
+article .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:0 28px}
+article .duo ol{padding-left:1.4em}
+article:has(table.amplo){max-width:1040px}
 </style></head><body>
 <div class="topbar">
  <button class="icon" id="menu" aria-label="Abrir menu">☰</button>
@@ -406,7 +415,16 @@ summary .meta{margin-left:auto;font:600 11.5px var(--sans);color:var(--soft);whi
 }
 @media(max-width:360px){.g{grid-template-columns:minmax(0,1fr)}}
 
-/* impressão */
+/* integração com o compêndio */
+.info{margin:8px 0 0;padding:0 0 0 14px;border-left:3px solid var(--line2);font:14px/1.45 var(--body);color:var(--fg)}
+.info:empty{display:none}
+.info b{font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-right:6px}
+#per .nm.dalista{border-bottom:1px dotted var(--line2)}
+#perLimite b{font:700 14px var(--sans);color:var(--red)}
+.txtprint{display:none}
+.roda{display:none}
+
+/* impressão e exportação em PDF */
 @media print{
  :root,:root:not([data-theme=light]),:root[data-theme=light],:root[data-theme=dark]{--bg:#fff;--card:#fff;--fg:#111;--soft:#444;--line:#bbb;--line2:#777;--red:#8c1024;--red2:#640a19;--tint:#f1f0ec;--on:#fff;--mana:#111;--warn:#8c1024;color-scheme:light}
  body{background:#fff;font-size:12px}
@@ -416,12 +434,36 @@ summary .meta{margin-left:auto;font:600 11.5px var(--sans);color:var(--soft);whi
  .folha::before{display:none}
  #est>div,#attr>div,#salv>div,.g label,#cons label,#inv .r,.fei,.arma,#lf details,#lr details{break-inside:avoid}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ @page{size:A4;margin:12mm 11mm 16mm}
+ body{font-size:11.5px}
+ h1{font-size:26px}
+ .cab{grid-template-columns:84px minmax(0,1fr)}
+ .retrato{width:84px;height:106px}
+ #corpo{display:block;margin-top:12px}
+ .folha .aba[hidden]{display:block!important}
+ .aba{margin:0 0 16px}
+ .aba>h2:first-child,.aba h3,.legenda{break-after:avoid}
+ #attr,#salv,.g,#cons,#inv .r,.arma,.fei,#lf details,#lr details,.regras li,.card,.txtprint,details{break-inside:avoid}
+ #per{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #salv{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #est{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .mdois{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .regras .duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .retrato .dica{display:none}
+ textarea{display:none!important}
+ .txtprint{display:block!important;white-space:pre-wrap;font:14px/1.4 var(--body);color:var(--fg);border:1px solid var(--line2);border-radius:2px;padding:6px 9px;min-height:40px;margin-top:4px}
+ .txtprint:empty::before{content:"—";color:var(--soft)}
+ #loja,#mais,.botoes,#res,.regras .bar,.regras button,label:has(#cat),.campo:has(#cat){display:none!important}
+ input::placeholder,textarea::placeholder{color:transparent;opacity:0}
+ #lf .fei:has(input:not(:checked)),#lf details:not(:has(input:checked)),#lr details:has(input:not(:checked)){display:none!important}
+ .roda{display:block!important;position:fixed;left:0;right:0;bottom:0;font:10.5px var(--sans);color:var(--soft);border-top:1px solid var(--line);padding-top:3px;display:flex;justify-content:space-between}
 }
 </style></head><body><main>
 <div class="ferram">
  <div class="mais" id="mais"></div>
  <span class="sp"></span>
  <span class="status">Salva sozinha neste navegador</span>
+ <button type="button" id="pdf" class="tb pri" title="Abre a impressão já formatada: no destino, escolha “Salvar como PDF”">Exportar PDF</button>
  <button type="button" id="limpar" class="tb danger">Apagar ficha</button>
 </div>
 <div class="folha">
@@ -462,11 +504,14 @@ summary .meta{margin-left:auto;font:600 11.5px var(--sans);color:var(--soft);whi
   <label class="campo" id="lani">Animal<input id="animal"></label>
   <label class="campo">Idade<input id="idade" type="number" min="0"></label>
   <label class="campo">Idiomas<input id="idiomas"></label>
-  <label class="campo">Antecedente<input id="antec"></label>
+  <label class="campo">Antecedente<input id="antec" list="antecList" autocomplete="off"><datalist id="antecList"></datalist></label>
   <label class="campo">Cultura<select id="cult"></select></label>
-  <label class="campo">Destino<input id="dest"></label>
+  <label class="campo">Destino<input id="dest" list="destList" autocomplete="off"><datalist id="destList"></datalist></label>
  </div>
  <p id="traços"></p>
+ <p id="antecInfo" class="info"></p>
+ <p id="profs" class="info"></p>
+ <p id="espInfo" class="info"></p>
  <h3>Atributos</h3><div id="attr"></div>
  <h3>Salvaguardas e passivos</h3><div id="salv"></div>
  <h3>Aspectos</h3><div class="g" id="asp"></div>
@@ -474,6 +519,7 @@ summary .meta{margin-left:auto;font:600 11.5px var(--sans);color:var(--soft);whi
 <section class="aba">
  <h2>Perícias</h2>
  <p class="legenda">Marque a proficiência. “Esp.” soma 1d4 (especialização). Toque no número para rolar um teste.</p>
+ <p class="legenda" id="perLimite"></p>
  <div id="per"></div>
 </section>
 <section class="aba">
@@ -515,6 +561,7 @@ summary .meta{margin-left:auto;font:600 11.5px var(--sans);color:var(--soft);whi
  </div>
 </section>
 </div>
+<p class="roda" id="roda"></p>
 </div>
 </main>
 <script>
@@ -559,6 +606,19 @@ $('lr').innerHTML=RI.map((r,i)=>`<details><summary><label><input type="checkbox"
 $('armas').innerHTML='<div class="cab-ar"><span>Arma</span><span>Atributo</span><span>Dado de dano</span><span>Ataque e dano</span></div>'+[0,1,2].map(i=>`<div class="arma"><input id="an${i}" placeholder="Nome da arma" aria-label="Arma"><select id="aa${i}" aria-label="Atributo"><option value="0">Força</option><option value="1">Destreza</option></select><input id="ad${i}" placeholder="Ex.: 1d8" aria-label="Dado de dano"><b id="ar${i}"></b></div>`).join('');
 const F=()=>[...document.querySelectorAll('input,select,textarea')],K='ficha-d12';
 const linhas=i=>$(i).value.split('\n').filter(t=>t.trim()).length;
+// ---- integração com o compêndio: a ficha lê as tabelas do site (antecedentes, proficiências por classe, dados de especialização) ----
+const HBPX=()=>window.HBP||{},ANTC=()=>HBPX().ant||{},PROF=()=>HBPX().pro||{},ESPR=()=>HBPX().esp||[];
+const nm2=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),ixP=t=>P.findIndex(p=>nm2(p[0])===nm2(t));
+const skillsIn=t=>{const o=[];P.forEach((p,i)=>{if(nm2(t).includes(nm2(p[0]))&&!o.includes(i))o.push(i)});return o};
+function listas(){const mk=(id,v)=>{const e=$(id);if(e)e.innerHTML=(v||[]).map(n=>`<option value="${x(n)}">`).join('')};mk('antecList',Object.keys(ANTC()));mk('destList',HBPX().dest||[])}
+function antecedente(){const v=nm2($('antec').value);if(!v)return null;const ks=Object.keys(ANTC());const k=ks.find(n=>nm2(n)===v)||(v.length>2?ks.find(n=>nm2(n).startsWith(v)):null);return k?{nome:k,...ANTC()[k]}:null}
+function ativaEsp(r,c){if(r.nv&&c.lv<r.nv)return false;const m=String(r.de||'').match(/^(Classe|Suporte|Dádiva|Paradigma|Cultura|Herança)\s+(.+)$/);if(!m)return false;const t=m[1],a=m[2].trim();
+ if(t=='Classe'){const [k,g]=a.split(':').map(s=>s.trim());return k===c.cl&&(!g||g===c.sub)}
+ if(t=='Suporte')return a===c.sup&&c.temSup;
+ if(t=='Dádiva')return a===c.dad||(c.hum&&a===c.dad2);
+ if(t=='Paradigma')return c.lv>=10&&a===c.par;
+ if(t=='Cultura')return a===c.cult;
+ return t=='Herança'&&a===c.raca}
 const ix2=P.findIndex(p=>p[0]=='Rituais'),pesoTotal=()=>[...Array(14)].reduce((t,_,i)=>t+n('w'+i),0),cargaMax=c=>[10,12,13,14,15,16][Math.min(5,Math.max(0,c))];
 function calc(){
  const cl=$('cls').value,SU=Object.assign({'Artífice':['Talismãs','Engenhos','Relíquias'],Alquimista:['Curandeiro','Envenenador','Transmutador'],Arcanista:['Grimório','Herança'],Pactuário:['Lilith','Rato Rei','Dendrius','O Treco','Alice'],Licantropo:['Predadores','Robustos','Alados','Velozes','Pequenos','Escamados','Aquáticos'],Vampiro:['Rastejante','Carniçal','Febril']},SUX)[cl],sc=$('subc');$('lani').hidden=cl!='Licantropo';$('lsub').hidden=!SU||(!['Licantropo','Pactuário'].includes(cl)&&n('nivel')<3);if(SU&&sc.dataset.c!=cl){sc.dataset.c=cl;sc.innerHTML=SU.map(x=>`<option>${x}</option>`).join('');if(SU.includes(window.SS))sc.value=window.SS}
@@ -568,8 +628,22 @@ function calc(){
  $('lsup').hidden=!(bru||r.includes('Dúplico')||(hc().tipo||'').indexOf('Conjura')===0||cl=='Pactuário');$('lpar').hidden=lv<10;
  m.forEach((v,i)=>$('m'+i).textContent=sg(v));
  const auto=hc().pi>=0?hc().pi:bru?1:hum?4:5;
- P.forEach((p,i)=>{const c=$('p'+i);if(i==auto){c.checked=true;c.disabled=true}else if(c.disabled){c.disabled=false;c.checked=false}
-  $('v'+i).textContent=sg((p[1]<0?0:m[p[1]])+(c.checked||p[1]<0?pb:0))+($('e'+i).checked?' +1d4':'')});
+ // o que as tabelas do site dizem para este personagem
+ const pr=PROF()[cl]||null,an=antecedente(),cul=(HBPX().cul||{})[$('cult')&&$('cult').value]||'';
+ const ctx={lv,cl,sub:sc.value,sup:$('sup').value,dad:$('dad').value,dad2:$('dad2').value,par:$('par').value,cult:$('cult')&&$('cult').value,raca:r,hum,temSup:!$('lsup').hidden};
+ const grants=new Map(),sit=[],escolha={n:0,de:[]};
+ ESPR().forEach(g=>{if(!ativaEsp(g,ctx))return;
+  if(/^Perícia inteira/i.test(g.alcance||'')){const i=ixP(g.o);if(i>=0)grants.set(i,g.de)}
+  else if(/^À escolha/i.test(g.alcance||'')){const q=String(g.alcance).match(/\((\d+)\)/);escolha.n+=q?+q[1]:1;escolha.de.push(g.de)}
+  else sit.push(g)});
+ const herN=hum?3:(r=='Meio-Bruxo'||hc().tipo=='Conjura como Meio-Bruxo')?2:1;
+ const lims={classe:pr?+pr.n||2:2,'herança':herN,'antecedente':an?+an.n||0:0,'cultura':/profici[êe]ncia em/i.test(cul)?1:0},limTotal=lims.classe+lims.herança+lims.antecedente+lims.cultura;
+ const listaCl=pr&&pr.lista&&!/qualquer/i.test(pr.lista)?skillsIn(pr.lista):null;
+ $('dv').max=lv;
+ P.forEach((p,i)=>{const c=$('p'+i),e=$('e'+i);if(i==auto){c.checked=true;c.disabled=true}else if(c.disabled){c.disabled=false;c.checked=false}
+  if(grants.has(i)){e.checked=true;e.disabled=true;e.title='Dado de especialização de '+grants.get(i)}else if(e.disabled){e.disabled=false;e.checked=false;e.title='Especialização'}
+  $('v'+i).textContent=sg((p[1]<0?0:m[p[1]])+(c.checked||p[1]<0?pb:0))+(e.checked?' +1d4':'')});
+ [...$('per').querySelectorAll('.nm')].forEach((nm,i)=>nm.classList.toggle('dalista',!!(listaCl&&listaCl.includes(i))));
  const gr=kl[2]==1?0:kl[2]==2?1:2,ple=r=='Bruxo pleno'||hc().tipo=='Conjura como Bruxo pleno',smax=cl=='Pactuário'?0:bru?3+lv*(ple?[6,3,3]:[4,2,2])[gr]:0,menos=cl=='Pactuário'?0:!bru?0:ple?lv:Math.ceil(lv/2),sm=smax+(ple&&lv>=10&&$('par').value=='Veias Fortes'?lv:0)-n('danom');$('lsm').hidden=!bru||cl=='Pactuário';$('ldad2').hidden=!hum;
  const mald=['Licantropo','Vampiro'].includes(cl),perda=mald?Math.min(2*lv,2*Math.floor(n('desgaste')/3)):0;
  const pv=die+m[2]+(lv-1)*Math.max(1,die/2+1+m[2])-menos+n('pvx')-perda,mana=cl=='Pactuário'?pb+Math.floor(lv/2):hum?0:pb+kl[5]+(r=='Bruxo pleno'?1:0)+(bru&&lv>=10&&$('par').value=='Reserva Profunda'?2:0)+(cl=='Arcanista'&&lv>=6&&$('subc').value=='Herança'?2:0);
@@ -595,7 +669,17 @@ function calc(){
  const cap=[10,12,13,14,15,16][Math.min(5,Math.max(0,m[2]))],peso=[...Array(14)].reduce((s,_,i)=>s+n('w'+i),0);
  $('peso').textContent=`Carga ${peso} de ${cap}`+(peso>cap?': sobrecarga, desvantagem em testes físicos e −3 m de deslocamento.':'');$('peso').className=peso>cap?'over':'';
  const sb={Paladar:'especialização contra veneno',Olfato:'especialização para rastrear pelo cheiro',Tato:'truque Empurrão e esp. em Atletismo (agarrar/escalar)',Audição:'truque Recado e esp. em Percepção para ouvir',Visão:'visão no escuro 18 m'}[$('sup').value];
- $('traços').textContent='Deslocamento 9 m. '+(HERC[r]?(hc().traco||'Herança caseira')+((hc().tipo||'').indexOf('Conjura')===0?', suporte':''):hum?'Aprendiz Rápido (especialização ou 2 perícias), Intrépido, Cético, Rede Mundana (Contatos), 1 ritual de dif. 2'+(cl=='Pactuário'?', suporte emprestado do patrono':', sem feitiços nem classe conjuradora'):bru?`Foco Natural (varinha), ${sb}${r=='Meio-Bruxo'?', uma perícia e uma ferramenta extras':', +1 de mana'}`:`Visão no escuro 18 m, Rosto Emprestado (${pb} usos, ${r=='Meio-Dúplico'?'1 hora, Mente Espelhada (contra encantos e detecção)':'8 horas, fraqueza a adivinhação e revelação'})`)+`. Dádiva: ${$('dad').value}${hum?' e '+$('dad2').value:''}.`+(lv>=10?` Paradigma: ${$('par').value}.`:'')+' Cultura: '+($('cult')&&$('cult').value?$('cult').value:(hum?'Sociedade Mundana':bru?'Comunidade Mágica':'Entre Rostos'))+'. Detalhes no capítulo D12.';
+ $('traços').textContent='Deslocamento 9 m. '+(HERC[r]?(hc().traco||'Herança caseira')+((hc().tipo||'').indexOf('Conjura')===0?', suporte':''):hum?'Aprendiz Rápido (especialização ou 2 perícias), Intrépido, Cético, Rede Mundana (Contatos), 1 ritual de dif. 2'+(cl=='Pactuário'?', suporte emprestado do patrono':', sem feitiços nem classe conjuradora'):bru?`Foco Natural (varinha), ${sb}${r=='Meio-Bruxo'?', uma perícia e uma ferramenta extras':', +1 de mana'}`:`Visão no escuro 18 m, Rosto Emprestado (${pb} usos, ${r=='Meio-Dúplico'?'1 hora, Mente Espelhada (contra encantos e detecção)':'8 horas, fraqueza a adivinhação e revelação'})`)+`. Dádiva: ${$('dad').value}${hum?' e '+$('dad2').value:''}.`+(lv>=10?` Paradigma: ${$('par').value}.`:'')+(cul?` Cultura: ${$('cult').value}. ${cul}.`:' Cultura: '+($('cult')&&$('cult').value?$('cult').value:(hum?'Sociedade Mundana':bru?'Comunidade Mágica':'Entre Rostos'))+'.')+' Detalhes no capítulo D12.';
+ // antecedente, proficiências, especialização e limites (tabelas do compêndio)
+ const marc=P.filter((p,i)=>$('p'+i).checked).length,eLiv=P.filter((p,i)=>$('e'+i).checked&&!$('e'+i).disabled).length,nl=P.map((p,i)=>listaCl&&listaCl.includes(i)?p[0]:null).filter(Boolean);
+ $('antecInfo').innerHTML=an?`<b>Antecedente</b>${x(an.nome)}: +1 em ${x(an.atr)} e +1 em outro atributo à sua escolha. Perícias: ${x(an.per)}. Ferramentas: ${x(an.fer)}. Idiomas: ${x(an.idm)}. Equipamento: ${x(an.eq)}.`:'';
+ $('profs').innerHTML=`<b>Proficiências</b>Armaduras: ${x(pr?pr.arm:'veja a página da classe')}. Armas: ${x(pr?pr.armas:'—')}. Ferramentas: ${x(pr&&pr.fer&&pr.fer!=='—'?pr.fer:'nenhuma, além das do antecedente e da cultura')}. Salvaguardas: ${kl[4].map(i=>AN[A[i]]).join(' e ')}.`+(nl.length?` Perícias da classe: escolha ${lims.classe} entre ${nl.join(', ')} (pontilhado na lista).`:'');
+ const gd=[...grants].map(([i,de])=>`${P[i][0]} (${de})`);
+ $('espInfo').innerHTML=(gd.length?`<b>Dado de especialização</b>${gd.join(', ')}.`:'')+(sit.length?`<b>Uso específico</b>${sit.map(g=>g.o+(g.de?' ('+g.de.replace(/^(Classe|Suporte|Dádiva|Paradigma|Cultura|Herança)\s+/,'')+')':'')).join('; ')}.`:'')+(escolha.n?`<b>À escolha</b>${escolha.n} ${escolha.n>1?'especializações':'especialização'} em perícias (${escolha.de.join(', ')}). Marque em “Esp.”.`:'');
+ $('perLimite').innerHTML=`Proficiências marcadas: <b>${marc}</b> de um limite de <b>${limTotal}</b> (classe ${lims.classe} + herança ${lims.herança} + antecedente ${lims.antecedente} + cultura ${lims.cultura}).`+(hum?' Aprendiz Rápido: duas perícias à escolha, ou uma perícia e uma especialização.':'')+(listaCl?' Perícias com pontilhado são da lista da classe.':'');
+ if(marc>limTotal)al.push(`Perícias acima do limite: ${marc} de ${limTotal}. Desmarque ${marc-limTotal}.`);
+ if(eLiv>escolha.n)al.push(`Dados de especialização além do permitido: ${eLiv} marcados à mão, ${escolha.n} à escolha.`);
+ $('alerta').textContent=al.join(' ');
  pintar();
 }
 const salvar=()=>{try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(F().filter(e=>e.id).map(e=>[e.id,e.type=='checkbox'?e.checked:e.value]))))}catch(e){}};
@@ -635,9 +719,12 @@ function prontos(){let h='';SP.forEach(s=>FE[s].forEach((f,i)=>{const b=document
 // ---- visual da ficha: título, barras de vida e mana, retrato e navegação por seções ----
 function pintar(){
  $('tituloNome').textContent=$('nome').value.trim()||'Sem nome ainda';
- $('quem').textContent=`${$('raca').value} · ${$('cls').value} de nível ${$('nivel').value||1}`;
+ $('quem').textContent=`${$('raca').value} · ${$('cls').value} de nível ${$('nivel').value||1}`+($('antec')&&$('antec').value.trim()?` · ${$('antec').value.trim()}`:'');
  [...$('est').children].slice(0,2).forEach(d=>{const [v,m]=d.querySelector('b').textContent.split('/').map(x=>parseInt(x.replace('−','-'))||0);d.style.setProperty('--f',Math.max(0,Math.min(100,m?v/m*100:0))+'%')});
  const r=$('retrato').value,im=$('retratoBox').querySelector('img');im.hidden=!r;if(r&&im.getAttribute('src')!==r)im.src=r;$('rmRetrato').hidden=!r;
+ // para o PDF: o texto das áreas (textarea) vai para uma cópia impressa, e o rodapé recebe quem é a ficha
+ document.querySelectorAll('textarea').forEach(t=>{let d=t.nextElementSibling;if(!d||!d.classList.contains('txtprint')){d=document.createElement('div');d.className='txtprint';t.after(d)}d.textContent=t.value||''});
+ $('roda').textContent=`D12: o Carmesim · ${$('nome').value.trim()||'Sem nome'} · ${$('raca').value}, ${$('cls').value} de nível ${$('nivel').value||1} · gerado em ${new Date().toLocaleDateString('pt-BR')}`;
 }
 const secoes=()=>[...document.querySelectorAll('#corpo>.aba')];
 const ABA='ficha-secao';let abaAtual=-1;
@@ -662,6 +749,12 @@ $('retratoBox').addEventListener('click',()=>document.querySelector('.fRetrato')
 $('retratoBox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.querySelector('.fRetrato').click()}});
 document.querySelector('.fRetrato').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);$('retrato').value=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(u);calc();salvar()};im.onerror=()=>URL.revokeObjectURL(u);im.src=u});
 $('rmRetrato').addEventListener('click',e=>{e.stopPropagation();$('retrato').value='';calc();salvar()});
+// ---- exportar em PDF: imprime a folha inteira, sem botões, pronta para “Salvar como PDF” no destino ----
+let abertos=null;
+addEventListener('beforeprint',()=>{abertos=[...document.querySelectorAll('details')].map(d=>d.open);document.querySelectorAll('details').forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{if(abertos)document.querySelectorAll('details').forEach((d,i)=>d.open=!!abertos[i]);abertos=null});
+$('pdf').onclick=()=>{$('alerta').textContent='Vai abrir a impressão: no destino, escolha “Salvar como PDF”. A folha sai completa, com todas as seções.';setTimeout(()=>print(),300)};
+listas();
 let inicial=0;try{inicial=+(localStorage.getItem(ABA)??0)}catch(e){}aba(inicial,false);
 document.addEventListener('click',e=>{const p=e.target.dataset.p;if(p)document.querySelector(`#lf [data-f="${p}"]`).click()});
 const calcBase=calc;calc=function(){calcBase();prontos()};
@@ -721,6 +814,7 @@ const SEED=[
 <ol>
 <li>Escolha a herança: <a href="#p/sangue-bruxo">Sangue-Bruxo</a>, <a href="#p/duplico">Dúplico</a> ou <a href="#p/humano">Humano</a>.</li>
 <li>Escolha a classe. Veja o que muda nas <a href="#p/classes-a5e">classes do A5E</a>, ou olhe <a href="#p/licantropo">Licantropo</a>, <a href="#p/vampiro">Vampiro</a> e o <a href="#p/pactuario">Pactuário</a>.</li>
+<li>Escolha a cultura, o <a href="#p/antecedentes">antecedente</a> e o <a href="#p/destinos">destino</a> (origens do A5E).</li>
 <li>Preencha a <a href="#t/ficha">ficha</a>. O nível inicial sugerido é 3.</li>
 </ol>
 <h2>Durante o jogo</h2>
@@ -758,7 +852,7 @@ const SEED=[
 <p>Sangue-Bruxo conjura e tem saúde mágica, mas perde PV. Dúplico copia pessoas, mas o pleno não pode ser amaldiçoado. Humano não conjura, mas ganha duas dádivas, Cético, mais façanhas, especialização ou duas perícias extras e 1 ritual de dificuldade 2. Escolha pleno ou meio, uma dádiva e, se for Bruxo, o suporte (o sentido por onde a magia flui). O paradigma vem no nível 10.</p>
 <p><strong>Exemplo:</strong> Bruxa plena, suporte Audição (ganha o truque Recado), dádiva Foco Afinado.</p>
 <h2>3. Cultura, antecedente e destino</h2>
-<p>Escolha pelo A5E. A cultura acompanha a herança: Comunidade Mágica, Entre Rostos ou Sociedade Mundana. O antecedente dá +1 num atributo definido por ele e +1 em outro, além de perícias.</p>
+<p>Escolha pelo A5E: veja os <a href="#p/antecedentes">antecedentes</a> e os <a href="#p/destinos">destinos</a>. A cultura acompanha a herança: Comunidade Mágica, Entre Rostos ou Sociedade Mundana. O antecedente dá +1 num atributo definido por ele e +1 em outro, além de perícias.</p>
 <p><strong>Exemplo:</strong> Comunidade Mágica e antecedente de artista, com +1 em Carisma e +1 em Constituição.</p>
 <h2>4. Classe</h2>
 <p>São 16 classes. Arcanista é só para Bruxos. Humanos não usam classes conjuradoras, exceto o Pactuário, aberto a qualquer herança. Licantropo e Vampiro são maldições, vedadas ao Dúplico pleno. Licantropo e Vampiro são maldições, vedadas ao Dúplico pleno. A classe define o dado de vida, as salvaguardas, as proficiências e a mana extra.</p>
@@ -830,6 +924,251 @@ const SEED=[
 </tbody></table>
 <div class="hbmark" data-hb="her" contenteditable="false"></div>
 <div class="hbmark" data-hb="cul" contenteditable="false"></div>
+`},
+{id:"antecedentes",t:"Antecedentes (origens do A5E)",c:"regras",h:`
+<p class="lead">O antecedente é o que o personagem fazia antes de aventureiro. No A5E ele dá <strong>+1 num atributo fixo e +1 em outro à sua escolha</strong>, duas ou três proficiências de perícia, às vezes ferramentas e idiomas, um equipamento e uma <strong>característica</strong> de história. A ficha e o assistente de criação leem a tabela abaixo: edite aqui e eles acompanham.</p>
+<p>Regras do A5E: se você já tinha uma proficiência que o antecedente concedeu, ganha outra perícia (ou ferramenta) à sua escolha. A <strong>conexão</strong> é um conhecido, aliado ou inimigo; o <strong>lembrança</strong> é um objeto de valor afetivo, em geral abaixo de 30 po. Role 1d10, escolha ou invente.</p>
+<table class="amplo">
+<thead><tr><th>Antecedente</th><th>Atributo</th><th>Perícias</th><th>Quantas</th><th>Ferramentas</th><th>Idiomas</th><th>Equipamento</th></tr></thead>
+<tbody>
+<tr><td>Acólito</td><td>Sabedoria</td><td>Religião, e Intuição ou Persuasão</td><td>2</td><td>—</td><td>1 à escolha</td><td>Símbolo sagrado, roupas comuns, túnica e livro de orações (7 po)</td></tr>
+<tr><td>Artesão</td><td>Inteligência</td><td>Persuasão, e Intuição ou História</td><td>2</td><td>Um tipo de ferramentas de artesão ou de ferreiro</td><td>—</td><td>Ferramentas de artesão, roupas de viajante (3 a 52 po)</td></tr>
+<tr><td>Charlatão</td><td>Carisma</td><td>Enganação, e Cultura, Intuição ou Prestidigitação</td><td>2</td><td>Kit de disfarce, kit de falsificação</td><td>—</td><td>Roupas comuns, kit de disfarce, kit de falsificação (41 po)</td></tr>
+<tr><td>Criminoso</td><td>Destreza</td><td>Furtividade, e Enganação ou Intimidação</td><td>2</td><td>Um jogo, ferramentas de ladrão</td><td>—</td><td>Roupas comuns, capa escura, ferramentas de ladrão (26 po)</td></tr>
+<tr><td>Cultista</td><td>Inteligência</td><td>Religião, e Arcanismo ou Enganação</td><td>2</td><td>—</td><td>1 à escolha</td><td>Símbolo sagrado, roupas comuns, túnica, 5 tochas (7 po)</td></tr>
+<tr><td>Artista</td><td>Carisma</td><td>Atuação, e Acrobacia, Cultura ou Persuasão</td><td>2</td><td>Um jogo, um instrumento musical</td><td>—</td><td>Alaúde ou outro instrumento, figurino (40 po)</td></tr>
+<tr><td>Exilado</td><td>Sabedoria</td><td>Sobrevivência, e História ou Atuação</td><td>2</td><td>—</td><td>2 à escolha</td><td>Roupas de viajante, 10 dias de rações (7 po)</td></tr>
+<tr><td>Fazendeiro</td><td>Sabedoria</td><td>Natureza, e Adestrar Animais ou Sobrevivência</td><td>2</td><td>Veículos terrestres</td><td>—</td><td>Roupas comuns, pá, mula com alforjes, 5 rações (17 po)</td></tr>
+<tr><td>Herói do Povo</td><td>Constituição</td><td>Sobrevivência, e Adestrar Animais ou Natureza</td><td>2</td><td>Um tipo de ferramentas de artesão, um veículo</td><td>—</td><td>Qualquer ferramenta de artesão (menos kit de alquimia), roupas comuns (2 a 31 po)</td></tr>
+<tr><td>Apostador</td><td>Carisma</td><td>Enganação, e Intuição ou Prestidigitação</td><td>2</td><td>Jogo de dados, jogo de cartas</td><td>—</td><td>Roupas finas, dados, baralho (16 po)</td></tr>
+<tr><td>Guarda</td><td>Força</td><td>Intimidação, e Atletismo ou Investigação</td><td>2</td><td>—</td><td>1 à escolha</td><td>Roupas comuns, alabarda, uniforme (26 po)</td></tr>
+<tr><td>Membro de Guilda</td><td>Constituição</td><td>Duas à sua escolha</td><td>2</td><td>Um tipo de ferramentas de artesão, um instrumento musical ou um veículo</td><td>—</td><td>Ferramentas de artesão ou instrumento, roupas de viajante, distintivo da guilda (3 a 52 po)</td></tr>
+<tr><td>Eremita</td><td>Sabedoria</td><td>Religião, e Medicina ou Sobrevivência</td><td>2</td><td>Kit de herbalismo</td><td>—</td><td>Bolsa de curandeiro, kit de herbalismo, roupas comuns, 7 dias de rações, livro de orações (13 po)</td></tr>
+<tr><td>Saqueador</td><td>Destreza</td><td>Sobrevivência, e Intimidação ou Furtividade</td><td>2</td><td>Um tipo de ferramentas de artesão ou um veículo</td><td>—</td><td>Roupas de viajante, apito de sinalização, tenda de uma pessoa (4 po)</td></tr>
+<tr><td>Nobre</td><td>Força</td><td>Cultura, História, e Adestrar Animais ou Persuasão</td><td>3</td><td>Um jogo</td><td>1 à escolha</td><td>Roupas finas, anel de selo, documento com a árvore genealógica (16 po)</td></tr>
+<tr><td>Forasteiro</td><td>Constituição</td><td>Sobrevivência, e Atletismo ou Intimidação</td><td>2</td><td>Kit de herbalismo</td><td>1 à escolha</td><td>Roupas de viajante, cantil, bolsa de curandeiro, 7 dias de rações (11 po)</td></tr>
+<tr><td>Sábio</td><td>Inteligência</td><td>História, e Arcanismo, Cultura, Engenharia ou Religião</td><td>2</td><td>—</td><td>2 à escolha</td><td>Frasco de tinta, pena, 50 folhas de pergaminho, roupas comuns (16 po)</td></tr>
+<tr><td>Marinheiro</td><td>Constituição</td><td>Atletismo, e Acrobacia ou Percepção</td><td>2</td><td>Ferramentas de navegador, veículos aquáticos</td><td>—</td><td>Roupas comuns, ferramentas de navegador, 15 m de corda de cânhamo (27 po)</td></tr>
+<tr><td>Soldado</td><td>Força</td><td>Atletismo, e Adestrar Animais ou Intimidação</td><td>2</td><td>Um jogo</td><td>1 à escolha</td><td>Uniforme, roupas comuns, 7 dias de rações (5 po)</td></tr>
+<tr><td>Mercador</td><td>Carisma</td><td>Persuasão, e Cultura, Enganação ou Intuição</td><td>2</td><td>Um veículo</td><td>1 à escolha</td><td>Roupas de viajante, ábaco, balança de mercador (9 po)</td></tr>
+<tr><td>Órfão</td><td>Destreza</td><td>Prestidigitação, e Enganação ou Furtividade</td><td>2</td><td>Kit de disfarce, ferramentas de ladrão</td><td>—</td><td>Roupas comuns, kit de disfarce (26 po)</td></tr>
+</tbody></table>
+<h2>Detalhes de cada antecedente</h2>
+<details data-ant="Acólito"><summary>Acólito · Ordinação</summary>
+<p><strong>Ordinação:</strong> espera-se que você celebre as cerimônias da sua fé, inclusive casamentos e funerais. Em troca, os fiéis dão a você e aos companheiros comida, hospedagem e uma vida confortável.</p>
+<p><strong>Aventuras e progressão:</strong> em lugarejos sem outros recursos, sua autoridade pode se estender a julgar disputas e punir criminosos, e a lidar com perigos sobrenaturais como possessões, cultos e mortos inquietos. Se resolver vários problemas trazidos pelos fiéis, pode ser promovido na hierarquia: ganha o serviço gratuito de até 4 acólitos e acesso direto aos líderes da ordem.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>Um sumo sacerdote amado que espera seu retorno ao templo, quando você resolver sua crise de fé.</li><li>Um ex-sacerdote, exposto por você como herege, que jurou vingança antes de fugir.</li><li>O arauto errante que resgatou você órfão e patrocinou sua entrada no templo.</li><li>O inquisidor que descobriu sua heresia (ou a inventou) e baniu você do templo.</li><li>O charlatão ou líder de culto fugitivo que você um dia reverenciou como santo.</li><li>Seu amigo escandaloso, um acólito que fugiu do templo em busca de prazeres mundanos.</li><li>O sumo sacerdote que desacreditou seu templo e puniu os demais da ordem.</li><li>O aventureiro errante cujas histórias de glória tentaram você a sair do templo.</li><li>O líder da sua ordem, um ex-aventureiro que envia você em missões contra os inimigos do deus.</li><li>O ex-líder da ordem, que por algum motivo se recolheu a uma vida de isolamento e penitência.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>O símbolo sagrado gasto que seu mentor querido deixou a você no leito de morte.</li><li>Uma relíquia preciosa, passada em segredo a você num momento de grande perigo.</li><li>Um livro de orações com desvios estranhos e sinistros da liturgia aceita.</li><li>Um livro de profecias pela metade que parece indicar perigo para a sua fé. Se ao menos a outra metade fosse encontrada!</li><li>Um presente de um mentor: um livro de teologia complexa que você ainda não entende.</li><li>Seu único bem ao entrar no templo quando criança: um anel de selo com um brasão.</li><li>Uma vela estranha que nunca se consome.</li><li>O nome verdadeiro de um diabo, que você vislumbrou ao arrumar papéis para um visitante sinistro.</li><li>Uma arma (sem propriedades mágicas aparentes) entregue a você com grande solenidade pelo mentor.</li><li>Um livro de orações muito folheado e sublinhado, dado pelo acólito que você mais admira.</li></ol></div></div></details>
+<details data-ant="Artesão"><summary>Artesão · Marca registrada</summary>
+<p><strong>Marca registrada:</strong> numa cidade ou vila, você tem acesso a uma oficina equipada com tudo para exercer seu ofício. Além disso, espera vender pelo preço cheio o que fabrica (sem garantia de comprador).</p>
+<p><strong>Aventuras e progressão:</strong> se participar da criação de um item mágico (uma “obra-prima”), ganha os serviços de até 8 aprendizes plebeus com a proficiência de ferramenta adequada.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>O mestre cruel que quase trabalhou você até a morte e agora faz o mesmo com outros aprendizes.</li><li>O mestre bondoso que ensinou o ofício a você.</li><li>A figura poderosa que se recusou a pagar pela sua melhor obra.</li><li>O rival invejoso que fez fortuna após roubar sua técnica secreta.</li><li>O rival corrupto que incriminou e prendeu seu mentor.</li><li>O líder bandoleiro que destruiu a loja e o sustento do seu mentor.</li><li>O chefe do crime que levou seu mentor à falência.</li><li>O alquimista suspeito que sempre precisa de ingredientes perigosos para avançar a sua arte.</li><li>Seu aprendiz, que desapareceu.</li><li>O patrono que sustenta seu trabalho.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>Joiheiro: uma encomenda de 10.000 po por um anel de rubi (falta só um rubi de 5.000 po).</li><li>Ferreiro: seu martelo de ferreiro (trate como martelo leve).</li><li>Cozinheiro: uma frigideira bem curada (trate como maça).</li><li>Alquimista: uma fórmula com ingredientes exóticos que produzirá… alguma coisa.</li><li>Curtidor: o couro exótico de um monstro, que viraria uma armadura de couro de aparência marcante.</li><li>Pedreiro: sua marreta de confiança (trate como martelo de guerra).</li><li>Oleiro: sua técnica secreta de cores vivas, capaz de abalar a Grande Cerâmica.</li><li>Tecelão: um traje fino (feito por você).</li><li>Entalhador: um arco longo, arco curto ou besta (feito por você).</li><li>Calígrafo: anotações estranhas copiadas de um manifesto inconexo. Será que significam algo?</li></ol></div></div></details>
+<details data-ant="Charlatão"><summary>Charlatão · Muitas identidades</summary>
+<p><strong>Muitas identidades:</strong> você tem um pacote de documentos falsos de todo tipo: escrituras, papéis de identidade, cartas de amor, mandados de prisão e cartas de recomendação, todos a poucas assinaturas e floreios de servir à necessidade do momento. Ao encontrar um documento novo, pode acrescentar ao pacote uma cópia falsificada e modificada. Se perder o pacote, recria-o com um kit de falsificação e um dia de trabalho.</p>
+<p><strong>Aventuras e progressão:</strong> se mantiver por muito tempo, com sucesso excepcional, uma personificação ou identidade falsa, pode acabar virando legalmente essa pessoa. Se estiver se passando por alguém real, é essa pessoa que pode passar por impostora. Você ganha as propriedades e os criados da identidade.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>Um perseguidor implacável: o inspetor de quem você um dia zombou.</li><li>Um perseguidor implacável: a vítima que você enganou.</li><li>Um perseguidor implacável: um ex-sócio recém-saído da cadeia que culpa você por tudo.</li><li>Um ex-sócio que agora leva vida reta e que de jeito nenhum sairia da aposentadoria.</li><li>Um sacerdote ou taverneiro respeitado que avisa você sobre vítimas ricas em potencial.</li><li>O ex-sócio esquivo que dedurou você e mandou você para a cadeia.</li><li>Um nobre ou político famoso que, por puro acaso, se parece muito com você.</li><li>O vigarista que ensinou tudo a você e que simplesmente não consegue ficar longe de encrencas.</li><li>Um nobre crédulo que conhece você por um dos seus antigos codinomes e que sempre aparece nos piores momentos.</li><li>Um nobre proeminente que só conhece você pelo nome assumido e que confia em você como conselheiro espiritual, tutor, parente perdido ou algo do tipo.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>Um dado que sempre dá 6.</li><li>Uma dúzia de “poções” de cores vivas.</li><li>Um cajado mágico que solta um chuveiro inofensivo de faíscas quando batido com força.</li><li>Um traje fino adequado à nobreza.</li><li>Um documento verdadeiro que dá ao portador uma soltura gratuita da prisão por um crime sem pena de morte.</li><li>A escritura verdadeira de uma propriedade valiosa que, infelizmente, é bastante assombrada.</li><li>Uma máscara de arlequim ornamentada.</li><li>Moedas de ouro falsas ou joias de fantasia com valor aparente de 100 po (Investigação CD 15 para perceber que são falsas).</li><li>Uma espada que parece mais mágica do que é (a lâmina tem chama contínua, mas a arma é comum).</li><li>Uma bola de cristal sem magia.</li></ol></div></div></details>
+<details data-ant="Criminoso"><summary>Criminoso · Gíria dos ladrões</summary>
+<p><strong>Gíria dos ladrões:</strong> você conhece a gíria dos ladrões: um conjunto de gírias, sinais com as mãos e termos em código usados por criminosos profissionais. Quem a conhece esconde uma mensagem curta dentro de uma frase aparentemente inocente, e quem também a conhece entende a mensagem. Ela inclui símbolos escritos secretos que transmitem conceitos simples ligados ao crime: perigo, saídas secretas, receptadores de mercadoria roubada e território de uma gangue.</p>
+<p><strong>Aventuras e progressão:</strong> se levar a termo vários trabalhos ou assaltos bem-sucedidos, pode ser promovido (ou reinstaurado) a líder da sua gangue e ganhar o serviço gratuito de até 8 bandidos a qualquer momento.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>O criminoso mestre que apresentou você à sua primeira gangue.</li><li>O clérigo ou arauto que convenceu você a usar suas habilidades para o bem (e que pode ser legalmente responsável pelo seu bom comportamento).</li><li>Seu irmão ou outro parente, que por acaso também representa a lei.</li><li>A gangue de velhacos e batedores de carteira que um dia teve você como líder.</li><li>O caçador de recompensas que jurou levar você à justiça.</li><li>O ex-sócio que fugiu com todo o butim depois de um grande golpe.</li><li>O mensageiro encapuzado que de vez em quando traz trabalhos para você.</li><li>O chefe do crime a quem você jurou lealdade (ou a quem deve uma dívida enorme).</li><li>O ladrão mestre que um dia roubou de você algo precioso.</li><li>O nobre corrupto que arruinou sua família antes rica.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>Uma chave de ouro cuja fechadura você nunca descobriu.</li><li>Uma marca queimada no seu ombro como castigo por um crime.</li><li>Uma cicatriz pela qual você jurou vingança.</li><li>A máscara inconfundível que deu seu apelido (por exemplo, Máscara Negra ou Raposa Vermelha).</li><li>Uma moeda de ouro que reaparece com você uma semana depois de você se livrar dela.</li><li>O símbolo roubado de uma organização sinistra: nem seu receptador aceita tomar dele.</li><li>Documentos que incriminam um nobre ou político perigoso.</li><li>A planta de um palácio.</li><li>Os cartões de visita que você deixa depois (ou antes) de agir.</li><li>Um manuscrito do seu mentor: Saídas secretas das prisões mais seguras do mundo.</li></ol></div></div></details>
+<details data-ant="Cultista"><summary>Cultista · Saber proibido</summary>
+<p><strong>Saber proibido:</strong> quando falha em um teste de Arcanismo ou Religião, você sabe qual ser ou livro tem o conhecimento que procura. Encontrar o livro ou pagar o preço do ser é outro problema.</p>
+<p><strong>Aventuras e progressão:</strong> membros da sua antiga ordem podem estar caçando você para reintegrá-la, puni-la, ou ambos. Além disso, o culto ainda tenta abrir um portal, efetivar uma apoteose ou causar alguma catástrofe. Mais cedo ou mais tarde você terá de enfrentar o líder do culto e talvez até o ser que um dia adorou.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>O líder do culto, que você deixou como morto.</li><li>O clérigo ou arauto que mostrou o erro dos seus caminhos.</li><li>A voz que ainda fala com você em sonhos.</li><li>O cultista carismático cujas palavras melífluas e promessas primeiro o tentaram.</li><li>O amigo ou ente querido que ainda está no culto.</li><li>Seu ex-melhor amigo, que agora caça você por ter desertado.</li><li>O inquisidor implacável que caça você pela sua heresia passada.</li><li>O demônio que você e seus companheiros libertaram por acidente.</li><li>A divindade autoproclamada que mal escapou dos discípulos furiosos quando seus truques e fraudes foram revelados.</li><li>O líder de culto encapuzado, cuja identidade você nunca soube, mas cuja voz cruel reconheceria em qualquer lugar.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>A tatuagem sinistra que de vez em quando fala com você.</li><li>O símbolo sagrado amaldiçoado que aparece com você toda manhã, não importa como tente se livrar dele.</li><li>A cicatriz na palma da mão, que doe quando você desobedece à vontade do seu antigo mestre.</li><li>A adaga curva com um encantamento secreto capaz apenas de destruir o ser que você um dia adorou.</li><li>O amuleto que, dizem, dá controle sobre um constructo poderoso.</li><li>Um tomo proibido que o seu culto mataria para recuperar.</li><li>Uma carta incriminadora do mestre do líder do seu culto (um nobre ou político conhecido).</li><li>Uma bússola que aponta para algum lugar ou objeto distante.</li><li>Um talismã que, dizem, abre um portal para o reino de um deus esquecido.</li><li>A marca de nascença que distingue você como o vaso escolhido de um deus renascido.</li></ol></div></div></details>
+<details data-ant="Artista"><summary>Artista · Pagar o músico</summary>
+<p><strong>Pagar o músico:</strong> em qualquer povoado onde você não tenha se tornado impopular, suas apresentações rendem o suficiente para sustentar você e seus companheiros: quanto maior o povoado, melhor o padrão de vida, até uma vida confortável numa cidade.</p>
+<p><strong>Aventuras e progressão:</strong> alguns admiradores pagam para você defender uma causa ou difamar um inimigo. Se tiver sucesso em várias dessas missões, sua fama cresce, você é bem-vindo nas cortes reais, que o sustentam com uma vida rica.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>Seu rival, um artista tão talentoso quanto você.</li><li>O mestre cruel do circo sinistro onde aprendeu o ofício.</li><li>Um nobre que quer vingança pela canção que você escreveu sobre ele.</li><li>O ator que diz que sempre há lugar na trupe para você e seus companheiros.</li><li>O nobre que lhe deve um favor pelos poemas de amor que conquistaram seu cônjuge.</li><li>Seu ex-parceiro, um nobre que se mistura ao povo, de bom ouvido e mau juízo.</li><li>O rival que ficou famoso e bem-sucedido ao levar crédito pela sua melhor obra.</li><li>O cortesão bem posicionado que sempre tenta impulsionar sua carreira.</li><li>Um amor desprezado que quer vingança.</li><li>Os muitos taverneiros e alfaiates a quem você deve somas surpreendentemente grandes.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>Sua obra-prima inacabada, se você conseguir inspiração para vencer o bloqueio criativo.</li><li>Roupas finas adequadas a um nobre e umas joias de fantasia razoavelmente convincentes.</li><li>Uma carta de amor de um admirador rico.</li><li>Um instrumento quebrado de qualidade magistral. Se fosse consertado, que música sairia dele!</li><li>Uma pilha de volumes finos de poesia que você simplesmente não consegue vender.</li><li>Um traje de bobo da corte com sinos.</li><li>Um kit de disfarce.</li><li>Varinhas que esguicham água, lenços com nós, algemas truculentas e outras ferramentas de uma tendência estranha de entretenimento: um show de mágica sem magia.</li><li>Uma adaga de cena.</li><li>Uma carta de recomendação do seu mentor para uma corte nobre ou real.</li></ol></div></div></details>
+<details data-ant="Exilado"><summary>Exilado · Companheiro de viagem</summary>
+<p><strong>Companheiro de viagem:</strong> você ganha um dado de especialização em testes de Persuasão contra quem está longe da terra natal.</p>
+<p><strong>Aventuras e progressão:</strong> de vez em quando você encontra outros da sua terra. Alguns podem ser amigos, outros inimigos mortais; poucos indiferentes. Depois de alguns desses encontros, pode se tornar líder de uma facção de exilados, com até três PNJs de ND 1/2 ou menos, como batedores.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>Os companheiros que dividiram seu exílio.</li><li>O morador gentil que ensinou o idioma Comum a você.</li><li>O lojista ou estalajadeiro que acolheu você e deu trabalho.</li><li>Os caçadores da sua terra natal que perseguem você.</li><li>O governante distante que baniu você até que se redima.</li><li>A comunidade de exilados que se uniu num bairro da cidade.</li><li>A trupe de teatro ou circo que acolheu você.</li><li>As autoridades desconfiadas, convencidas de que você era espião.</li><li>Seu primeiro amigo após o exílio: um aventureiro endurecido que viajou com você.</li><li>Uma celebridade bem conectada e sem escrúpulos, originária da sua terra.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>Um instrumento musical comum na sua terra natal.</li><li>Uma coleção memorizada de poemas ou sagas.</li><li>Um medalhão com o retrato do seu noivo ou noiva, de quem você está separado.</li><li>Segredos de comércio, de Estado ou culinários da sua terra natal.</li><li>Uma joia dada por alguém que você nunca mais verá.</li><li>Um mapa antigo e impreciso da terra onde agora vive.</li><li>Seus diários de viagem incompletos.</li><li>Uma carta de um parente indicando alguém que pode ajudar você.</li><li>Um artefato cultural precioso que você precisa proteger.</li><li>Uma flecha destinada ao coração de quem traiu você.</li></ol></div></div></details>
+<details data-ant="Fazendeiro"><summary>Fazendeiro · Freio e brida</summary>
+<p><strong>Freio e brida:</strong> você sabe armazenar e transportar alimentos. Você e um animal sob seus cuidados podem carregar cada um uma quantidade extra de Suprimentos igual ao seu bônus de proficiência.</p>
+<p><strong>Aventuras e progressão:</strong> você deixou a fazenda por um motivo, mas ainda tem olho para terra. Se adquirir terras, propriedades ou domínios, pode ganhar o dobro com as colheitas ou ser sustentado pelas terras num padrão de vida um nível acima do normal.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>O proprietário que tomou a terra da sua família por dívida.</li><li>Os capangas que queimaram sua vila.</li><li>Os pais que esperam seu retorno.</li><li>A bruxa estranha a quem sua família deve uma dívida.</li><li>O aventureiro aposentado que treinou você.</li><li>O druida que, segundo os aldeões, lançou uma maldição de seca sobre sua terra.</li><li>O valentão da vila que ameaçou matar você se voltasse.</li><li>O mago mau que não medirá esforços para tomar a herança de sua família.</li><li>Seu irmão ou irmã mais velho, que saiu em busca de aventura antes de você.</li><li>O dragão cujo fedor insuportável estragou sua região.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>Um objeto estranho desenterrado num campo: uma chave, um pedaço de metal que não derrete, uma adaga de vidro.</li><li>O saco de feijões que sua mãe mandou não plantar.</li><li>A pá, picareta, forcado ou outra ferramenta de trabalho. Para você, é uma arma simples corpo a corpo de uma mão que causa 1d6 de concussão, perfuração ou corte.</li><li>Uma dívida que você precisa pagar.</li><li>Um mastim.</li><li>Sua vara de pescar de confiança.</li><li>Um cachimbo de sabugo.</li><li>Uma flor seca do jardim da sua família.</li><li>Metade de um medalhão dado por um amor desaparecido.</li><li>Uma arma de família sobre a qual se diz ter poderes mágicos, embora não mostre nenhum no momento.</li></ol></div></div></details>
+<details data-ant="Herói do Povo"><summary>Herói do Povo · Fama local</summary>
+<p><strong>Fama local:</strong> a menos que esconda sua identidade, você é universalmente reconhecido e admirado perto dos seus feitos. Você e seus companheiros recebem uma vida confortável em qualquer povoado a até 160 km do centro do seu prestígio.</p>
+<p><strong>Aventuras e progressão:</strong> o povo simples traz a você todo tipo de problema. Se lutou contra um regime opressor, trazem histórias de injustiça; se lutou contra um monstro, procuram você com problemas de monstros. Se resolver muitos desses dilemas, fica famoso em todas as terras civilizadas, com os benefícios da Fama local em qualquer delas.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>O bardo cuja canção tornou você lendário e que quer uma continuação.</li><li>Seu amigo, um mercador viajante cuja caravana espalha sua fama.</li><li>Um inimigo mortal: o herdeiro do nobre opressor que você matou.</li><li>Uma inimiga mortal: a mãe do monstro que você matou.</li><li>Um inimigo mortal: o líder dos bandidos que você derrotou.</li><li>Um inimigo mortal: o tirano que você roubou.</li><li>Um garoto que quer seguir seus passos rumo ao perigo.</li><li>O rival invejoso que quer superar sua proeza contra monstros, seus feitos ousados, sua receita de torta premiada ou o quer que tenha feito você famoso.</li><li>Um admirador secreto: o herdeiro ou a herdeira do nobre opressor que você derrotou.</li><li>O aventureiro aposentado que treinou você e agora está numa situação difícil.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>A máscara usada para esconder sua identidade ao lutar contra a opressão (só é reconhecido como herói do povo quando a usa).</li><li>Um colar com um chifre, dente ou garra do monstro que você derrotou.</li><li>Um anel dado pelo parente morto cuja morte você vingou.</li><li>A arma que você arrancou das mãos do líder do ataque à sua vila.</li><li>O troféu, cinturão de luta, prato de torta de prata ou outro prêmio que marca você como campeão do condado.</li><li>A cicatriz famosa ganha na luta contra seu inimigo.</li><li>A arma assinatura que dá seu apelido.</li><li>A lesão ou diferença física pela qual admiradores e inimigos reconhecem você.</li><li>O apito ou instrumento de sinalização usado para chamar aliados e assustar inimigos.</li><li>Cópias das baladas e poemas escritos em sua homenagem.</li></ol></div></div></details>
+<details data-ant="Apostador"><summary>Apostador · Sorte de dama</summary>
+<p><strong>Sorte de dama:</strong> a cada semana, você pode tentar uma “jogada de sorte” para se sustentar jogando. Role 1d6 para saber o padrão de vida que suas ganhas da semana pagam (1 e 2: pobre; 3 a 5: confortável; 6: rico).</p>
+<p><strong>Aventuras e progressão:</strong> depois de mais do que sua cota de jogadas de sorte, você chama a atenção de oponentes mais ricos: soma +1 em todas as suas jogadas de sorte. Além disso, você e seus amigos podem ser convidados a jogos exclusivos em que se aposta mais do que dinheiro.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>O mentor que você já superou.</li><li>O duelista que nunca perdoará você por tê-lo limpado.</li><li>O jogador lendário que você aspira vencer.</li><li>O rival amigável que sempre o mantém em alerta.</li><li>O nobre que acusou você publicamente de trapacear.</li><li>Um acadêmico manchado de tinta que quer testar com você uma teoria arriscada sobre como vencer a banca.</li><li>O líder da gangue que prefere matar você a pagar.</li><li>O garoto que se esforça para imitá-lo.</li><li>O rival trambiqueiro que trapaceia para vencer.</li><li>O rival que ganhou de você algo que você quer de volta.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>Dívidas de jogo que alguém desaparecido tem com você.</li><li>Sua moeda da sorte, que você sempre recuperou depois de perdê-la no jogo.</li><li>As escrituras de uma mina de cobre infestada de monstros, de um castelo em outro plano e de várias outras propriedades sem valor.</li><li>O recibo de um penhor por um item valioso, se você conseguir juntar dinheiro para resgatá-lo.</li><li>A herança de difícil venda que alguém quer muito de volta.</li><li>Dados viciados ou cartas marcadas: dão vantagem em testes de jogo, mas podem ser descobertos por quem tem a proficiência adequada (dados ou cartas) ao examiná-los com cuidado.</li><li>Um convite para um jogo anual de alto valor cuja entrada você nem sequer pode pagar.</li><li>Uma moeda com duas caras.</li><li>Metade rasgada de uma carta; dizem que um parente distante tem a outra metade.</li><li>Um bibelote feio cujo antigo dono afirmava ter poderes mágicos ocultos.</li></ol></div></div></details>
+<details data-ant="Guarda"><summary>Guarda · Autoridade natural</summary>
+<p><strong>Autoridade natural:</strong> plebeus e civis às vezes supõem que você faz parte da polícia local e lhe cedem.</p>
+<p><strong>Aventuras e progressão:</strong> ao visitar a cidade ou o campo que um dia patrulhou, você acaba envolvido na mesma política que o expulsou. Se ficar por lá corrigindo injustiças, pode sem querer acabar numa posição de responsabilidade.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>O capitão corrupto da guarda que incriminou você.</li><li>O capitão rigoroso que encontrou você violando um regulamento.</li><li>O grande capitão que ensinou tudo o que você sabe.</li><li>O informante que avisava você sobre atividades criminosas.</li><li>O nobre ou mercador que você protegeu.</li><li>O colega ou superior que você admirava.</li><li>O vilão que sequestrou a pessoa que você deveria proteger.</li><li>Quem traiu você: a única pessoa em quem você não pensou em desconfiar.</li><li>O nobre ou mercador que tinha todos no bolso.</li><li>O mago adivinho que costumava fornecer a peça que faltava no quebra-cabeça.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>Seu distintivo, símbolo de um ideal ao qual poucos conseguiam viver à altura.</li><li>Seu distintivo, símbolo de um sistema corrupto que você não pôde mais tolerar.</li><li>O livro de orações ou baralho marcado por flechas que salvou sua vida.</li><li>O cantil de uísque que o acompanhou bem em muitas rondas frias.</li><li>Anotações sobre uma série de desaparecimentos que você gostaria de ter impedido.</li><li>Uma espada quebrada, um emblema rasgado ou outro símbolo da sua desgraça e banimento.</li><li>Uma tatuagem ou insígnia que marca você como parte de uma organização da qual é o último membro.</li><li>As últimas palavras de um colega guarda, que você nunca esquecerá.</li><li>Uma carta que pediram para você entregar.</li><li>Uma escala de serviço manchada de sangue.</li></ol></div></div></details>
+<details data-ant="Membro de Guilda"><summary>Membro de Guilda · Negócio da guilda</summary>
+<p><strong>Negócio da guilda:</strong> numa cidade ou vila, você mantém uma vida confortável exercendo seu ofício. Além disso, a guilda de vez em quando avisa sobre trabalhos que precisam ser feitos; concluí-los pode exigir uma atividade de tempo livre ou uma aventura inteira. A guilda dá uma recompensa modesta em caso de sucesso.</p>
+<p><strong>Aventuras e progressão:</strong> depois de concluídas várias missões em benefício da guilda, você pode ser promovido a oficial: acesso a contratos mais lucrativos e sustento confortável sem precisar trabalhar.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>Seu mestre de guilda, que de vez em quando tem missões secretas para grupos que sabem ficar de boca fechada.</li><li>Membros de uma guilda rival que talvez recorram, ou não, à violência.</li><li>O mestre que, ao reconhecer seu talento, arriscou tudo para ensinar segredos perigosos da guilda.</li><li>O agente de uma guilda rival que tenta roubar segredos.</li><li>O professor invejoso que levou crédito pelo seu trabalho e fez você ser expulso.</li><li>O intendente da guilda, que estoca mercadorias de legalidade duvidosa.</li><li>O oficial amigável que sempre guarda para você as tarefas mais interessantes.</li><li>Os rivais que sempre disputam os mesmos trabalhos.</li><li>O nobre que lhe deve muito.</li><li>O ambicioso braço direito do mestre da guilda, que recruta aliados para um golpe.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>Guilda de artesãos: uma obra-prima inacabada que seu mentor nunca concluiu.</li><li>Guilda de artistas: uma obra-prima inacabada que seu mentor nunca concluiu.</li><li>Guilda de exploradores: um rolo de mapas incompletos, cada um com recompensa por conclusão.</li><li>Guilda de trabalhadores: um distintivo que dá direito a uma rodada grátis de bebida na maioria das estalagens e tavernas.</li><li>Guilda de aventureiros: um pedido de um circo para obter animais exóticos vivos.</li><li>Guilda de caçadores de recompensas: um par de algemas e a recompensa por um fugitivo que já escapou de você uma vez.</li><li>Guilda de magos: o nome de um mago que criou uma versão rara de uma magia que a guilda cobiça.</li><li>Guilda de caçadores de monstros: a recompensa, sem prazo, por um monstro muito além da sua capacidade.</li><li>Guilda de arqueólogos: um mapa com a entrada de uma masmorra distante.</li><li>Guilda de ladrões: as plantas de um banco, cassino, casa da moeda ou outro lugar rico.</li></ol></div></div></details>
+<details data-ant="Eremita"><summary>Eremita · Voz interior</summary>
+<p><strong>Voz interior:</strong> ocasionalmente você ouve uma voz, talvez a sua consciência, talvez um poder superior, na qual passou a confiar. Ela mandou você se recolher e depois aconselhou quando voltar ao mundo. Você acredita que ela o conduz ao seu destino (combine com o Narrador).</p>
+<p><strong>Aventuras e progressão:</strong> a voz interior pode sugerir aceitar certas oportunidades de aventura ou evitar certas ações. Obedecer ou não é escolha sua. Mais cedo ou mais tarde, porém, ela pode levar a uma revelação, aventura ou tesouro especial.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>O sumo sacerdote que baniu você ao ermo até que se arrependa da heresia.</li><li>O inquisidor que caça você até nas terras selvagens mais solitárias.</li><li>O patrono sobrenatural cujas tentações e presentes você procura rejeitar.</li><li>A voz interior, que só se ouve na solidão.</li><li>O mentor que treinou você na contemplação silenciosa, até misteriosamente virar as costas aos próprios ensinamentos.</li><li>O vilão que destruiu os restos da sua vida mundana original.</li><li>Os parentes nobres que procuram devolver você à vida que rejeitou.</li><li>O superior religioso cujas blasfêmias o escandalizaram a ponto de fazê-lo fugir da ordem.</li><li>O anjo que lhe entregou uma profecia.</li><li>A pessoa misteriosa que você vislumbrou várias vezes à distância, a menos que fosse alucinação.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>O manifesto (talvez insano), a enciclopédia ou a obra teórica em que gastou tanto tempo.</li><li>O traje fino desbotado que você preservou por tantos anos.</li><li>O anel de selo com o brasão da família, do qual teve vergonha por anos a fio.</li><li>O livro de segredos proibidos que levou você ao refúgio isolado.</li><li>O besouro, rato ou outro bichinho que foi seu único companheiro por tanto tempo.</li><li>O item aparentemente sem magia que, segundo a voz interior, é importante.</li><li>As tabuletas de argila que desafiam a magia, que você passou anos traduzindo.</li><li>A relíquia sagrada que tinha o dever de proteger.</li><li>O metal de meteorito encontrado na cratera no dia em que ouviu a voz interior pela primeira vez.</li><li>Seu chapéu de sol de aparência ridícula.</li></ol></div></div></details>
+<details data-ant="Saqueador"><summary>Saqueador · Caminhos secretos</summary>
+<p><strong>Caminhos secretos:</strong> ao navegar em viagem, perseguidores têm desvantagem nos testes para rastrear o grupo. Além disso, você consegue viajar em silêncio em ritmo normal.</p>
+<p><strong>Aventuras e progressão:</strong> aliados e informantes de vez em quando dão dicas sobre o paradeiro de espólios mal guardados. Depois de alguns golpes, você pode ganhar o serviço gratuito de até 8 bandidos.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>Seu nêmesis: um capitão naval ou da guarda que frustrou você várias vezes.</li><li>Seu mentor: um capitão pirata carismático.</li><li>O assaltante de estrada estiloso que ensinou o ofício.</li><li>O nobre local que persegue você obsessivamente.</li><li>Os três foras da lei que têm as outras três partes do seu mapa do tesouro.</li><li>O chefe saqueador que traiu você e o resto do bando em troca da liberdade.</li><li>A criança que você protegeu ao virar foragido.</li><li>O clérigo que converteu você a uma vida de lei e fé.</li><li>O velho bandido erudito cujas invenções deram vantagem contra as autoridades perseguidoras.</li><li>Seu melhor amigo, que cumpre prisão perpétua pelo crime de vocês.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>A máscara sinistra pela qual suas vítimas conhecem você.</li><li>O único item que você deseja não ter roubado.</li><li>Um anel de selo que marca você como herdeiro de uma propriedade tomada.</li><li>Um medalhão com o retrato de quem traiu você.</li><li>Uma bússola quebrada.</li><li>Uma lembrança de amor do jovem herdeiro de uma fortuna.</li><li>Metade de um emblema de oficial rasgado.</li><li>O chifre de caça com que os membros do bando chamam aliados.</li><li>Um cartaz de procurado com seu rosto.</li><li>Sua tese inacabada da vida anterior, como estudioso honesto.</li></ol></div></div></details>
+<details data-ant="Nobre"><summary>Nobre · Alta sociedade</summary>
+<p><strong>Alta sociedade:</strong> você conhece, ou sabe de, a maioria das famílias nobres por centenas de quilômetros. Na maior parte das áreas civilizadas, você (e talvez seus companheiros, se bem comportados) encontra um anfitrião nobre que os alimenta, abriga e oferece uma vida rica.</p>
+<p><strong>Aventuras e progressão:</strong> sua família pode pedir um ou dois pequenos favores: convencer um parente a casar com alguém aprovado, matar em duelo um inimigo da família, servir a um suserano em batalha. Se prosperar a fortuna da família, pode ganhar um título de cavaleiro, o serviço gratuito de um séquito de criados e até 8 guardas.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>Seu irmão ou irmã mais velho perfeito, ao qual você nunca parece chegar à altura.</li><li>O nobre traidor que massacrou ou dispersou sua família e agora mora na sua casa ancestral.</li><li>O criado da família, um aventureiro aposentado que ensinou mais sobre combate do que qualquer mestre de esgrima chique.</li><li>O amigo afetado com quem você se diverte.</li><li>O amor de origem plebeia que sua família proibiu você de ver.</li><li>O chefe fugitivo da família, cuja rebelião causou o confisco das terras e a redistribuição dos títulos.</li><li>Seu inimigo, o herdeiro de uma casa rival, com quem duelou duas vezes.</li><li>O chefe do crime a quem sua família deve uma fortuna.</li><li>O herdeiro de uma família aliada com quem você foi prometido desde o nascimento.</li><li>O cavaleiro excêntrico para quem você trabalhou como escudeiro ou pajem.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>Um escudo ou tabardo com o seu brasão.</li><li>Uma lembrança ou carta de amor de um amor de berço nobre.</li><li>Uma arma de família: sem magia, mas com um nome e usada em grandes feitos.</li><li>Uma carta de recomendação para uma corte real.</li><li>Lenços perfumados adequados para bloquear o cheiro de plebeus.</li><li>Um chapéu extremamente elegante e excessivamente grande.</li><li>Uma cicatriz visível ganha em batalha ou duelo.</li><li>Um traje de roupas comuns e uma identidade secreta de plebeu.</li><li>Notas promissórias de valor duvidoso, ganhas em jogos de azar contra outros nobres.</li><li>Uma carta de um amigo implorando ajuda.</li></ol></div></div></details>
+<details data-ant="Forasteiro"><summary>Forasteiro · Comércio</summary>
+<p><strong>Comércio:</strong> se estiver no ermo ou perto dele e tiver uma relação comercial com uma tribo, povoado ou outro grupo próximo, você mantém uma vida confortável para si e seus companheiros comercializando o que caça e colhe.</p>
+<p><strong>Aventuras e progressão:</strong> durante as viagens, moradores do ermo podem pedir ajuda contra monstros e outros perigos. Se tiver sucesso em várias dessas aventuras, pode ganhar a ajuda espontânea de até 8 guerreiros.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>Um chefe tribal que deve um favor.</li><li>O chefe de um bando de saqueadores que tem rancor de você.</li><li>Uma bruxa a quem você deve um favor.</li><li>Um alquimista ou mago que sempre pede ervas raras ou troféus.</li><li>Um unicórnio que você vislumbrou, mas nunca conseguiu aproximar.</li><li>Outro forasteiro: seu ex-melhor amigo, agora rival amargo.</li><li>Um oráculo sábio que sabe a maior parte do que acontece no ermo e revela por um preço.</li><li>Um garimpeiro excêntrico que conhece as terras selvagens quase tão bem quanto você.</li><li>Um dono de circo ou arena que paga por animais vivos que ainda não estão em seu zoológico.</li><li>Um poeta ou pintor muito civilizado que pagou para você guiá-lo a lugares selvagens e inspiradores.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>Um troféu da caça de uma fera poderosa, como um elmo de chifre de monstro.</li><li>Um troféu de batalha contra um monstro feroz, como um dedo de troll ainda se contorcendo.</li><li>Uma pedra de um santuário druídico sagrado.</li><li>Ferramentas adequadas ao seu terreno natal, como pitons ou raquetes de neve.</li><li>Uma armadura de couro ou de peles, ou roupas, feitas à mão.</li><li>O machadinha que você mesmo fez.</li><li>Um presente de uma driade ou de um fauno.</li><li>Mercadorias no valor de 30 po, como peles ou ervas raras.</li><li>Um apito minúsculo dado por uma fada.</li><li>Um mapa incompleto.</li></ol></div></div></details>
+<details data-ant="Sábio"><summary>Sábio · Privilégios de biblioteca</summary>
+<p><strong>Privilégios de biblioteca:</strong> como membro ou amigo de várias universidades, você tem acesso de visitante às grandes bibliotecas, a maioria fechada ao público. Com tempo suficiente numa biblioteca, consegue descobrir a maior parte das respostas que procura (qualquer pergunta que um teste de Arcanismo, Cultura, Engenharia, História, Natureza ou Religião CD 20 consiga responder).</p>
+<p><strong>Aventuras e progressão:</strong> ao visitar bibliotecas e universidades, costumam pedir sua ajuda como aventureiro mais acostumado à ação. Depois de buscar alguns conhecimentos esotéricos e resolver algumas disputas acadêmicas, você pode ganhar acesso às áreas restritas, com segredos mais sombrios (respondíveis por testes CD 25).</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>Seu rival, que sempre parece estar um passo à frente na corrida da pesquisa.</li><li>O diretor da faculdade que baniu você por conduta incompatível com um pesquisador.</li><li>Um ex-aluno seu que virou um mago perigoso.</li><li>O professor que levou crédito pela sua pesquisa.</li><li>O rival sábio cujo apelido cruel transformou você em motivo de piada.</li><li>O alquimista que paga por troféus bizarros de monstros e outros ingredientes, sem perguntas.</li><li>O par com uma teoria cosmológica concorrente que causa discussões intermináveis e amigáveis.</li><li>O nobre que reconheceu sua inteligência ainda jovem e patrocinou sua entrada na academia.</li><li>Um aprendiz talentoso que fugiu depois de dominar o poder mágico, mas não a base teórica para controlá-lo.</li><li>O general invasor que queimou a biblioteca que um dia foi seu lar.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>Uma carta de um colega pedindo ajuda na pesquisa.</li><li>Seu manuscrito inacabado.</li><li>Um pergaminho antigo numa língua que nenhuma magia decifra.</li><li>Uma cópia da sua obra teórica altamente heterodoxa, que lhe trouxe tantos problemas.</li><li>Uma lista dos livros proibidos que talvez respondam à sua pergunta igualmente proibida.</li><li>A fórmula de um item mágico lendário para a qual você não tem ingredientes.</li><li>Um manuscrito antigo de uma obra literária famosa dada como perdida; só você acredita que seja genuíno.</li><li>O bestiário, a enciclopédia ou outra obra inacabada do seu mentor, que você jurou concluir.</li><li>Seu bem mais precioso: uma pena mágica que dita sozinha.</li><li>O nome de um livro necessário para a sua pesquisa que parece faltar em todas as bibliotecas que você visitou.</li></ol></div></div></details>
+<details data-ant="Marinheiro"><summary>Marinheiro · Sal do mar</summary>
+<p><strong>Sal do mar:</strong> sua gíria náutica e seu jeito de andar balançado marcam você inconfundivelmente como marinheiro. Você conversa com facilidade com qualquer marinheiro que não seja hostil, aprendendo fofocas náuticas e a movimentação dos navios. Também reconhece a maioria dos grandes navios à vista e pelo nome, e pode fazer um teste de Cultura ou História para lembrar o último capitão e a lealdade de cada um.</p>
+<p><strong>Aventuras e progressão:</strong> você e seus companheiros viajam gratuitamente em quase qualquer navio comercial em troca de ajudar quando todos são chamados. Além disso, depois de algumas façanhas navais, marinheiros ficam ansiosos para navegar sob seu comando: você contrata uma tripulação por metade do preço.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>Seu primeiro capitão: um capitão mercante animado e pirata oportunista.</li><li>O cruel capitão naval que o açoitou para fora do serviço.</li><li>O companheiro canalha que fugiu com a outra metade do seu mapa do tesouro.</li><li>O capitão naval que não descansará até ver você preso.</li><li>Os amotinados que deixaram você numa ilha deserta.</li><li>O pescador com quem tentou fisgar o Rei do Mar.</li><li>Um companheiro amigável, ansioso para contar a todos a história de como você salvou sua vida.</li><li>Seu ex-companheiro, um marujo encurvado e idoso com um dom sinistro para prever mau tempo e outras calamidades.</li><li>Seu mentor aposentado, que ensinou a diferença entre um brandal e uma agulha de costurar velas.</li><li>O pirata que afundou seu navio e deixou você como único sobrevivente.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>Uma adaga com cabo entalhado num dente de tartaruga-dragão.</li><li>Um tubo de pergaminhos cheio de cartas náuticas.</li><li>Um arpão (trate como azagaia com a extremidade presa a uma corda).</li><li>Uma cicatriz com uma história famosa por trás.</li><li>Um mapa do tesouro.</li><li>Um livro de códigos que decifra as bandeiras de sinalização de uma facção.</li><li>Um colar com uma escama, concha, dente ou outra quinquilharia náutica.</li><li>Várias garrafas de álcool.</li><li>A história de um encontro sinistro com um monstro estranho, um navio fantasma ou outro mistério.</li><li>Um manuscrito inacabado com uma teoria não testada sobre como redesarmar um navio para maximizar a velocidade.</li></ol></div></div></details>
+<details data-ant="Soldado"><summary>Soldado · Porte militar</summary>
+<p><strong>Porte militar:</strong> soldados reconhecem os seus. Fora de serviço, costumam trocar histórias e fofocas com você. Em serviço, embora não obedeçam às suas ordens, provavelmente respondem suas perguntas e o tratam com respeito, na chance remota de você ser um oficial desconhecido que pode arranjar problemas para eles.</p>
+<p><strong>Aventuras e progressão:</strong> de vez em quando você encontra velhos camaradas, alguns precisando de favores. Se realizar alguns feitos marciais celebrados, seu antigo batalhão (ou um novo) provavelmente oferece uma patente de oficial: o serviço gratuito de até 8 guardas e objetivos ocasionais, para os quais se espera que você aja por conta própria.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>Seu antigo comandante, que ainda quer que você volte.</li><li>O comandante que mandou sua unidade friamente para um massacre.</li><li>Seu camarada sombrio, que consegue arranjar qualquer coisa sem perguntas.</li><li>Seu melhor amigo, desaparecido no campo de batalha.</li><li>O camarada que arriscou a própria vida para salvar a sua.</li><li>O fantasma que o assombra.</li><li>O superior que você socou (por abusar de civis? Por insultar sua honra? Por impedir o saque?).</li><li>O constructo de guerra assustador que acompanhava você numa missão perigosa.</li><li>O cavaleiro de armadura dourada e dentes ridiculamente perfeitos, sempre fazendo discursos inspiradores.</li><li>O oficial inimigo que capturou você.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>Um chifre, dente ou outro troféu quebrado, retirado do cadáver de um monstro.</li><li>Um troféu ganho em batalha (um estandarte rasgado, uma espada cerimonial ou algo assim).</li><li>Um jogo.</li><li>Uma carta do seu amor.</li><li>Uma ferida antiga que dóe em mau tempo.</li><li>Uma carta que você deve entregar à família de um camarada morto.</li><li>Uma memória horrível da qual não consegue escapar.</li><li>Um elmo com chifres ou plumas.</li><li>A espada que você quebrou sobre o joelho em vez de lutar por aqueles desgraçados por mais um dia.</li><li>Uma medalha de bravura.</li></ol></div></div></details>
+<details data-ant="Mercador"><summary>Mercador · Oferta e procura</summary>
+<p><strong>Oferta e procura:</strong> quando compra uma mercadoria e a vende em outro lugar, para uma comunidade que precisa dela, você ganha +10% no preço de venda a cada 160 km entre o local de compra e o de venda (máximo de 50%).</p>
+<p><strong>Aventuras e progressão:</strong> por causa dos seus contatos comerciais, podem oferecer dinheiro para você liderar ou escoltar caravanas. Você recebe uma taxa de cada mercador que chega ao destino em segurança.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>O pai, a mãe ou outro parente que quer que você continue o negócio da família.</li><li>O irmão ou irmã que herdou a outra metade do negócio da família.</li><li>A companhia comercial à qual você é vinculado até quitar uma dívida.</li><li>O mercador poderoso que nunca perdoará o golpe de negócios que você deu.</li><li>O nobre cujo cavalo atropelou a barraca de legumes da sua família pobre, ferindo ou matando um parente querido.</li><li>O pai, a mãe ou o irmão mais velho que desperdiçou a fortuna da família.</li><li>O sócio que trapaceou você.</li><li>O agente alfandegário que jurou pegar você com mercadoria ilícita.</li><li>O chefe do crime a quem você se recusou a pagar proteção.</li><li>O contrabandista que paga bem por certas mercadorias.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>A primeira moeda de ouro que você ganhou.</li><li>Milhares de quotas de um empreendimento fracassado.</li><li>Uma carta de apresentação para um mercador rico numa cidade distante.</li><li>Uma amostra de uma versão melhorada de uma ferramenta comum.</li><li>Cicatrizes de uma ferida sofrida ao tentar cobrar uma dívida de um nobre cruel.</li><li>Uma carta de amor do herdeiro de uma família comercial rival.</li><li>Um anel de selo com o brasão da sua família, famoso no mundo mercantil.</li><li>Um contrato que vincula você a uma companhia comercial pelos próximos anos.</li><li>Uma carta de um amigo implorando que invista numa oportunidade imperdível.</li><li>Os diários de viagem de um parente de confiança, misturando conhecimento geográfico útil com histórias fabulosas.</li></ol></div></div></details>
+<details data-ant="Órfão"><summary>Órfão · Moleque de rua</summary>
+<p><strong>Moleque de rua:</strong> numa cidade ou vila, você garante uma vida pobre para si e seus companheiros. Também sabe como chegar a qualquer lugar da cidade sem ser visto por gangues, fofoqueiros ou patrulhas da guarda.</p>
+<p><strong>Aventuras e progressão:</strong> crianças de rua estão entre as pessoas mais vulneráveis de um povoado, sobretudo em cidades com licantropos, vampiros e outras ameaças sobrenaturais. Depois de ajudar algumas em apuros, a notícia se espalha e você pode consultar a rede de rua para obter informações: se tirar menos de 15 num teste de Investigação para reunir informações numa cidade ou vila, considera-se 15.</p>
+<div class="duo"><div><h4>Conexões (1d10)</h4><ol><li>O ladrão de má fama que ensinou você a furtar.</li><li>A matrona do orfanato, uma santa, tão orgulhosa da pessoa que você se tornou.</li><li>O administrador avarento e cruel do orfanato, que caça órfãos e fugitivos.</li><li>O ladrão bêbado que dividiu com você o pouco que conseguia roubar.</li><li>O outro órfão que tem algum poder de fazer “coisas ruins” acontecerem aos inimigos.</li><li>O contato da guilda de ladrões que paga bem por pequenos que passem por uma janela ou chaminé para abrir a porta da frente.</li><li>O filantropo (ou charlatão?) que acolheu você, vestiu-o direito e tentou ensinar modos da alta sociedade.</li><li>O mestre de espiões ou detetive que enviava você em missões de investigação.</li><li>O nobre cujo cavalo atropelou você ou um amigo.</li><li>A família rica da qual você fugiu.</li></ol></div>
+<div><h4>Lembranças (1d10)</h4><ol><li>Um medalhão com retratos dos seus pais.</li><li>Um traje fino (roubado?).</li><li>Um bichinho adestrado, como um rato, um papagaio ou um macaco.</li><li>Um mapa dos esgotos.</li><li>A chave ou o anel de selo que estava no seu pescoço quando foi encontrado como abandonado.</li><li>Uma boneca surrada e de um olho só.</li><li>Um maço de papéis entregue por um mensageiro ferido em fuga.</li><li>Um dente de ouro (não seu, e não na sua boca).</li><li>As flores ou quinquilharias que você vende.</li><li>Um segredo perigoso ouvido brincando.</li></ol></div></div></details>
+<p><small>Fonte: A5E System Reference Document (Adventurer's Guide), Level Up: Advanced 5E, EN Publishing, CC BY 4.0. Tradução livre.</small></p>
+`},
+{id:"destinos",t:"Destinos (origens do A5E)",c:"regras",h:`
+<p class="lead">O destino é o objetivo de longo prazo do personagem. No A5E, seguir o destino rende <strong>inspiração</strong>; nesta campanha, o <strong>Ponto de Destino</strong> cumpre esse papel (funciona como inspiração, mas acumula: veja <a href="#p/ficha-d12">A ficha D12 no D&amp;D</a>). A ficha e o assistente de criação leem a tabela abaixo.</p>
+<p><strong>Como funciona:</strong> o Narrador concede inspiração quando você interpreta o personagem conforme a fonte de inspiração do destino. Com inspiração, você pode gastá-la para dar vantagem a uma jogada sua ou de um aliado visível (ataque, salvaguarda ou teste), ou para usar o recurso próprio do destino. Cumprir o destino (em geral no fim de um grande arco) dá o <strong>recurso de realização</strong>; se isso não acontecer até o nível 16, você o ganha automaticamente. Ao subir de nível, pode trocar de destino.</p>
+<table>
+<thead><tr><th>Destino</th><th>Inspiração quando</th><th>Cumpre-se quando</th></tr></thead>
+<tbody>
+<tr><td>Caos</td><td>Subverte a lei e a ordem em benefício dos aliados ou da história: mentir para ou humilhar uma autoridade, cometer um crime punível, exagerar nos prazeres.</td><td>Desestabiliza uma nação ou organização enorme, engana uma entidade divina ou muda o status quo de multidões.</td></tr>
+<tr><td>Maioridade</td><td>Alcança um marco pessoal: entra numa guilda, viaja para longe, aceita uma grande missão, muda de visão de mundo.</td><td>Completa a jornada do herói: volta para casa após vencer uma ameaça enorme, lidera uma organização em que começou embaixo, aprende uma verdade da vida por meio de grandes provações.</td></tr>
+<tr><td>Devoção</td><td>Completa uma missão, cumpre uma promessa difícil ou se sacrifica com prejuízo grave para si.</td><td>Realiza um ato de devoção altruísta: morre salvando outros, conclui uma grande tarefa confiada a você, vence a causa a que dedicou a vida.</td></tr>
+<tr><td>Domínio</td><td>Lidera pelo exemplo ou convence um grupo de PNJs a agir contra os próprios interesses para concluir uma tarefa difícil.</td><td>Obtém um domínio: governa uma nação ou cidade grande, vira figura divina com muitos seguidores, chega ao topo de uma organização enorme.</td></tr>
+<tr><td>Excelência</td><td>Tira 1 natural numa jogada de ataque, teste ou salvaguarda.</td><td>Realiza a obra máxima do seu campo: cria uma obra-prima, vence o mestre da sua arte marcial, fica famoso por um ato heroico.</td></tr>
+<tr><td>Conhecimento</td><td>Faz uma descoberta arcana, divina, acadêmica ou científica: examina de perto algo raro, descobre o impossível, estuda 8 horas numa fonte de saber.</td><td>Tem uma epifania verdadeira: aprende a fazer o impossível, descobre uma verdade cósmica, revela um segredo último.</td></tr>
+<tr><td>Metamorfose</td><td>Sacrifica laços para obter saber, contatos ou itens da transformação que deseja (iluminação, vampirismo, divindade).</td><td>Muda por completo para a forma desejada; diferente dos outros, pode esperar depois do nível 16 para ganhar o recurso.</td></tr>
+<tr><td>Vingança</td><td>Vence um inimigo pela astúcia, sem Enganação ou Persuasão: ataca um alvo surpreso, atrai para uma armadilha, faz o inimigo se prejudicar.</td><td>Obtém vingança: mata, prende ou destrona quem o prejudicou, ou faz as pazes com o alvo da sua ira de um modo significativo.</td></tr>
+<tr><td>Azarão</td><td>Acerta criticamente uma criatura maior que você, tira 20 numa salvaguarda de morte, desafia abertamente um ser poderoso ou vence uma aposta arriscada.</td><td>Supera as probabilidades: vence o quase inatingível, completa uma missão impossível, derrota um inimigo incontornável.</td></tr>
+<tr><td>Riqueza</td><td>Adquire riqueza substancial: bens de valor igual a 100 × seu nível em po, ou um item mágico incomum ou mais raro sem comprá-lo.</td><td>Fica obscenamente rico: comanda um grande negócio, reúne 100.000 po, obtém um item lendário ou um tesouro inestimável.</td></tr>
+</tbody></table>
+<h2>Recursos de cada destino</h2>
+<details data-dest="Caos"><summary>Caos · Conversa dupla enganadora · Agente do caos</summary>
+<p><strong>Inspiração:</strong> Conversa dupla enganadora. Quando você ou uma criatura amigável que você possa ouvir falha num teste de Enganação ou Persuasão, pode usar a reação para gastar a inspiração e desfazer as consequências da falha.</p>
+<p><strong>Realização:</strong> Agente do caos. Sempre que rolar dados para o dano de um ataque ou magia, ou para efeitos aleatórios de uma magia ou característica, pode repetir esses dados (e deve usar a nova rolagem). Além disso, você passa a ter o alinhamento Caótico e emite uma aura caótica forte para efeitos que detectam ou afetam criaturas caóticas.</p></details>
+<details data-dest="Maioridade"><summary>Maioridade · Pronto para aprender · Retornado</summary>
+<p><strong>Especial:</strong> pode trocar este destino por outro a qualquer momento.</p>
+<p><strong>Inspiração:</strong> Pronto para aprender. Como ação bônus, gaste a inspiração para ganhar proficiência com uma arma, armadura, perícia ou ferramenta até o fim da próxima hora.</p>
+<p><strong>Realização:</strong> Retornado. Ao ganhar este recurso, escolha imediatamente o recurso de realização de outro destino; ele substitui este.</p></details>
+<details data-dest="Devoção"><summary>Devoção · Ajuda altruísta · Revivescência milagrosa</summary>
+<p><strong>Inspiração:</strong> Ajuda altruísta. Ao usar a ação Ajudar um aliado que ataca uma criatura, pode gastar a inspiração: além do benefício normal, a criatura tem desvantagem em ataques contra outras criaturas que não você até o início do seu próximo turno.</p>
+<p><strong>Realização:</strong> Revivescência milagrosa. Se não morreu de velhice, 24 horas depois de morrer você revive intacto e com todos os PV, “por pouco sobrevivendo” ao que o matou. Na primeira vez, ganha +1 em todas as jogadas de ataque, testes e salvaguardas futuros.</p></details>
+<details data-dest="Domínio"><summary>Domínio · Deliberação estudada · Poder absoluto</summary>
+<p><strong>Inspiração:</strong> Deliberação estudada. Gaste a inspiração e um minuto de deliberação para conhecer os resultados de um plano de ação próximo (como a magia augúrio).</p>
+<p><strong>Realização:</strong> Poder absoluto. Vantagem em testes para influenciar seus súditos. Além disso, você passa a ter o alinhamento Leal e emite aura leal forte para efeitos que detectam ou afetam criaturas leais.</p></details>
+<details data-dest="Excelência"><summary>Excelência · Prática afiada · Uma técnica aperfeiçoada</summary>
+<p><strong>Inspiração:</strong> Prática afiada. Depois de rolar um teste, ataque ou salvaguarda, mas antes de saber o resultado, pode gastar a inspiração para somar +5.</p>
+<p><strong>Realização:</strong> Uma técnica aperfeiçoada. Escolha um atributo, uma tradição de combate ou uma escola de magia. <em>Atributo:</em> ganha um dado de especialização em testes desse atributo em que aplica o bônus de proficiência. <em>Tradição de combate:</em> ataques com manobras da tradição somam +2 no ataque e no dano. <em>Escola de magia:</em> a CD das suas magias da escola conta como 2 maior e os ataques de magia somam +2.</p></details>
+<details data-dest="Conhecimento"><summary>Conhecimento · Avaliação crítica · Teorias convergentes</summary>
+<p><strong>Inspiração:</strong> Avaliação crítica. Como ação bônus, gaste a inspiração para avaliar com precisão uma criatura ou item visível e determinar um atributo objetivo à sua escolha: na criatura, resistências, imunidades, vulnerabilidades, idiomas ou CA; no item, se é mágico, venenoso, amaldiçoado, com armadilha ou seu valor aproximado.</p>
+<p><strong>Realização:</strong> Teorias convergentes. Inteligência, Sabedoria e Carisma sobem 2 cada (máximo 22).</p></details>
+<details data-dest="Metamorfose"><summary>Metamorfose · Diplomacia sobrenatural · Para sempre mudado</summary>
+<p><strong>Especial:</strong> ao ganhar esta característica, avise ao Narrador a nova forma que deseja (iluminação, vampirismo, divindade).</p>
+<p><strong>Inspiração:</strong> Diplomacia sobrenatural. Como ação, gaste a inspiração para se conectar a uma criatura não humanoide visível, de ND até o seu nível: vocês se comunicam livremente, mesmo sem idioma comum, e você ganha um dado de especialização em testes para influenciá-la. Não há controle; a conexão dura até 1 hora ou até você usar uma ação para encerrá-la.</p>
+<p><strong>Realização:</strong> Para sempre mudado. Combine com o Narrador a natureza da metamorfose. Se continuar aventureiro, pode se tornar uma criatura adequada de ND até o seu nível de classe − 2 (como transformação verdadeira, permanente e indissipável); se não, pode usar parte do novo poder como quiser (como desejo) antes de ascender.</p></details>
+<details data-dest="Vingança"><summary>Vingança · Capa e adaga · Reputação retaliatória</summary>
+<p><strong>Inspiração:</strong> Capa e adaga. Quando você ou um aliado visível falha num teste de Prestidigitação ou Furtividade, pode usar a reação para gastar a inspiração e desfazer as consequências da falha.</p>
+<p><strong>Realização:</strong> Reputação retaliatória. Enquanto não estiver incapacitado, use uma ação bônus para encarar com ameaça uma criatura hostil a até 6 m: ela faz uma salvaguarda de Sabedoria contra a sua Percepção passiva de Intimidação e, em falha, fica amedrontada até o fim do próximo turno dela. Quem resiste fica imune por 24 horas.</p></details>
+<details data-dest="Azarão"><summary>Azarão · Faro para encrenca · Dispensável e invulnerável</summary>
+<p><strong>Inspiração:</strong> Faro para encrenca. Quando você ou um aliado visível falha num teste de Intuição, pode usar a reação para gastar a inspiração e obter a informação que um teste bem-sucedido traria.</p>
+<p><strong>Realização:</strong> Dispensável e invulnerável. Sempre que fosse fazer uma salvaguarda, pode gastar a inspiração para ter sucesso automático.</p></details>
+<details data-dest="Riqueza"><summary>Riqueza · Todo mundo tem um preço · Investimentos sábios</summary>
+<p><strong>Inspiração:</strong> Todo mundo tem um preço. Como ação bônus, gaste a inspiração para saber com precisão se uma criatura visível aceita suborno e por quanto.</p>
+<p><strong>Realização:</strong> Investimentos sábios. Você tem uma vida rica. Além disso, ao começar um descanso longo, pode gastar 100 po por criatura para cobri-la de luxos por 24 horas: a criatura fica curada de doenças e venenos, imune a veneno e medo, com vantagem em salvaguardas de Sabedoria, e seu máximo de PV aumenta em 2d10 (e ganha esses PV).</p></details>
+<p><small>Fonte: A5E System Reference Document (Adventurer's Guide), Level Up: Advanced 5E, EN Publishing, CC BY 4.0. Tradução livre.</small></p>
+`},
+{id:"proficiencias",t:"Proficiências e especialização",c:"regras",h:`
+<p class="lead">As duas tabelas desta página alimentam a <a href="#t/ficha">ficha</a> e o assistente de criação: quantas perícias cada classe dá e de qual lista, as proficiências de armadura, armas e ferramentas, e quem ganha dado de especialização e onde. <strong>Edite uma linha e a ficha acompanha</strong> na próxima vez que abrir.</p>
+<h2>Perícias e proficiências</h2>
+<p>Quantas perícias cada classe dá e de qual lista escolher, além de armaduras, armas e ferramentas. A ficha usa esta tabela para somar o limite de perícias marcadas e mostrar as proficiências; edite aqui e ela acompanha.</p>
+<table class="amplo">
+<thead><tr><th>Classe</th><th>Perícias</th><th>Escolher entre</th><th>Armaduras</th><th>Armas</th><th>Ferramentas</th></tr></thead>
+<tbody>
+<tr><td>Adepto</td><td>2</td><td>Acrobacia, Atletismo, História, Intuição, Percepção, Religião, Furtividade</td><td>nenhuma</td><td>simples, adagas de soco, espadas curtas, adagas de arremesso</td><td>um tipo de ferramentas de artesão ou um instrumento musical</td></tr>
+<tr><td>Arauto</td><td>2</td><td>Acrobacia, Atletismo, História, Intuição, Intimidação, Medicina, Persuasão, Religião</td><td>leves, médias, pesadas, escudos</td><td>simples e marciais</td><td>nenhuma</td></tr>
+<tr><td>Bardo</td><td>3</td><td>qualquer perícia</td><td>leves</td><td>simples, bestas de mão, espadas longas, rapieiras, espadas curtas</td><td>dois instrumentos musicais, ou um instrumento e outra ferramenta</td></tr>
+<tr><td>Clérigo</td><td>2</td><td>Cultura, História, Intuição, Medicina, Persuasão, Religião</td><td>nenhuma</td><td>simples</td><td>uma entre kit de herbalismo, um tipo de ferramentas de artesão ou um instrumento musical</td></tr>
+<tr><td>Druida</td><td>2</td><td>Arcanismo, Adestrar Animais, Intuição, Medicina, Percepção, Religião, Sobrevivência</td><td>leves, médias, escudos (nunca de metal)</td><td>zarabatanas, clavas, adagas, dardos, azagaias, maças, bordões, cimitarras, foices, fundas, lanças</td><td>kit de herbalismo</td></tr>
+<tr><td>Furioso</td><td>4</td><td>Adestrar Animais, Atletismo, Intimidação, Natureza, Percepção, Furtividade, Sobrevivência</td><td>leves, médias, escudos</td><td>simples e marciais</td><td>nenhuma</td></tr>
+<tr><td>Guerreiro</td><td>2</td><td>Acrobacia, Adestrar Animais, Atletismo, História, Intuição, Intimidação, Percepção, Sobrevivência</td><td>leves, médias, pesadas, escudos</td><td>simples e marciais</td><td>nenhuma</td></tr>
+<tr><td>Ladino</td><td>4</td><td>Acrobacia, Atletismo, Cultura, Enganação, Engenharia, Intuição, Intimidação, Investigação, Percepção, Atuação, Persuasão, Prestidigitação, Furtividade</td><td>leves</td><td>simples, adagas de duelo, bestas de mão, rapieiras, sabres, arcos curtos, espadas curtas, adagas de arremesso</td><td>kit de disfarce, kit de envenenador, ferramentas de ladrão</td></tr>
+<tr><td>Marechal</td><td>2</td><td>Atletismo, História, Intuição, Intimidação, Medicina, Percepção, Persuasão</td><td>leves, médias, pesadas, escudos</td><td>simples e marciais</td><td>nenhuma</td></tr>
+<tr><td>Patrulheiro</td><td>3</td><td>Adestrar Animais, Atletismo, Intuição, Investigação, Natureza, Percepção, Furtividade, Sobrevivência</td><td>leves, médias, escudos</td><td>simples e marciais</td><td>uma entre kit de herbalismo, kit de navegador, kit de envenenador ou um instrumento musical</td></tr>
+<tr><td>Licantropo</td><td>2</td><td>qualquer perícia</td><td>leves e médias</td><td>simples e marciais</td><td>—</td></tr>
+<tr><td>Vampiro</td><td>2</td><td>qualquer perícia</td><td>leves</td><td>simples</td><td>—</td></tr>
+<tr><td>Arcanista</td><td>2</td><td>qualquer perícia</td><td>nenhuma</td><td>simples</td><td>—</td></tr>
+<tr><td>Artífice</td><td>2</td><td>qualquer perícia</td><td>leves e médias</td><td>simples</td><td>—</td></tr>
+<tr><td>Alquimista</td><td>2</td><td>qualquer perícia</td><td>leves</td><td>simples</td><td>—</td></tr>
+<tr><td>Pactuário</td><td>2</td><td>qualquer perícia</td><td>leves</td><td>simples</td><td>—</td></tr>
+</tbody></table>
+<p><small>As dez classes do A5E vêm do SRD. As classes do D12 não fixam perícias no compêndio: a sugestão é 2 à escolha, para combinar com o Narrador. Armaduras e armas das classes do D12 vêm das páginas de cada classe.</small></p>
+<h2>Especialização: quem ganha dado onde</h2>
+<p>Um <strong>dado de especialização</strong> soma 1d4 num teste (ou resistência) e não se acumula com outro dado de especialização. Ele vem de traços, não se compra. A ficha marca sozinha as linhas de <em>perícia inteira</em> que valem para o personagem e lista as de <em>uso específico</em>; edite a tabela e ela acompanha.</p>
+<table>
+<thead><tr><th>De onde</th><th>Quando</th><th>Dado de especialização em</th><th>Alcance</th></tr></thead>
+<tbody>
+<tr><td>Suporte Paladar</td><td>—</td><td>Resistências contra veneno</td><td>Uso específico</td></tr>
+<tr><td>Suporte Olfato</td><td>—</td><td>Rastrear ou identificar pelo cheiro</td><td>Uso específico</td></tr>
+<tr><td>Suporte Tato</td><td>—</td><td>Atletismo para agarrar ou escalar</td><td>Uso específico</td></tr>
+<tr><td>Suporte Audição</td><td>—</td><td>Percepção para ouvir</td><td>Uso específico</td></tr>
+<tr><td>Dádiva Foco Afinado</td><td>—</td><td>Um ataque de magia ou teste de Rituais, 1 vez entre descansos</td><td>Uso específico</td></tr>
+<tr><td>Dádiva Sangue Resistente</td><td>—</td><td>Resistências contra magia</td><td>Uso específico</td></tr>
+<tr><td>Dádiva Mãos de Ofício</td><td>—</td><td>Uma ferramenta</td><td>Uso específico</td></tr>
+<tr><td>Dádiva Trejeitos Roubados</td><td>—</td><td>Passar-se por alguém observado por 1 minuto</td><td>Uso específico</td></tr>
+<tr><td>Herança Humano</td><td>—</td><td>Uma perícia à escolha (Aprendiz Rápido)</td><td>À escolha (1)</td></tr>
+<tr><td>Herança Humano</td><td>—</td><td>Intrépido: um teste, ataque ou resistência, 1 vez entre descansos</td><td>Uso específico</td></tr>
+<tr><td>Classe Licantropo</td><td>nível 2 ou mais</td><td>Percepção</td><td>Perícia inteira</td></tr>
+<tr><td>Classe Licantropo</td><td>nível 2 ou mais</td><td>Sobrevivência</td><td>Perícia inteira</td></tr>
+<tr><td>Classe Pactuário</td><td>nível 2 ou mais</td><td>Intuição</td><td>Perícia inteira</td></tr>
+<tr><td>Classe Pactuário</td><td>nível 2 ou mais</td><td>Rituais</td><td>Perícia inteira</td></tr>
+<tr><td>Classe Artífice</td><td>nível 2 ou mais</td><td>Engenharia</td><td>Perícia inteira</td></tr>
+<tr><td>Classe Artífice</td><td>nível 2 ou mais</td><td>Artifícios e aprender rituais</td><td>Uso específico</td></tr>
+<tr><td>Classe Arcanista: Grimório</td><td>nível 3 ou mais</td><td>Aprender rituais</td><td>Uso específico</td></tr>
+<tr><td>Classe Patrulheiro</td><td>—</td><td>Seguir rastros de magia</td><td>Uso específico</td></tr>
+<tr><td>Classe Pactuário: Rato Rei</td><td>nível 6 ou mais</td><td>Contatos</td><td>Perícia inteira</td></tr>
+<tr><td>Paradigma Aprendiz Voraz</td><td>nível 10 ou mais</td><td>Três perícias ou ferramentas à escolha</td><td>À escolha (3)</td></tr>
+<tr><td>Cultura Comunidade Mágica</td><td>—</td><td>História sobre o mundo mágico</td><td>Uso específico</td></tr>
+<tr><td>Cultura Entre Rostos</td><td>—</td><td>Perceber disfarces</td><td>Uso específico</td></tr>
+<tr><td>Cultura Sociedade Mundana</td><td>—</td><td>Lidar com autoridades e burocracia</td><td>Uso específico</td></tr>
+</tbody></table>
+<p>As culturas, heranças e dádivas estão nas páginas de cada <a href="#p/sangue-bruxo">herança</a>; os níveis em que cada classe ganha o dado estão nas <a href="#p/classes-a5e">classes</a> e na <a href="#t/arvore">árvore de habilidades</a>.</p>
+<p><small>As perícias e proficiências das dez classes do A5E vêm do SRD (Level Up: Advanced 5E, EN Publishing, CC BY 4.0). As classes do D12 seguem o que as páginas de cada classe dizem.</small></p>
 `},
 {id:"sangue-bruxo",t:"Herança: Sangue-Bruxo (pleno e Meio-Bruxo)",c:"herancas",h:`
 <ul>
@@ -1954,7 +2293,7 @@ const SEED=[
 // páginas retiradas do site: não aparecem, mesmo que existam na nuvem ou num backup
 const REMOVIDAS=new Set(["personagens","acervo-intro","magia-definicao","magia-energia","suportes","grimorio","biologia","historia-bruxa","cultura","geografia"]);
 let dirty=false,S=null,route={v:"p",id:"inicio"},TXT={},editMode=false,snap="",hbTab="fei",hbEdit=null,pendingEdit=null,tmr=0,confWipe=0;
-function fresh(){return{v:11,theme:"auto",pages:SEED.map(p=>({id:p.id,t:p.t,c:p.c,h:p.h,u:0})),hb:{fei:[],rit:[],item:[],mon:[],her:[],cul:[],cls:[]}}}
+function fresh(){return{v:12,theme:"auto",pages:SEED.map(p=>({id:p.id,t:p.t,c:p.c,h:p.h,u:0})),hb:{fei:[],rit:[],item:[],mon:[],her:[],cul:[],cls:[]}}}
 function load(){
  try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
  if(!S||!Array.isArray(S.pages)||!S.hb){S=fresh();save();return}
@@ -1970,6 +2309,7 @@ function load(){
  if(S.v<9){["pactuario","inicio","arcanista","criar-personagem"].forEach(id=>{const sp=SEED.find(x=>x.id===id),q=S.pages.find(x=>x.id===id);if(sp&&q&&!q.u)q.h=sp.h});S.v=9;save()}
  if(S.v<10){["regras","classes-a5e"].forEach(id=>{const sp=SEED.find(x=>x.id===id),q=S.pages.find(x=>x.id===id);if(sp&&q&&!q.u)q.h=sp.h});S.v=10;save()}
  if(S.v<11){SEED.forEach(sp=>{const q=S.pages.find(x=>x.id===sp.id);if(q&&!q.u){q.h=sp.h;q.c=sp.c}});S.v=11;save()}
+ if(S.v<12){["inicio","criar-personagem"].forEach(id=>{const sp=SEED.find(x=>x.id===id),q=S.pages.find(x=>x.id===id);if(sp&&q&&!q.u)q.h=sp.h});S.v=12;save()}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("⚠ Não deu para salvar. O armazenamento está cheio? Exporte um backup em Ajustes e evite imagens grandes.",1)}}
 const cur=()=>S.pages.find(p=>p.id===route.id)||S.pages[0];
@@ -2226,6 +2566,13 @@ function hbPagesData(){
  const after=(d,txt)=>{const e=[...d.querySelectorAll("h2,p")].find(x=>x.textContent.includes(txt));let n=e&&e.nextElementSibling;while(n&&n.tagName!=="UL")n=n.nextElementSibling;return n?[...n.children].map(li=>li.textContent.trim()):[]};
  ["sangue-bruxo","duplico","humano"].forEach(id=>{const d=doc(id);if(!d)return;out.her[id]={dad:after(d,"Dádivas").map(t=>t.split(":")[0].trim()).filter(Boolean),par:after(d,"Paradigmas")}});
  const dc=doc("classes-a5e");if(dc){[...dc.querySelectorAll("table tr")].slice(1).forEach(r=>{const ce=[...r.cells];if(ce.length>3&&ce[0].textContent.trim())out.cls[ce[0].textContent.trim()]=ce[3].textContent.trim()})}
+ // tabelas que a ficha e o assistente leem: perícias e proficiências por classe, antecedentes, destinos e dados de especialização
+ const cel=id=>{const d=doc(id);return d?[...d.querySelectorAll("table tr")].map(r=>[...r.cells].map(c=>c.textContent.trim())).filter(r=>r.length>1):[]};
+ out.pro={};cel("proficiencias").filter(r=>/^\d+$/.test(r[1])).forEach(r=>{out.pro[r[0]]={n:+r[1],lista:r[2],arm:r[3],armas:r[4],fer:r[5]}});
+ out.ant={};cel("antecedentes").filter(r=>r.length>=7&&/^\d+$/.test(r[3])).forEach(r=>{out.ant[r[0]]={atr:r[1],per:r[2],n:+r[3],fer:r[4],idm:r[5],eq:r[6]}});
+ out.dest=cel("destinos").filter(r=>r.length>=3&&r[0]!=="Destino").map(r=>r[0]);
+ out.esp=cel("proficiencias").filter(r=>r.length>=4&&/Uso específico|Perícia inteira|À escolha/.test(r[3])).map(r=>({de:r[0],nv:+((r[1].match(/\d+/)||[0])[0])||0,o:r[2],alcance:r[3]}));
+ out.cul={};BASEHB.cul.forEach(c=>{out.cul[c.nome]=c.beneficio});S.hb.cul.forEach(c=>{out.cul[c.nome]=c.beneficio});
  return out;
 }
 function SRC(k){const h=document.getElementById("src-"+k).textContent.split("<\\/script").join("</scr"+"ipt");
